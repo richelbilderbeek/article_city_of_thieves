@@ -9,8 +9,8 @@
 
 ## Adventure books
 
-In the 1980s, before the era of computing, adventure books
-allowed the reader to partake in a fictional adventure.
+In the 1980s, adventure books, such as 'City of Thieves' `[Livingstone, 1983]`,
+allowed the reader to partake in a fictional adventure without using a computer.
 Adventure books consisted of hundreds of short chapters in
 a random order. The reader starts at chapter 1 and is asked
 to do one of multiple actions. Each action takes the player

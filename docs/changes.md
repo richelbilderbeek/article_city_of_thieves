@@ -7,6 +7,7 @@ These are the changes between
 
 - Abstract: describe the method
 - All figures and tables have a number and are referred to
+- Introduction: adventure books are not from before the era of computing
 - References: added the source of Q learning, added links to books
 
 ## v1.1
