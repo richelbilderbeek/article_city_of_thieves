@@ -4,16 +4,12 @@
 //! <https://richelbilderbeek.github.io/city_of_thieves/misc/simulation/#files>.
 //! Only the situations that can happen when making the best choices are written.
 
-use std::collections::HashSet;
 use std::io::{self, Write};
 
-use crate::calculation::{
-    Calculation, DAMAGE, DAMAGE_WHEN_LUCKY, DAMAGE_WHEN_UNLUCKY, Situation, damage_when_lucky,
-    damage_when_unlucky,
-};
+use crate::calculation::{BestChoice, Calculation, Choice, GivenUp, Question, name_potion};
 use crate::character::Character;
-use crate::dice::{chance_to_hit, chance_to_throw_at_most};
-use crate::game::{Chapter, Consequence, Game, GameOption, Requirement};
+use crate::game::{DEFEATED, Game, POTIONS};
+use crate::situation::NONE;
 
 pub const CHARACTERS_HEADER: &str = "condition,skill,luck,potion,seed";
 
@@ -42,227 +38,57 @@ pub fn write_characters(
 }
 
 /// Writes the best choices of one or more characters to one file.
+/// Characters can get into the same situations, which are written only once.
 pub struct StrategyWriter<'a, W: Write> {
+    game: &'a Game,
     calculation: Calculation<'a>,
     output: W,
-    /// Characters can get into the same situations, which are written only once
-    done: HashSet<Situation>,
-    to_do: Vec<Situation>,
 }
 
 impl<'a, W: Write> StrategyWriter<'a, W> {
     pub fn new(game: &'a Game, junction: usize, mut output: W) -> io::Result<Self> {
         writeln!(output, "{STRATEGY_HEADER}")?;
         Ok(StrategyWriter {
+            game,
             calculation: Calculation::new(game, junction),
             output,
-            done: HashSet::new(),
-            to_do: Vec::new(),
         })
     }
 
-    pub fn write(&mut self, character: &Character) -> io::Result<()> {
+    /// Write the best choices of a character. Returns its chance to win with these choices.
+    pub fn write(&mut self, character: &Character) -> io::Result<f64> {
         self.calculation.forget_situations();
-        self.to_do.push(Situation::at_start(character));
-        while let Some(situation) = self.to_do.pop() {
-            if situation.condition > 0 && self.done.insert(situation) {
-                if situation.fight.is_some() {
-                    self.fight(situation)?;
-                } else {
-                    self.do_chapter(situation)?;
-                }
-            }
+        for best_choice in self.calculation.record(character) {
+            self.write_choice(&best_choice)?;
         }
-        Ok(())
+        Ok(self.calculation.chance_to_win(character, None))
     }
 
-    fn do_chapter(&mut self, situation: Situation) -> io::Result<()> {
-        let game = self.calculation.game;
-        let chapter = &game.chapters[&situation.chapter];
-        if matches!(chapter, Chapter::Won | Chapter::Lost) {
-            return Ok(());
-        }
-        let mut best = self.calculation.chance_when_going_on(situation, chapter);
-        let mut rest = None;
-        if situation.can_eat() {
-            let chance = self.calculation.chance(situation.eat());
-            if chance > best {
-                best = chance;
-                rest = Some(("eat", situation.eat()));
-            }
-        }
-        if situation.can_use_potion() {
-            let chance = self.calculation.chance(situation.drink());
-            if chance > best {
-                rest = Some(("drink", situation.drink()));
-            }
-        }
-        if let Some((choice, next)) = rest {
-            self.write_choice("chapter", &situation, choice)?;
-            self.to_do.push(next);
-            return Ok(());
-        }
-        if let Chapter::Options(options, consequence) = chapter {
-            return self.pick_option(situation, options, consequence);
-        }
-        // The game only asks this if resting has a use
-        if situation.can_eat() || situation.can_use_potion() {
-            self.write_choice("chapter", &situation, "go_on")?;
-        }
-        match chapter {
-            Chapter::Normal(consequence) => self.to_do.push(situation.apply(consequence)),
-            Chapter::TestLuck(yes, no) => {
-                let chance = chance_to_throw_at_most(situation.luck);
-                let after_test = situation.use_luck();
-                self.add_outcomes(chance, after_test.apply(yes), after_test.apply(no));
-            }
-            Chapter::TestSkill(yes, no) => {
-                let chance = chance_to_throw_at_most(situation.total_skill());
-                self.add_outcomes(chance, situation.apply(yes), situation.apply(no));
-            }
-            Chapter::Fight(monsters, _) => self.to_do.push(situation.start_fight(monsters)),
-            Chapter::Won | Chapter::Lost | Chapter::Options(..) => unreachable!(),
-        }
-        Ok(())
-    }
-
-    fn pick_option(
-        &mut self,
-        situation: Situation,
-        options: &[GameOption],
-        consequence: &Consequence,
-    ) -> io::Result<()> {
-        let mut best: Option<(f64, &GameOption, Situation)> = None;
-        for option in options {
-            if !situation.satisfies(option.requirement) {
-                continue;
-            }
-            let next = situation.apply(&option.consequence).apply(consequence);
-            let chance = self.calculation.chance(next);
-            if best.is_none_or(|(highest, _, _)| chance > highest) {
-                best = Some((chance, option, next));
-            }
-        }
-        let (_, option, next) = best.expect("an option can be picked");
-        let choice = self.name_option(&situation, options, option);
-        self.write_choice("chapter", &situation, &choice)?;
-        self.to_do.push(next);
-        Ok(())
-    }
-
-    /// An option is named after its next chapter. If other options go to the same chapter,
-    /// what is given up is added.
-    fn name_option(
-        &self,
-        situation: &Situation,
-        options: &[GameOption],
-        picked: &GameOption,
-    ) -> String {
-        let next_chapter = picked.consequence.next_chapter;
-        let n_options = options
-            .iter()
-            .filter(|option| {
-                option.consequence.next_chapter == next_chapter
-                    && situation.satisfies(option.requirement)
-            })
-            .count();
-        if n_options == 1 {
-            return next_chapter.to_string();
-        }
-        if picked.consequence.provisions < 0 {
-            return format!("{next_chapter} provisions");
-        }
-        let given_up = picked.consequence.items_to_remove;
-        assert!(
-            given_up != 0 && matches!(picked.requirement, Requirement::Has(_)),
-            "options that go to the same chapter must differ in what is given up"
-        );
-        let item = &self.calculation.game.items[given_up.trailing_zeros() as usize];
-        format!("{next_chapter} {item}")
-    }
-
-    /// One round of a fight
-    fn fight(&mut self, situation: Situation) -> io::Result<()> {
-        let game = self.calculation.game;
-        let Chapter::Fight(monsters, consequence) = &game.chapters[&situation.chapter] else {
-            panic!("must be in a fighting chapter: {situation:?}");
-        };
-        let (index, condition) = situation.fight.expect("must be in a fight");
-        let monster = &monsters[index];
-        let chance_to_hit = chance_to_hit(situation.total_skill(), monster.skill);
-        let chance_to_be_lucky = chance_to_throw_at_most(situation.luck);
-        let after_test = situation.use_luck();
-
-        if chance_to_hit > 0.0 {
-            let after_hit = situation.hit(DAMAGE, monsters, consequence);
-            // The game only asks to use luck if the monster survives a normal hit
-            let is_asked = condition > DAMAGE;
-            let use_luck = is_asked && {
-                let with_luck = self.calculation.chance_when_hitting_with_luck(
-                    situation,
-                    monsters,
-                    consequence,
-                );
-                with_luck > self.calculation.chance(after_hit)
-            };
-            if is_asked {
-                self.write_choice("use_luck_after_hit", &situation, yes_or_no(use_luck))?;
-            }
-            if use_luck {
-                self.add_outcomes(
-                    chance_to_be_lucky,
-                    after_test.hit(DAMAGE_WHEN_LUCKY, monsters, consequence),
-                    after_test.hit(DAMAGE_WHEN_UNLUCKY, monsters, consequence),
-                );
+    fn write_choice(&mut self, best_choice: &BestChoice) -> io::Result<()> {
+        let s = &best_choice.situation;
+        write!(
+            self.output,
+            "{},{}",
+            name_question(best_choice.question),
+            s.chapter
+        )?;
+        for value in [
+            s.monster_index,
+            s.monster_condition,
+            s.other_monster_condition,
+            s.n_rounds_until_escape,
+            s.n_rounds_left_in_time,
+            s.n_dice_rounds_left,
+        ] {
+            if value == NONE {
+                write!(self.output, ",")?;
             } else {
-                self.to_do.push(after_hit);
+                write!(self.output, ",{value}")?;
             }
-        }
-        if chance_to_hit < 1.0 {
-            let after_hit = situation.be_hit(monster.damage);
-            // The game only asks to use luck if this can save the player
-            let is_asked = situation.condition > damage_when_lucky(monster.damage);
-            let use_luck = is_asked && {
-                let with_luck = self
-                    .calculation
-                    .chance_when_being_hit_with_luck(situation, monster.damage);
-                with_luck > self.calculation.chance(after_hit)
-            };
-            if is_asked {
-                self.write_choice("use_luck_after_being_hit", &situation, yes_or_no(use_luck))?;
-            }
-            if use_luck {
-                self.add_outcomes(
-                    chance_to_be_lucky,
-                    after_test.be_hit(damage_when_lucky(monster.damage)),
-                    after_test.be_hit(damage_when_unlucky(monster.damage)),
-                );
-            } else {
-                self.to_do.push(after_hit);
-            }
-        }
-        Ok(())
-    }
-
-    /// Add both situations that can come next, except those that cannot happen.
-    fn add_outcomes(&mut self, chance: f64, first: Situation, second: Situation) {
-        if chance > 0.0 {
-            self.to_do.push(first);
-        }
-        if chance < 1.0 {
-            self.to_do.push(second);
-        }
-    }
-
-    fn write_choice(&mut self, question: &str, s: &Situation, choice: &str) -> io::Result<()> {
-        write!(self.output, "{question},{},", s.chapter)?;
-        match s.fight {
-            Some((index, condition)) => write!(self.output, "{index},{condition},,,,,")?,
-            None => write!(self.output, ",,,,,,")?,
         }
         write!(
             self.output,
-            "{},{},{},{},{},{},{},{},0,{},",
+            ",{},{},{},{},{},{},{},{},{},{},",
             s.condition,
             s.initial_condition,
             s.skill,
@@ -271,25 +97,53 @@ impl<'a, W: Write> StrategyWriter<'a, W> {
             s.initial_luck,
             s.gold,
             s.provisions,
-            s.potion.map_or("none", |potion| potion.name()),
+            s.arrows,
+            name_potion(s.items),
         )?;
-        let mut separator = "";
-        for (index, item) in self.calculation.game.items.iter().enumerate() {
-            if s.items & (1 << index) != 0 {
-                write!(self.output, "{separator}{item}")?;
-                separator = " ";
+        let names = || {
+            (0..self.game.items.len())
+                .filter(|index| s.items & !POTIONS & (1 << index) != 0)
+                .map(|index| self.game.items[index].as_str())
+        };
+        let items: Vec<&str> = names().filter(|n| !n.starts_with(DEFEATED)).collect();
+        let monsters: Vec<&str> = names().filter_map(|n| n.strip_prefix(DEFEATED)).collect();
+        write!(self.output, "{},{},", items.join(" "), monsters.join(" "))?;
+        match best_choice.choice {
+            Choice::Yes => writeln!(self.output, "yes"),
+            Choice::No => writeln!(self.output, "no"),
+            Choice::Eat => writeln!(self.output, "eat"),
+            Choice::Drink => writeln!(self.output, "drink"),
+            Choice::GoOn => writeln!(self.output, "go_on"),
+            Choice::LeaveShop => writeln!(self.output, "leave"),
+            Choice::Trade(item) => writeln!(self.output, "{}", self.game.items[item]),
+            Choice::Option(chapter, None) => writeln!(self.output, "{chapter}"),
+            Choice::Option(chapter, Some(GivenUp::Provisions)) => {
+                writeln!(self.output, "{chapter} provisions")
+            }
+            Choice::Option(chapter, Some(GivenUp::Item(item))) => {
+                writeln!(self.output, "{chapter} {}", self.game.items[item])
             }
         }
-        writeln!(self.output, ",,{choice}")
     }
 }
 
-fn yes_or_no(is_yes: bool) -> &'static str {
-    if is_yes { "yes" } else { "no" }
+fn name_question(question: Question) -> &'static str {
+    match question {
+        Question::Chapter => "chapter",
+        Question::UseLuckAfterHit => "use_luck_after_hit",
+        Question::UseLuckAfterBeingHit => "use_luck_after_being_hit",
+        Question::Escape => "escape",
+        Question::UseLuckWhenEscaping => "use_luck_when_escaping",
+        Question::Shop => "shop",
+        Question::PawnShop => "pawn_shop",
+        Question::DiceGame => "dice_game",
+    }
 }
 
 #[cfg(test)]
 mod tests {
+    use std::collections::HashSet;
+
     use super::*;
     use crate::character::Potion;
     use crate::game::tests::parse;

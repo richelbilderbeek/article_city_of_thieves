@@ -1,0 +1,6 @@
+When running away, you find gold and a cursed glove. @
+normal
+change condition 2
+change gold 5
+change add cursed_white_silk_glove
+goto 7

@@ -1,0 +1,4 @@
+The guards give you a shield. @
+normal
+change add shield_with_unicorn_crest
+goto 10

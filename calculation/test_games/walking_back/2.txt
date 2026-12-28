@@ -1,0 +1,5 @@
+You are at the landing. @
+normal
+option Open the white door @ if has_not seen_mummy goto 3
+option Open the black door @ goto 4
+option Go upstairs @ goto 9

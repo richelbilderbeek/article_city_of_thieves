@@ -9,4 +9,5 @@ pub mod character;
 pub mod dice;
 pub mod game;
 pub mod results;
+pub mod situation;
 pub mod strategy;

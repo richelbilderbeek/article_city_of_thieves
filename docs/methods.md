@@ -210,6 +210,34 @@ As shown in [Table E3](example_games_results.md#simulation),
 the fraction of games won matches the calculated chance to win
 for each of the 1188 characters of each example game.
 
+### Test games
+
+The example games do not use all rules of the actual game.
+These other rules are tested on four other made-up games,
+that have between 9 and 15 chapters:
+
+ * Equipment: a shop with items that change skill, luck or attack strength,
+   giving away an item, losing items, a test of skill,
+   escaping from two monsters and fighting three monsters one by one
+ * Fights: a random monster, two monsters at the same time, fire breath,
+   a lower attack strength and a fight that must be won in time
+ * Shops and games: a shop, a pawn shop, the games of chance,
+   arrows and the random loss of items
+ * Walking back: chapters that can be visited multiple times,
+   escaping from a monster and fighting it again later,
+   and collecting the items to defeat a monster
+
+The games 'Fights' and 'Shops and games' come with the computer game,
+which has a separate script that calculates the chance to win of one character.
+The program calculates the same chance to win for both games.
+
+These games are too complex to reason about.
+Hence, only the simulation is used as a control,
+for 108 of the 1188 characters, as these games have many more situations.
+As shown in [Table E4](example_games_results.md#test-games),
+the fraction of games won matches the calculated chance to win
+for each of these characters.
+
 ## Measurements
 
 The calculation is done for each possible character,
@@ -302,6 +330,7 @@ and each of these has the same chance to be won.
 The type 1 error level (aka `alpha`) is 0.01, which is strict enough for a control.
 A Bonferroni correction is used to control for multiple testing,
 resulting in a corrected alpha value of 0.01 / 1188 = 0.0000084.
+For the test games, which are played by 108 characters, this is 0.01 / 108 = 0.000093.
 
 If a control fails, for example when the calculation and the simulation disagree,
 there is an error in the calculation or in the computer game.
@@ -329,7 +358,14 @@ The program does the following:
    of a situation, it calculates those of all situations that can come next.
    Each chance to win is stored, so that each situation is calculated only once.
    In this way, only situations that can happen are calculated,
-   where the results are the same as when working backwards from the end
+   where the results are the same as when working backwards from the end.
+   Some situations can return to themselves, for example,
+   when the player can walk back to an earlier chapter.
+   The chances to win of these situations are calculated repeatedly,
+   starting at zero, until these do not change anymore
+ * It ignores what cannot matter anymore, such as an item that is not used
+   in any of the chapters that can still be reached.
+   This reduces the number of situations, without changing the results
  * It saves three comma-separated files: the measurements per character,
    the results per potion and the results per street, including the verdicts
 
@@ -347,27 +383,24 @@ For the simulation, the Rust program saves the best choice
 for each situation that can happen when making the best choices.
 The console version of the computer game plays the games using these choices.
 If a situation is not in that file, it stops with an error, so that it never guesses.
-The version of the computer game that is used is commit `c6304c2` of
+The version of the computer game that is used is commit `295c864` of
 <https://github.com/richelbilderbeek/city_of_thieves>.
 
 Each rule of the game is tested by itself, such as eating provisions,
 using luck in a fight and picking the best option.
-Additionally, the program is tested on the four example games:
-its results are those of Tables E1 and E2.
+Additionally, the program is tested on the four example games,
+where its results are those of Tables E1 and E2, and on the four test games.
 For the game with two fights, the chances to win of all 1188 characters
 were compared to those of the separate script, which differed by less than 10^-8.
 These tests, and those of the R scripts,
 are run by GitHub Actions for each change of the code.
-The results of the example games, including the figures and tables,
+The results of the example games and test games, including the figures and tables,
 can be reproduced by running `scripts/run_example_games.sh`.
 
 The Rust program and the simulation refuse to run on the actual game
 until the first phase of this paper is finished.
-Before that, the Rust program must be extended,
-as the example games do not use all rules of the actual game.
-For example, it does not support loops, shops and fights against
-two monsters at the same time yet.
-It does not remove items that cannot be used anymore yet either.
+Before that, the Rust program only checks if it can read all chapters
+of the actual game, which calculates nothing.
 
 ## Stopping rule
 

@@ -15,6 +15,14 @@ games <- c(
   different_streets = "Different streets"
 )
 
+# These have the rules that the example games do not have
+test_games <- c(
+  equipment = "Equipment",
+  fights = "Fights",
+  shops_and_games = "Shops and games",
+  walking_back = "Walking back"
+)
+
 figures_folder <- "docs/example_games"
 dir.create(figures_folder, showWarnings = FALSE)
 
@@ -72,14 +80,22 @@ for (game in names(games)) {
   table_index <- table_index + 2
 }
 
-summaries <- do.call(rbind, lapply(names(games), function(game) {
-  results_folder <- file.path("calculation", "results", game)
-  comparison <- compare_simulation(
-    read_characters(file.path(results_folder, "characters.csv")),
-    read.csv(file.path(results_folder, "simulation.csv"))
-  )
-  cbind(game = games[[game]], summarize_simulation(comparison))
-}))
+# One row per game. The calculated chances are in the file with that name
+summarize_games <- function(game_names, chances_filename) {
+  do.call(rbind, lapply(names(game_names), function(game) {
+    results_folder <- file.path("calculation", "results", game)
+    comparison <- compare_simulation(
+      read.csv(file.path(results_folder, chances_filename)),
+      read.csv(file.path(results_folder, "simulation.csv"))
+    )
+    cbind(game = game_names[[game]], summarize_simulation(comparison))
+  }))
+}
+
+summaries <- summarize_games(games, "characters.csv")
+test_summaries <- summarize_games(test_games, "chances.csv")
+n_test_characters <- unique(test_summaries$n_characters)
+stopifnot(all(summaries$n_characters == 1188), length(n_test_characters) == 1)
 
 page <- c(
   page, "",
@@ -95,12 +111,25 @@ page <- c(
   create_simulation_table(summaries), "",
   "> Table E3: the simulation of the example games compared to the calculation,",
   "> with the biggest difference between the fraction of games won",
-  "> and the chance to win of all 1188 characters"
+  "> and the chance to win of all 1188 characters", "",
+  "## Test games", "",
+  "The computer game has also played four test games,",
+  "that have the rules that the example games do not have,",
+  "which are described in [the methods](methods.md#test-games).",
+  paste("Table E4 shows this for", n_test_characters, "of the 1188 characters."),
+  paste0(
+    "A character differs if its p value is below ",
+    format_number(get_corrected_alpha(n_test_characters)), "."
+  ), "",
+  create_simulation_table(test_summaries), "",
+  "> Table E4: the simulation of the test games compared to the calculation,",
+  "> with the biggest difference between the fraction of games won",
+  paste("> and the chance to win of", n_test_characters, "characters")
 )
 
 writeLines(page, "docs/example_games_results.md")
 
 # The page is created first, as it shows what is wrong
-if (any(summaries$verdict != "Passed")) {
+if (any(c(summaries$verdict, test_summaries$verdict) != "Passed")) {
   stop("the simulation does not match the calculation, see docs/example_games_results.md")
 }

@@ -1,0 +1,5 @@
+A zombie attacks you. @
+fight
+monster zombie 10 9 2
+escape 2 2
+goto 11

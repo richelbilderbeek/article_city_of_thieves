@@ -1,0 +1,4 @@
+The skeleton is weak. @
+fight
+monster weak_skeleton 7 5 2
+goto 400

@@ -1,0 +1,4 @@
+Something throws your brooch at a wall. @
+test_your_skill
+skill You duck @ goto 13
+no_skill You are hit @ change condition -5 goto 13

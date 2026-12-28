@@ -368,9 +368,9 @@ class TestRequirements(unittest.TestCase):
             "docs/methods.md",
             "The calculation is done by a program written in Rust, version 1.100.1.",
             "The figures and tables are created from these files by scripts written in R, version 4.3.3 `[R Core Team, 2024]`, using the package ggplot2, version 3.4.4 `[Wickham, 2016]`.",
-            "The version of the computer game that is used is commit `c6304c2`",
+            "The version of the computer game that is used is commit `295c864`",
         )
-        self.assert_in("scripts/build_computer_game.sh", "version=c6304c2")
+        self.assert_in("scripts/build_computer_game.sh", "version=295c864")
 
     def test_r6_15(self):
         """Tests R6.15: The paper describes the random number generator seeds used"""
@@ -672,6 +672,11 @@ class TestRequirements(unittest.TestCase):
         self.assertRegex(read("calculation/rust-toolchain.toml"), r'channel = "\d+\.\d+\.\d+"')
         self.assertIn("calculation/Cargo.lock", git("ls-files").splitlines())
 
+    def test_r17_5(self):
+        """Tests R17.5: The calculation reads the chapter files of the computer game, from a fixed version of the game"""
+        self.assertRegex(read("scripts/build_computer_game.sh"), r"(?m)^version=[0-9a-f]{40}$")
+        self.assert_in("scripts/run_example_games.sh", "calculation --check computer_game/Files")
+
     def test_r17_6(self):
         """Tests R17.6: The simulation is done by the computer game itself, which is written in C++"""
         self.assert_in("scripts/build_computer_game.sh", "richelbilderbeek/city_of_thieves")
@@ -701,6 +706,12 @@ class TestRequirements(unittest.TestCase):
         self.assert_in(".github/workflows/check_calculation.yaml", "./scripts/run_example_games.sh")
         self.assert_in("scripts/run_example_games.sh", "example_games/*")
         self.assert_in("calculation/src/main.rs", "n_chapters > MAX_CHAPTERS_OF_EXAMPLE_GAME && !IS_PAPER_READY")
+
+    def test_r17_10(self):
+        """Tests R17.10: Carralif's sword adds 2 to the skill score of the player and an ordinary sword adds 1. Replacing Carralif's sword by an ordinary one reduces the skill score by 1 (chapter 126 of the book). Fighting without a sword reduces the attack strength by 2 (chapter 152 of the book)"""
+        self.assert_in("calculation/src/situation.rs", "(CARRALIFS_SWORD, 2),", "(ORDINARY_SWORD, 1),")
+        self.assert_in("calculation/test_games/equipment/3.txt", "change remove carralifs_sword change add ordinary_sword")
+        self.assert_in("calculation/test_games/fights/2.txt", "attack_strength -2")
 
     def test_r18_1(self):
         """Tests R18.1: The paper has two phases. The first phase describes the experiment without looking at the data. The second phase describes the results and conclusion after having seen the data"""

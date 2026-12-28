@@ -1,0 +1,10 @@
+A shop with equipment. @
+shop
+shop_items
+  magic_helmet 12
+  magic_elven_boots 9
+  golden_scorpion_brooch 14
+  silver_scorpion_brooch 7
+  magnificent_shield 10
+  @
+goto 3

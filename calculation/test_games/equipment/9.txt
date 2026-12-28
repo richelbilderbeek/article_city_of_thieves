@@ -1,0 +1,4 @@
+The guards chase you. @
+test_your_luck
+no_luck You hurt your arm @ change skill -2 goto 10
+luck You get away @ goto 10

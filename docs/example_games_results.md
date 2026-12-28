@@ -154,9 +154,28 @@ Game|Games per character|Biggest difference|Lowest p value|Characters that diffe
 ---|---|---|---|---|---
 No danger|100,000|0.00%|1|0|Passed
 Luck test|100,000|0.44%|0.0011|0|Passed
-Two fights|100,000|0.38%|0.002|0|Passed
+Two fights|100,000|0.39%|0.00025|0|Passed
 Different streets|100,000|0.00%|1|0|Passed
 
 > Table E3: the simulation of the example games compared to the calculation,
 > with the biggest difference between the fraction of games won
 > and the chance to win of all 1188 characters
+
+## Test games
+
+The computer game has also played four test games,
+that have the rules that the example games do not have,
+which are described in [the methods](methods.md#test-games).
+Table E4 shows this for 108 of the 1188 characters.
+A character differs if its p value is below 0.000093.
+
+Game|Games per character|Biggest difference|Lowest p value|Characters that differ|Verdict
+---|---|---|---|---|---
+Equipment|100,000|0.17%|0.023|0|Passed
+Fights|100,000|0.30%|0.0046|0|Passed
+Shops and games|100,000|0.36%|0.015|0|Passed
+Walking back|100,000|0.34%|0.0071|0|Passed
+
+> Table E4: the simulation of the test games compared to the calculation,
+> with the biggest difference between the fraction of games won
+> and the chance to win of 108 characters

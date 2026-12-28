@@ -1,9 +1,10 @@
 #!/bin/bash
 #
-# Let the computer game play the example games,
+# Let the computer game play the example games and the test games,
 # using the choices that are calculated to be the best.
 #
-# The results are saved in 'calculation/results/[name of the game]/simulation.csv'
+# The results are saved in 'calculation/results/[name of the game]/simulation.csv',
+# the calculated chances to win of the same characters in 'chances.csv' in that folder
 #
 # Usage, after running 'scripts/build_computer_game.sh':
 #
@@ -39,18 +40,27 @@ export -f simulate_part
 
 (cd calculation && cargo build --release --locked --quiet)
 
-for game_folder in calculation/example_games/*; do
+for game_folder in calculation/example_games/* calculation/test_games/*; do
   game="$(basename "$game_folder")"
   echo "Simulating $game: $n_games games per character"
   temp_folder="$(mktemp -d)"
-  seq "$n_parts" | xargs --max-procs="$(nproc)" -I {} \
+  # The test games have more situations, hence only one in eleven parts is done,
+  # which is 108 characters
+  step=1
+  if [[ "$game_folder" == calculation/test_games/* ]]; then
+    step=11
+  fi
+  parts="$(seq 1 "$step" "$n_parts")"
+  echo "$parts" | xargs --max-procs="$(nproc)" -I {} \
     bash -c 'simulate_part "$@"' _ "$game_folder" {} "$temp_folder"
 
   mkdir -p "calculation/results/$game"
-  results="calculation/results/$game/simulation.csv"
-  head -n 1 "$temp_folder/1/results.csv" > "$results"
-  for part in $(seq "$n_parts"); do
-    tail -n +2 "$temp_folder/$part/results.csv" >> "$results"
+  for name in results chances; do
+    output="calculation/results/$game/${name/results/simulation}.csv"
+    head -n 1 "$temp_folder/1/$name.csv" > "$output"
+    for part in $parts; do
+      tail -n +2 "$temp_folder/$part/$name.csv" >> "$output"
+    done
   done
   rm -r "$temp_folder"
 done

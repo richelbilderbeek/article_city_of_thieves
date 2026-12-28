@@ -15,10 +15,10 @@ Run the tests:
 cargo test --release
 ```
 
-Calculate the results of all example games, let the computer game play these
+Calculate the results of all example games, let the computer game play these and the test games,
 and create the page with these results, from the folder above this one.
 This needs R, ggplot2 and what [the script that builds the computer game](../scripts/build_computer_game.sh)
-needs, and takes around 15 minutes on two processors:
+needs, and takes around 40 minutes on two processors:
 
 ```bash
 ./scripts/run_example_games.sh
@@ -34,20 +34,17 @@ cargo run --release -- --strategy example_games/two_fights strategy_folder 1 99
 ```
 
 This creates the files `characters.csv` and `strategy.csv`,
-in [the format of the computer game](https://richelbilderbeek.github.io/city_of_thieves/misc/simulation/#files).
+in [the format of the computer game](https://richelbilderbeek.github.io/city_of_thieves/misc/simulation/#files),
+and the file `chances.csv` with the chance to win of each of these characters.
 
 ## Actual game
 
 The program refuses to run on the actual game
 until `IS_PAPER_READY` in [`src/main.rs`](src/main.rs) is `true`.
 
-Before that, these features need to be added, as the actual game uses these:
+Before that, it can only check if all chapters of the actual game can be read,
+which calculates nothing:
 
-- Loops between chapters
-- Shops, the pawn shop, and the ball, dice and pill games
-- Fighting two monsters at once, random monsters, fire breath and escaping
-- Arrows, random changes and random loss of items
-- Items that change skill or attack strength, or that are used in fights
-- Options that depend on the monsters fought
-
-Reading a chapter that uses any of these gives an error.
+```bash
+cargo run --release -- --check ../../city_of_thieves/Files
+```

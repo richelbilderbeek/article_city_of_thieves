@@ -45,7 +45,10 @@ fn count_chapters(folder: &Path) -> Result<usize, String> {
 
 const USAGE: &str = "usage:
   calculation [game folder] [results folder]
-  calculation --strategy [game folder] [strategy folder] [part] [number of parts]";
+  calculation --strategy [game folder] [strategy folder] [part] [number of parts]
+  calculation --check [game folder]
+
+--check only checks if the chapters can be read, which calculates nothing";
 
 fn run() -> Result<(), String> {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
@@ -59,6 +62,12 @@ fn run() -> Result<(), String> {
                 parse(part)?,
                 parse(n_parts)?,
             )
+        }
+        // This is allowed for the actual game, as nothing is calculated
+        ["--check", game_folder] => {
+            let game = Game::read(Path::new(game_folder))?;
+            println!("All {} chapters can be read", game.chapters.len());
+            Ok(())
         }
         [game_folder, results_folder] => {
             save_results(&read_game(game_folder)?, Path::new(results_folder))
@@ -118,15 +127,35 @@ fn save_strategy(game: &Game, folder: &Path, part: usize, n_parts: usize) -> Res
 
     let mut output = create("strategy.csv")?;
     let mut writer = StrategyWriter::new(game, JUNCTION, &mut output).map_err(|e| e.to_string())?;
-    for (_, character) in &characters {
-        writer.write(character).map_err(|e| e.to_string())?;
+    let mut chances = String::from("condition,skill,luck,potion,p_win\n");
+    for (_, c) in &characters {
+        let p_win = writer.write(c).map_err(|e| e.to_string())?;
+        let potion = c.potion.name();
+        chances += &format!(
+            "{},{},{},{potion},{p_win:.12}\n",
+            c.condition, c.skill, c.luck
+        );
     }
     drop(writer);
-    output.flush().map_err(|e| e.to_string())
+    output.flush().map_err(|e| e.to_string())?;
+    fs::write(folder.join("chances.csv"), chances).map_err(|e| e.to_string())
 }
 
+/// The calculation follows each story to its end, which needs a lot of stack memory.
+/// Only the memory that is used, is taken.
+const STACK_SIZE: usize = 4 << 30;
+
 fn main() -> ExitCode {
-    match run() {
+    let result = std::thread::Builder::new()
+        .stack_size(STACK_SIZE)
+        .spawn(run)
+        .map_err(|e| e.to_string())
+        .and_then(|thread| {
+            thread
+                .join()
+                .unwrap_or_else(|_| Err("the calculation has crashed".to_string()))
+        });
+    match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {
             eprintln!("Error: {message}");

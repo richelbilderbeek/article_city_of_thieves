@@ -13,6 +13,8 @@ These are the changes between
 - Discussion: describe that an AI agent has seen results of players, the author has not
 - Discussion: correct which equipment adds skill, remove a deviation from the book that is solved
 - Methods: the computer game has played the example games, as a control
+- Methods: the calculation supports all rules of the actual game,
+  which is tested on four test games
 - Added the DOI
 - References: added the source of Q learning, added links to books
 

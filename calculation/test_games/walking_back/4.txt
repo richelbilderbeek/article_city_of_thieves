@@ -1,0 +1,4 @@
+A room with an old painting. @
+normal
+option Touch the painting @ if has_not tattoo goto 7
+option Go back @ goto 2

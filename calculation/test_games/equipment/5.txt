@@ -1,0 +1,5 @@
+A healer takes your silver items as payment. @
+normal
+change condition random[1-6]
+change remove all_silver_items
+goto 7

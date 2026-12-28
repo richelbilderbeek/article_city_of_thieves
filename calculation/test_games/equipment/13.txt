@@ -1,0 +1,6 @@
+Three skeletons attack you. @
+normal
+monster first_skeleton 10 5 2
+monster second_skeleton 10 5 2
+monster third_skeleton 9 7 4
+goto 400

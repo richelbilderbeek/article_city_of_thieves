@@ -1,0 +1,4 @@
+Do you have a scorpion brooch? @
+normal
+option Yes @ if any_scorpion_brooch goto 11
+option No @ ifnot any_scorpion_brooch goto 12

@@ -1,0 +1,5 @@
+You are upstairs. @
+normal
+option Go downstairs @ goto 2
+option Open the door @ if has_not_fought zombie goto 10
+option Meet the skeleton @ goto 12

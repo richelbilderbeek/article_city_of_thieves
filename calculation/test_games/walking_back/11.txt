@@ -1,0 +1,7 @@
+You find many things. @
+normal
+change luck 2
+change add lotus_flower
+change add black_pearls
+change add hags_hair
+goto 9

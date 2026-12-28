@@ -1,0 +1,4 @@
+You find a silver arrow. @
+normal
+change add silver_arrow
+goto 2

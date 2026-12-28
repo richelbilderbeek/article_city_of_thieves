@@ -153,6 +153,7 @@ get_corrected_alpha <- function(n_characters) 0.01 / n_characters
 summarize_simulation <- function(comparison) {
   corrected_alpha <- get_corrected_alpha(nrow(comparison))
   data.frame(
+    n_characters = nrow(comparison),
     n_games = unique(comparison$n_games),
     biggest_difference = max(abs(comparison$p_win - comparison$simulated_p_win)),
     lowest_p_value = min(comparison$p_value),

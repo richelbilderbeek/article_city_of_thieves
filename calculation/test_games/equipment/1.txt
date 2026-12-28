@@ -1,0 +1,7 @@
+You find a chainmail coat and a scorpion brooch. @
+normal
+change provisions -8
+change gold -8
+change add chainmail_coat
+change add copper_scorpion_brooch
+goto 2

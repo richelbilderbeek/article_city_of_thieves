@@ -1,0 +1,6 @@
+A blacksmith and a troll attack you. @
+fight
+monster blacksmith 11 8 3
+monster troll 10 6 2
+escape 3 6
+goto 5
