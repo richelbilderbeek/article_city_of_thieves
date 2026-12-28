@@ -96,41 +96,93 @@ until none of these changes by more than 10^-9.
 This value is picked, as it is far smaller than
 any difference that matters to a player.
 
-### Example adventure
+### Example games
 
-Here, I illustrate this method with an example adventure, as shown in Figure 0:
+The methods are tested on four example games, before these are used on
+the actual game. The example games are simple enough to reason about,
+where they follow the same rules as the actual game:
+these have the same 1188 characters, dice rolls, provisions, potions and
+use of luck. Figure E1 shows these games:
 
-![Graph of an example adventure](example.png)
+![Graphs of the four example games](example_games.png)
 
-> Figure 0: an example adventure.
-> Nodes denote the chapter.
+> Figure E1: the four example games.
+> Nodes denote the chapters, where red denotes a fight and blue denotes a luck test.
 > Edges denote the actions.
 
-Note the 'Reward' state here. For this example to be interesting, assume
-that this is a useful item to improve the chances at the final fight.
-Let's assume the following chances:
+ * No danger: each street results in winning the game
+ * Luck test: each street results in the same luck test.
+   The game is won when lucky and lost when unlucky
+ * Two fights: each street results in the same two fights,
+   each against a monster with a skill of 8 and a condition of 10.
+   Between the fights, the player can eat provisions and drink the potion
+ * Different streets: an essential item is needed to win the game.
+   Clock Street gives this item for free,
+   Key Street gives it, after which there are the same two fights as in the
+   game above, and Market Street does not give it
 
-Fight|Has reward|Chance to survive
------|----------|-----------------
-First|NA        |0.9
-Final|No        |0.8
-Final|Yes       |0.9
+As an illustration, these are the chances to win of the game with different
+streets, calculated from the end to the start:
 
-The chance to win is calculated from the end to the start:
+Situation                           |Chance to win
+------------------------------------|----------------------------------
+Final choice, with essential item   |1.0
+Final choice, without essential item|0.0
+Clock Street                        |1.0
+Key Street                          |The chance to win both fights
+Market Street                       |0.0
+First junction                      |That of the best street, i.e. 1.0
 
-Situation                                  |Chance to win
--------------------------------------------|----------------------
-Final boss room, without vital item        |0.0
-Final boss room, with vital item           |0.8
-Final boss room, with vital item and reward|0.9
-Fight monster, with vital item             |0.9 * 0.9 = 0.81
-First junction, with vital item            |max(0.8, 0.81) = 0.81
-First junction, without vital item         |0.0
-Gate                                       |max(0.81, 0.0) = 0.81
+The results of the example games are shown in the same way as
+those of the actual game, i.e. with the same figures, tables and verdicts.
+This is what these look like:
 
-In this way, it can be concluded that it is optimal
-to get the vital item and to fight the monster,
-which results in a chance to win of 0.81.
+Game             |Potion         |Lowest|Highest    |Average|`H_1`   |`H_2`
+-----------------|---------------|------|-----------|-------|--------|--------
+No danger        |Each           |100%  |100%       |100%   |Accepted|Accepted
+Luck test        |Health or skill|58.3% |100%       |83.8%  |Rejected|Rejected
+Luck test        |Luck           |72.2% |100%       |90.7%  |Rejected|Rejected
+Two fights       |Health or skill|23.7% |Nearly 100%|91.9%  |Rejected|Rejected
+Two fights       |Luck           |29.5% |Nearly 100%|93.8%  |Rejected|Rejected
+Different streets|Each           |100%  |100%       |100%   |Accepted|Accepted
+
+> Table E1: the expected lowest, highest and average chance to win per potion,
+> with the verdicts on `H_1` and `H_2`
+
+Game             |Clock Street|Key Street|Market Street|`H_3`
+-----------------|------------|----------|-------------|--------
+No danger        |100%        |100%      |100%         |Accepted
+Luck test        |90.7%       |90.7%     |90.7%        |Accepted
+Two fights       |93.8%       |93.8%     |93.8%        |Accepted
+Different streets|100%        |93.8%     |0%           |Rejected
+
+> Table E2: the expected average chance to win per street,
+> when picking the best potion, with the verdict on `H_3`
+
+These results can be reasoned about:
+
+ * Luck test: the character with the least luck has a luck of 7.
+   Of the 36 outcomes of two dice, 21 are 7 or less,
+   which results in a chance to win of 21 / 36 = 58.3%.
+   The luck potion adds one point of luck: of the 36 outcomes, 26 are 8 or less,
+   which results in a chance to win of 26 / 36 = 72.2%.
+   Skill and condition do not matter
+ * Two fights: a higher condition, skill or luck never decreases the chance to win.
+   The health and skill potion result in the same chance to win:
+   the health potion is not needed, as there are enough provisions to
+   restore all condition between the fights,
+   and the skill potion has no use, as no skill is lost
+ * Different streets: the best street is Clock Street for each character
+
+In the figure that shows the chance to win per character (as Figure 1),
+all characters have the same color for the games with no danger and with
+different streets, where there is a gradient for the other two.
+In the figure that shows the best street per character (as Figure 2),
+all streets are equally good, except for the game with different streets,
+where all characters have the color of Clock Street.
+
+The values in Tables E1 and E2 are calculated by a separate and simpler script,
+`scripts/calculate_example_games.py`, that can only calculate these example games.
 
 ## Measurements
 
@@ -190,7 +242,7 @@ Therefore, the sizes of the differences are reported as well:
  * for `H_1`: the lowest and highest chance to win, and the characters with these
  * for `H_2`: per potion, the average chance to win,
    weighted by the chance of each result of the dice rolls
- * for `H_3`: per street, the average chance to win,
+ * for `H_3`: per street, the average chance to win when picking the best potion,
    weighted by the chance of each result of the dice rolls
 
 The lowest chance to win shows if any player, 'no matter how weak on
@@ -200,7 +252,7 @@ initial dice rolls', is indeed 'able to get through fairly easily'.
 
 There are four controls:
 
- * Example adventure: the calculated chance to win the example adventure is 0.81
+ * Example games: the results are those of Tables E1 and E2
  * Final choice: at the final choice of the game, the chance to win
    is 1.0 for the correct choice and 0.0 for both wrong choices
  * Getting into the city: the best route into the city is the one that

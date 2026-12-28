@@ -7,7 +7,7 @@
 
 Control              |Expected                                      |Verdict
 ---------------------|----------------------------------------------|-------
-Example adventure    |Chance to win is 0.81                         |Passed
+Example games        |Results are those of Tables E1 and E2         |Passed
 Final choice         |Chances to win are 1.0, 0.0 and 0.0           |Passed
 Getting into the city|Best route gives a reward without a fight     |Passed
 Simulation           |Fraction of games won equals the chance to win|Passed
@@ -74,6 +74,7 @@ Key Street   |[number]
 Market Street|[number]
 
 > [Example] Table 4: average chance to win the game per street,
+> when picking the best potion,
 > weighted by the chance of each result of the dice rolls
 
 [Example reasoning] As can be seen in Figure 2,

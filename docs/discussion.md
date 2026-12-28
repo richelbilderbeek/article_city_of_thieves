@@ -64,4 +64,4 @@ This was only one fight: the experiment itself has not been run.
 Until the paper is fully written,
 nothing more is calculated about the outcome of the game.
 The program that does the calculation can be written before that,
-but it is only tested on the example adventure.
+but it is only tested on the example games.
