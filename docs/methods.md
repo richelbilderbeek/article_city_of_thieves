@@ -143,13 +143,13 @@ From looking at the graph of the game, there are approximately
 100 chapters the player will go through before the game is won.
 Each chapter has approximately 2 choices on average.
 This means that a naive learner has to explore 2 to the power of 100
-possibilities, which equals 1.2*10^30 options (1.2 quintillion options).
+possibilities, which equals 1.2*10^30 options (1.2 nonillion options).
 A regular computer (i.e. mine) of 1.6 GHz can do (by definition)
 1.6*10^9 machine-level calculations per second.
 Let's assume something silly, 
 which is that a learner needs 1 machine-level calculation to play the game and update its state.
 That means that 1.2*10^30 / 1.6*10^9 = 7.5*10^20 seconds, which is
-2.4*10^13 years, which is about twice as long as the age of the universe.
+2.4*10^13 years, which is about 1,700 times as long as the age of the universe.
 
 Hence, the problem needs to be simplified.
 

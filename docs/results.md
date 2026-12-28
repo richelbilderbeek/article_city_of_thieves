@@ -54,9 +54,9 @@ potion results in the best chance to win the game.
 
 Hypothesis                                                                |Verdict
 --------------------------------------------------------------------------|-------
-`H_2_CK`: Picking the Clock or Key Street is irrelevant                   |Accepted
-`H_2_KM`: Picking the Key or Market Street is irrelevant                  |Accepted
-`H_2_MC`: Picking the Market or Clock Street is irrelevant                |Accepted
+`H_3_CK`: Picking the Clock or Key Street is irrelevant                   |Accepted
+`H_3_KM`: Picking the Key or Market Street is irrelevant                  |Accepted
+`H_3_MC`: Picking the Market or Clock Street is irrelevant                |Accepted
 
 > [Example] Table 3: results of statistical tests regarding hypothesis `H_3`
 

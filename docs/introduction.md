@@ -22,7 +22,7 @@ or dies.
 > Cover of the first edition of 'City of Thieves'
 
 City of Thieves is an adventure book written by Ian Livingstone in 1984,
-in which the player ventures to the castle of the protagonist,
+in which the player ventures to the castle of the antagonist,
 after having visited a certain person in a medieval city,
 the titular 'City of Thieves'. 
 
@@ -141,7 +141,7 @@ The only additional difference is that using luck decreases that statistic.
 The adventure starts at the gates of the city, the first junction, 
 a bridge at which a vital character lives, some more city streets,
 after which the city is left. If the player has acquired some essential items,
-the adventure goes through a forest, followed by the keep of the protagonist.
+the adventure goes through a forest, followed by the keep of the antagonist.
 The story always goes forwards, that is, each location can only be visited once,
 as the player cannot venture back.
 There is only one location (the keep's 2nd and 3rd [check] floor) in which
