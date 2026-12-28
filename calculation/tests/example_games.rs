@@ -127,7 +127,7 @@ fn creates_csv_files() {
     );
     let potions = create_potions_csv(&measurements);
     assert_eq!(potions.lines().count(), 1 + Potion::ALL.len());
-    assert!(potions.contains("luck,0.722222222,1.000000000,0.907407407,rejected,rejected"));
+    assert!(potions.contains("luck,0.722222222,1.000000000000,0.907407407,rejected,rejected"));
     let streets = create_streets_csv(&measurements);
     assert!(streets.contains("key_street,0.907407407,accepted"));
 }

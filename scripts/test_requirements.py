@@ -362,6 +362,16 @@ class TestRequirements(unittest.TestCase):
             "Table M1 shows the chances to win of the game with different streets, calculated from the end to the start:",
         )
 
+    def test_r6_14(self):
+        """Tests R6.14: The paper describes the software used, with version numbers and references"""
+        self.assert_in(
+            "docs/methods.md",
+            "The calculation is done by a program written in Rust, version 1.100.1.",
+            "The figures and tables are created from these files by scripts written in R, version 4.3.3 `[R Core Team, 2024]`, using the package ggplot2, version 3.4.4 `[Wickham, 2016]`.",
+            "The version of the computer game that is used is commit `c6304c2`",
+        )
+        self.assert_in("scripts/build_computer_game.sh", "version=c6304c2")
+
     def test_r6_15(self):
         """Tests R6.15: The paper describes the random number generator seeds used"""
         self.assert_in(
@@ -477,6 +487,18 @@ class TestRequirements(unittest.TestCase):
             "There has been an informal attempt to solve the game for an optimal character",
             "Hence, the author expects that `H_1` will be rejected. This was only one fight: the experiment itself has not been run.",
         )
+
+    def test_r11_9(self):
+        """Tests R11.9: All scripts needed to run any code for this research are public"""
+        files = git("ls-files").splitlines()
+        for filename in [
+            "calculation/src/main.rs",
+            "figures/create_example_games_page.R",
+            "scripts/build_computer_game.sh",
+            "scripts/run_example_games.sh",
+            "scripts/simulate_example_games.sh",
+        ]:
+            self.assertIn(filename, files)
 
     def test_r11_10(self):
         """Tests R11.10: Whenever the AI agent discovers initial knowledge by the author, this is always mentioned in the paper"""
@@ -649,6 +671,36 @@ class TestRequirements(unittest.TestCase):
         """Tests R17.4: The versions of Rust and all its packages are fixed, using `rust-toolchain.toml` and `Cargo.lock`"""
         self.assertRegex(read("calculation/rust-toolchain.toml"), r'channel = "\d+\.\d+\.\d+"')
         self.assertIn("calculation/Cargo.lock", git("ls-files").splitlines())
+
+    def test_r17_6(self):
+        """Tests R17.6: The simulation is done by the computer game itself, which is written in C++"""
+        self.assert_in("scripts/build_computer_game.sh", "richelbilderbeek/city_of_thieves")
+        self.assert_in("scripts/simulate_example_games.sh", "CityOfThievesConsole")
+
+    def test_r17_7(self):
+        """Tests R17.7: The figures and tables are made in R, from the `.csv` files that are created by the calculation and the simulation"""
+        self.assert_in(
+            "figures/create_example_games_page.R",
+            "characters.csv",
+            "potions.csv",
+            "streets.csv",
+            "simulation.csv",
+        )
+
+    def test_r17_8(self):
+        """Tests R17.8: One script runs everything: the calculation, the simulation and the creation of the figures and tables"""
+        self.assert_in(
+            "scripts/run_example_games.sh",
+            "cargo run",
+            "simulate_example_games.sh",
+            "Rscript figures/create_example_games_page.R",
+        )
+
+    def test_r17_9(self):
+        """Tests R17.9: GitHub Actions runs that script on the example games, for each change of the code. It does not run it on the actual game before the first phase of the paper is finished"""
+        self.assert_in(".github/workflows/check_calculation.yaml", "./scripts/run_example_games.sh")
+        self.assert_in("scripts/run_example_games.sh", "example_games/*")
+        self.assert_in("calculation/src/main.rs", "n_chapters > MAX_CHAPTERS_OF_EXAMPLE_GAME && !IS_PAPER_READY")
 
     def test_r18_1(self):
         """Tests R18.1: The paper has two phases. The first phase describes the experiment without looking at the data. The second phase describes the results and conclusion after having seen the data"""
