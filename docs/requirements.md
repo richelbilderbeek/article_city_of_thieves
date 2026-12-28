@@ -15,7 +15,7 @@ the 'Proof' column describes what is missing.
 ID|Requirement|Status|Proof
 ---|---|---|---
 R1.1|Not all requirements are followed yet, they provide an overview of what is expected|Done|The requirements below with status 'To do'
-R1.2|The paper is mostly written by a human. An AI agent is mostly used to check if all requirements are fulfilled. AI agents are used for small modifications to the text|To do|Missing: methods written by a human, as an AI agent [rewrote the methods](https://github.com/richelbilderbeek/article_city_of_thieves/commit/f8ef21dba88dc28875f29fa359595cc766118731) upon request of the author
+R1.2|The paper is mostly written by a human. An AI agent is mostly used to check if all requirements are fulfilled. AI agents are used for small modifications to the text, and for bigger ones only upon request of the author|Done|The [AI policy](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L3-L18) describes what AI agents did, where [the commit history](https://github.com/richelbilderbeek/article_city_of_thieves/commits/133b10e7c90678dec34ab9a91a884686d3f1dcf2) shows who authored each change
 
 ## R2. Title and authors
 
@@ -92,7 +92,7 @@ R7.6|The paper describes what is concluded if the calculation and the simulation
 
 ID|Requirement|Status|Proof
 ---|---|---|---
-R8.1|The paper describes the result of each hypothesis, for both approaches|To do|Missing: actual results
+R8.1|The paper describes the result of each hypothesis|To do|Missing: actual results
 R8.2|The paper describes the results of the controls|To do|
 R8.3|The paper reports the test statistic, sample size, p value and effect size of each statistical test|To do|
 R8.4|The paper reports the uncertainty of each estimate|To do|
@@ -104,10 +104,10 @@ R8.7|The paper has no example results left|To do|Missing: actual results, all cu
 
 ID|Requirement|Status|Proof
 ---|---|---|---
-R9.1|Each figure and table is numbered and is referred to in the text|To do|Missing: references in the text to Table 3 and Figure S1
+R9.1|Each figure and table is numbered and is referred to in the text|To do|Missing: numbers for the tables in the methods
 R9.2|Each figure and table has a caption that can be understood without reading the text|To do|
 R9.3|Each figure has labelled axes and a legend|To do|
-R9.4|Each figure can be read by the colorblind|To do|Missing: another color scale, as Figures 1 and 3 use a scale from red to green
+R9.4|Each figure can be read by the colorblind|To do|Missing: another color scale, as Figure 1 uses a scale from red to green
 R9.5|A figure shows the chance to win the game, per combination of initial statistics and potion|To do|Missing: actual results, the current figures are examples
 R9.6|A figure shows the best street at the first junction, per combination of initial statistics and potion|To do|Missing: actual results, the current figures are examples
 
@@ -118,8 +118,8 @@ ID|Requirement|Status|Proof
 R10.1|The paper answers each research question|To do|
 R10.2|The conclusions are supported by the results|To do|
 R10.3|The paper compares its results to the claim by the author of the book, and to the literature|To do|
-R10.4|The paper describes the limitations of the research, and their consequences for the conclusions|Done|['Because the optimal strategy avoids this fight, I expect this has no consequence for our conclusions.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/2a79b36b2173550e85a4e8ebee3e657dcdf67bcd/docs/discussion.md?plain=1#L18-L19)<br>['This simplifies the problem quite drastically, as a player's luck is only tested rarely in optimal runs.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/discussion.md?plain=1#L24-L25)
-R10.5|The paper describes the assumption that the simulated player has enough provisions to last the whole game, and what happens if this is untrue|To do|Missing: the description that this assumption is not needed anymore, as the methods calculate the best moment to eat provisions
+R10.4|The paper describes the limitations of the research, and their consequences for the conclusions|Done|['Because the optimal strategy avoids this fight, I expect this has no consequence for our conclusions.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/discussion.md?plain=1#L18-L19)
+R10.5|The paper describes what is assumed about the provisions lasting the whole game|Done|['No assumption is made that the provisions last the whole game. Instead, the best moments to eat these are calculated, which takes into account that provisions can run out.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/discussion.md?plain=1#L21-L23)
 R10.6|The paper describes possible future research|To do|
 
 ## R11. Open science
@@ -142,7 +142,7 @@ R12.2|The paper acknowledges those that helped, but are not an author|Done|['tog
 R12.3|The paper describes the permission by the publisher of the book to convert it to a game|Done|['allowed the conversion from book to game, as long as the game would be free, i.e. not commercial.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/acknowledgements.md?plain=1#L9-L10)
 R12.4|The paper describes the funding, or that there was none|To do|
 R12.5|The paper describes the competing interests, or that there are none|To do|
-R12.6|The paper describes if and how artificial intelligence was used to write it|To do|Missing: that an AI agent rewrote the methods
+R12.6|The paper describes if and how artificial intelligence was used to write it|Done|['To check if the requirements are fulfilled'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L10)<br>['To fix the spelling and/or grammar of the text'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L11)<br>['To point out inconsistencies in the text and, after asking the author, to make the text consistent'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L12)<br>['To add small clarifications, after asking the author'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L13)<br>['To suggest the calculation described in the methods, which was accepted by the author'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L14)<br>['To rewrite the methods, results, discussion and supplementary materials to this calculation, upon request of the author'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L15-L16)
 
 ## R13. References
 
