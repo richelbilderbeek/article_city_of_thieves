@@ -281,6 +281,51 @@ In that case, no hypothesis is answered.
 Instead, the error is fixed, everything is calculated again and
 the error is described in the article.
 
+## Software
+
+The calculation is done by a program written in Rust, version 1.100.1.
+This language is picked, as it is fast and safe,
+and as it allows the version of the language and all packages to be fixed.
+The program uses no packages.
+Its code is in the same repository as this paper, in the folder `calculation`.
+
+The program does the following:
+
+ * It reads the chapter files of a game. These have the same format as those
+   of the computer game, so that the actual game and the example games are
+   read in the same way.
+   If a chapter uses something that the program does not support, it stops with an error
+ * It calculates the chance to win for each of the 1188 characters:
+   once without restrictions and once per street.
+   It starts at the first chapter and, before it calculates the chance to win
+   of a situation, it calculates those of all situations that can come next.
+   Each chance to win is stored, so that each situation is calculated only once.
+   In this way, only situations that can happen are calculated,
+   where the results are the same as when working backwards from the end
+ * It saves three comma-separated files: the measurements per character,
+   the results per potion and the results per street, including the verdicts
+
+The program does not use any code of the computer game, which is written in C++.
+If it did, an error in that code would be in both the
+calculation and the simulation, and the simulation would not detect it.
+
+Each rule of the game is tested by itself, such as eating provisions,
+using luck in a fight and picking the best option.
+Additionally, the program is tested on the four example games:
+its results are those of Tables E1 and E2.
+For the game with two fights, the chances to win of all 1188 characters
+were compared to those of the separate script, which differed by less than 10^-8.
+These tests are run by GitHub Actions for each change of the code.
+The results of the example games can be reproduced by running
+`scripts/run_example_games.sh`.
+
+The program refuses to run on the actual game until this paper is fully written.
+Before that, it must be extended,
+as the example games do not use all rules of the actual game.
+For example, it does not support loops, shops and fights against
+two monsters at the same time yet.
+It does not remove items that cannot be used anymore yet either.
+
 ## Stopping rule
 
 The calculation is done when all situations have a chance to win.
