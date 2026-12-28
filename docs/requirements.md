@@ -153,6 +153,9 @@ R13.1|Each claim that is not shown by the paper itself has a reference|To do|
 R13.2|Each reference is cited in the text, and each citation is in the list of references|To do|Missing: citations in the text
 R13.3|Each reference has a DOI or URL, when available|To do|Missing: a DOI or URL
 R13.4|The paper describes the source of each image made by others|Done|['Cover of the first edition, featuring art by Iain McCaig'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/acknowledgements.md?plain=1#L14)
+R13.5|Sources are properly cited|To do|Missing: citations of Livingstone (1984), where [the book](https://github.com/richelbilderbeek/article_city_of_thieves/blob/7d6c62210bdd48c433a8542c697301793415e4f6/docs/introduction.md?plain=1#L25) and [its 'Hints' section](https://github.com/richelbilderbeek/article_city_of_thieves/blob/7d6c62210bdd48c433a8542c697301793415e4f6/docs/introduction.md?plain=1#L7) are mentioned
+R13.6|Sources are cited using `[author(s), year]`, i.e. they are in `code case`|To do|Missing: code case for [the citation of Bellman (1957)](https://github.com/richelbilderbeek/article_city_of_thieves/blob/7d6c62210bdd48c433a8542c697301793415e4f6/docs/methods.md?plain=1#L15)
+R13.7|If a source is cited, the full citation can be found at the References page|Done|The only citation is [that of Bellman (1957)](https://github.com/richelbilderbeek/article_city_of_thieves/blob/7d6c62210bdd48c433a8542c697301793415e4f6/docs/methods.md?plain=1#L15), which is at [the References page](https://github.com/richelbilderbeek/article_city_of_thieves/blob/7d6c62210bdd48c433a8542c697301793415e4f6/docs/references.md?plain=1#L3)
 
 ## R14. Language and form
 
