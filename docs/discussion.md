@@ -7,16 +7,13 @@ There are some minor deviations from the book:
 In the character generation, a player's skill equals the first dice roll value 
 plus three, where in the book, one is allowed to add six to the dice roll 
 instead. This difference is due to consistency and results in the
-same behavior: the book ignores that the initial armor and sword of the
-player are already accounting for three skill points. These values are
-known because in chapter 408 the starting armor is lost (2 skill points)
-and in chapter 126 the starting sword is lost (1 skill point). 
-
-Chapter 130 has a fight that has a maximum number of rounds.
-In the current implementation of the game, this fight has
-an indefinite number of possible rounds, similar to any regular fight.
-Because the optimal strategy avoids this fight, I expect this has no
-consequence for our conclusions.
+same behavior: the book ignores that the initial shield and sword of the
+player are already accounting for three skill points.
+Carralif's sword adds two skill points: without it,
+the attack strength is 2 points lower (chapter 152),
+and exchanging it for an ordinary sword costs 1 skill point (chapter 126).
+The shield adds one skill point,
+as replacing it by a cursed shield costs 1 skill point (chapter 125).
 
 No assumption is made that the provisions last the whole game.
 Instead, the best moments to eat these are calculated,

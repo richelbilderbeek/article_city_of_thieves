@@ -10,6 +10,7 @@ These are the changes between
 - Introduction: adventure books are not from before the era of computing
 - Introduction: describe earlier work
 - Discussion: describe that an AI agent has seen results of players, the author has not
+- Discussion: correct which equipment adds skill, remove a deviation from the book that is solved
 - Added the DOI
 - References: added the source of Q learning, added links to books
 

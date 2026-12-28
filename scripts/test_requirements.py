@@ -455,13 +455,6 @@ class TestRequirements(unittest.TestCase):
             colors = re.findall(r'"(#[0-9A-Fa-f]{6})"', read(filename))
             self.assertLessEqual(set(colors), okabe_ito)
 
-    def test_r10_4(self):
-        """Tests R10.4: The paper describes the limitations of the research, and their consequences for the conclusions"""
-        self.assert_in(
-            "docs/discussion.md",
-            "Because the optimal strategy avoids this fight, I expect this has no consequence for our conclusions.",
-        )
-
     def test_r10_5(self):
         """Tests R10.5: The paper describes what is assumed about the provisions lasting the whole game"""
         self.assert_in(
