@@ -1,5 +1,3 @@
-# Conclusions and discussion
-
 ## Conclusions
 
 ## Discussions
@@ -33,7 +31,7 @@ and played the game as an adult.
 There has been an informal attempt to solve the game for an optimal character
 (yet, without a potion) using approach 1.
 
-![Payoffs determined by an earlier attempt](final_payoffs.png)
+![](final_payoffs.png)
 
 > Figure 5: Payoffs as determined by an earlier attempt.
 

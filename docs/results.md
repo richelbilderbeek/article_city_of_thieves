@@ -1,11 +1,8 @@
 # Results
 
-> This is a preregistration: all results marked with '[Example]'
-> or '[Example reasoning]' are examples, not actual results.
-
 ## Results: Approach 1
 
-![Example of the chance to win the game per character](test_fig_1.png)
+![](test_fig_1.png)
 
 > [Example] Figure 1: the chance to win the game when played optimally,
 > for the different initial statistics
@@ -42,7 +39,7 @@ Instead, picking a [some] potions gives the highest chance of success.
 Table 2 shows that this is statistically true and the [some] 
 potion results in the best chance to win the game.
 
-![Example of the best street choice per character](test_fig_2.png)
+![](test_fig_2.png)
 
 > [Example] Figure 2: the best street choice at the initial junction,
 > when played optimally, 
@@ -67,7 +64,7 @@ In only one case, the best street to pick is Market Street.
 
 ## Results: Approach 2
 
-![Example of the chance to win the game per character](test_fig_1.png)
+![](test_fig_1.png)
 
 > [Example] Figure 3: the chance to win the game when played optimally,
 > for the different initial statistics
@@ -85,7 +82,7 @@ the game regarding the initial choice of potion.
 This suggests that `H_2` can be rejected.
 Instead, picking a [some] potions gives the highest chance of success.
 
-![Example of the best street choice per character](test_fig_2.png)
+![](test_fig_2.png)
 
 > [Example] Figure 4: the best street choice at the initial junction,
 > when played optimally, 

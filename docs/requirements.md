@@ -15,7 +15,7 @@ the 'Proof' column describes what is missing.
 ID|Requirement|Status|Proof
 ---|---|---|---
 R1.1|Not all requirements are followed yet, they provide an overview of what is expected|Done|The requirements below with status 'To do'
-R1.2|The paper is completely written by a human. An AI agent is used if the human fulfilled all requirements of a high-quality paper|To do|Missing: a human-written version of the texts by an AI agent, which are [a sentence in the introduction](https://github.com/richelbilderbeek/article_city_of_thieves/blob/21a057aa931fbb8cbf258f5fb3dacb28878efdd8/docs/introduction.md?plain=1#L44) and [a note at the results](https://github.com/richelbilderbeek/article_city_of_thieves/blob/21a057aa931fbb8cbf258f5fb3dacb28878efdd8/docs/results.md?plain=1#L3-L4)
+R1.2|The paper is completely written by a human. An AI agent is used if the human fulfilled all requirements of a high-quality paper|Done|The text of the paper is word for word the same as [the version from before an AI agent worked on this repository](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e169f01c803af63f2fbf22327f345a1b1de1a78e/README.md)
 
 ## R2. Title and authors
 
@@ -47,7 +47,7 @@ R4.3|The paper describes what is already known, with references to the literatur
 R4.4|The paper describes the knowledge gap|Done|['It is an open question, which potion is best to pick.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/introduction.md?plain=1#L89)<br>['It is unknown which of these three streets results in the highest chance of success.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/introduction.md?plain=1#L173-L174)
 R4.5|The paper describes the claim by the author of the book that is challenged, with a reference|To do|Missing: the reference, the claim itself is there
 R4.6|The paper describes the rules of the game, in enough detail for a reader that does not know the book|To do|Missing: how a fight and a test of luck or skill are resolved
-R4.7|The paper defines each term before it is used, and describes which terms mean the same, such as 'health' and 'condition'|To do|Missing: definitions of terms such as 'epoch' and 'agent'
+R4.7|The paper defines each term before it is used, and describes which terms mean the same, such as 'health' and 'condition'|To do|Missing: definitions of terms such as 'epoch' and 'agent', and that health and condition are the same
 
 ## R5. Hypotheses
 

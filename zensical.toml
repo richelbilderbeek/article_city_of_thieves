@@ -21,7 +21,7 @@ nav = [
   "hypotheses.md",
   "methods.md",
   "results.md",
-  "discussion.md",
+  { "Conclusions and discussion" = "discussion.md"},
   "references.md",
   "supplementary_materials.md",
   "solution.md",

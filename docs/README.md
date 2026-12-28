@@ -1,8 +1,6 @@
 # City of Thieves solved
 
  * [Preregistration at Open Science Foundation](https://osf.io/7j5fc)
- * [Article as PDF](article.pdf)
- * [The game 'City of Thieves'](https://richelbilderbeek.github.io/city_of_thieves/)
 
 ## Abstract
 

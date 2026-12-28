@@ -228,7 +228,7 @@ the probabily to survive can be calculated.
 
 Here, I illustrate this method with an example adventure:
 
-![Graph of an example adventure](example.png)
+![](example.png)
 
 > Figure -1: an example adventure.
 > Nodes denote the chapter.
@@ -240,7 +240,7 @@ that this is a useful item to inprove the chances at the final fight.
 In this graph, there are 8 ways to traverse the graph.
 Using the same simplification, this results in this graph:
 
-![Simplified graph of an example adventure](simplified_example.png)
+![](simplified_example.png)
 
 > Figure 0: an example adventure.
 > Nodes denote the chapter.
