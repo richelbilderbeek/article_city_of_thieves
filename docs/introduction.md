@@ -4,7 +4,8 @@
 > no matter how weak on initial dice rolls,
 > should be able to get through fairly easily. 
 >
-> Ian Livingstone, in the 'Hints' section of 'City of Thieves' `[Livingstone, 1983]`
+> Ian Livingstone, in the 'Hints' section (page 16) of 'City of Thieves'
+> `[Livingstone, 1983]`
 
 ## Adventure books
 
