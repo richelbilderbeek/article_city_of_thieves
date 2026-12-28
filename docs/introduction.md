@@ -177,5 +177,7 @@ probability of finishing the game (`H_3`).
 
 ## Conclusion
 
-This research answers all the questions a player of 'City of Thieves'
+This research is the first experiment that
+answers all the questions a player of 'City of Thieves'
 may have, solving one more puzzle that has plagued humanity for decades.
+
