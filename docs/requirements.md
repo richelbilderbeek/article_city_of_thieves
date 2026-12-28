@@ -174,3 +174,21 @@ ID|Requirement|Status|Proof
 ---|---|---|---
 R15.1|The paper is transparent in its AI usage|Done|['AI agents are used in all parts of this paper in a transparent way, as the `git` commit history shows the author of each commit.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/65058b9ddb2b83161db7009eac059b12e0e92161/docs/supplementary_materials.md?plain=1#L5-L6)
 R15.2|The version commit history is transparent in who/what authored a commit|Done|[The commit history](https://github.com/richelbilderbeek/article_city_of_thieves/commits/07099118dfec9947842659a0a4236928c7be0ab2) shows the author of each commit, such as [a commit by the author of the paper](https://github.com/richelbilderbeek/article_city_of_thieves/commit/e169f01c803af63f2fbf22327f345a1b1de1a78e), [a commit by a contributor](https://github.com/richelbilderbeek/article_city_of_thieves/commit/819637c64d6972e634635b0c9a86df9ef0f9f059) and [a commit by an AI agent](https://github.com/richelbilderbeek/article_city_of_thieves/commit/07099118dfec9947842659a0a4236928c7be0ab2)
+
+## R16. Badges
+
+These are the requirements to get
+[the badges for open research practices](https://www.cos.io/blog/badges-for-open-research-practices-available-on-osf-registrations)
+at the Open Science Foundation (OSF),
+together with [the criteria for these badges](https://osf.io/tvyxz/wiki/1.%20view%20the%20badges).
+
+ID|Requirement|Status|Proof
+---|---|---|---
+R16.1|Badge 'Data': the data needed to reproduce the results is publicly available|To do|Missing: the data
+R16.2|Badge 'Analytic code': the code needed to reproduce the analysis is publicly available|To do|Missing: the code
+R16.3|Badge 'Materials': the parts of the methods needed to reproduce the procedure and analysis are publicly available, such as the game and the example games|To do|Missing: a DOI, the game and example games are public already
+R16.4|Badge 'Papers': the paper is publicly available, for example as a preprint|To do|Missing: a DOI, the paper is public already
+R16.5|Badge 'Supplements': the other resources of the study are publicly available, such as the requirements|To do|Missing: a DOI, the requirements are public already
+R16.6|Each of these resources is stored in a permanent way, i.e. it has a DOI, a time stamp and cannot be changed|To do|
+R16.7|Each of these resources is linked to the OSF registration of this paper, by its DOI|To do|
+R16.8|The data has a data dictionary, i.e. a description of each variable|To do|Missing: the data
