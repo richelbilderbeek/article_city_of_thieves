@@ -17,7 +17,7 @@ or dies.
 
 ## City of Thieves
 
-![](Ff5puffin.jpg)
+![Cover of the first edition of 'City of Thieves'](Ff5puffin.jpg)
 
 > Cover of the first edition of 'City of Thieves'
 
@@ -41,6 +41,7 @@ as anekdotal evidence suggests otherwise.
 ### Three statistics description
 
 A character has three statistics: health, skill and luck. 
+Health is also called condition, as the book does: these are the same statistic.
 More health allows a player to take more damage,
 for example, taking hits in combat.
 More skill allows a player to be better in combat,

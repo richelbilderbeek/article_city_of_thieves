@@ -13,7 +13,7 @@ AI agents are used:
 
 ## Stopping rule
 
-![](fig_s1.png)
+![Example of payoffs in time for the final decision](fig_s1.png)
 
 > [This is an example] Figure S1: 
 > payoffs for a possible character (i.e. combination of health, skill, luck and initial potion)
@@ -31,7 +31,7 @@ AI agents are used:
 
 Figure S2 shows part of the graphs' section where the initial junction is.
 
-![](fig_s2.png)
+![Graph of the game at the first junction](fig_s2.png)
 
 > [Example] Figure S2: graph of the game at the first junction,
 > in which the nodes are the chapters,
@@ -47,13 +47,13 @@ is played optimally.
 
 As a control, I show the estimated payoffs for a best and a worst character.
 
-![](fig_s3.png)
+![Example of payoffs of the three streets for the best character](fig_s3.png)
 
 > [Example] Figure S3: estimated payoffs for the three streets that can be picked
 > at the first junction 
 > for a player with the best dice rolls and a luck potion.
 
-![](fig_s4.png)
+![Example of payoffs of the three streets for the worst character](fig_s4.png)
 
 > [Example] Figure S4: estimated payoffs for the three streets that can be picked
 > at the first junction 
@@ -66,7 +66,7 @@ is worse.
 
 ## Getting into the city
 
-![](city_gate.png)
+![Graph of the chapters to get into the city](city_gate.png)
 
 > Figure S5: graph of the chapters to get into the city.
 > Chapter 1 is the starting chapter.
