@@ -1,9 +1,10 @@
 # Introduction
 
 > The one true way involves a minimum of risk and any player, 
-> no matter how weak on initial dice rolls, should be able to get through fairly easily. 
+> no matter how weak on initial dice rolls,
+> should be able to get through fairly easily. 
 >
-> Ian Livingstone
+> Ian Livingstone, in the 'Hints' section of 'City of Thieves'
 
 ## Adventure books
 
