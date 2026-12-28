@@ -179,3 +179,21 @@ Walking back|100,000|0.34%|0.0071|0|Passed
 > Table E4: the simulation of the test games compared to the calculation,
 > with the biggest difference between the fraction of games won
 > and the chance to win of 108 characters
+
+## Without luck in fights
+
+If the calculation takes too long or needs too much memory,
+it is done again without the use of luck in fights,
+as described in [the methods](methods.md#stopping-rule).
+Table E5 shows the simulation of this for the games with fights,
+for the same characters as in Table E4.
+
+Game|Games per character|Biggest difference|Lowest p value|Characters that differ|Verdict
+---|---|---|---|---|---
+Two fights|100,000|0.35%|0.019|0|Passed
+Equipment|100,000|0.26%|0.012|0|Passed
+Fights|100,000|0.34%|0.0024|0|Passed
+Walking back|100,000|0.25%|0.016|0|Passed
+
+> Table E5: as Table E4, for the games with fights,
+> where the player never uses luck in a fight

@@ -49,7 +49,7 @@ def luck_test(condition, skill, luck, potion):
     return chance_to_be_lucky(luck + (potion == "luck"))
 
 
-def two_fights(initial_condition, skill, initial_luck, potion):
+def two_fights(initial_condition, skill, initial_luck, potion, uses_luck=True):
     """Two fights, with a rest in between to eat and drink.
 
     The 10 provisions always suffice to restore the condition fully."""
@@ -75,6 +75,9 @@ def two_fights(initial_condition, skill, initial_luck, potion):
         def after(new_condition, new_monster, new_luck):
             return fight(n_fights, new_condition, new_monster, new_luck, has_luck_potion)
 
+        if not uses_luck:
+            return (hit * after(condition, monster - 2, luck)
+                    + (1 - hit) * after(condition - 2, monster, luck))
         lucky = chance_to_be_lucky(luck)
         less_luck = max(luck - 1, 0)
         after_hit = max(
@@ -90,7 +93,13 @@ def two_fights(initial_condition, skill, initial_luck, potion):
     return start_fight(2, initial_luck, potion == "luck")
 
 
-for name, game in (("Luck test", luck_test), ("Two fights", two_fights)):
+def two_fights_without_luck(*character):
+    """The fallback of the stopping rule: never use luck in fights"""
+    return two_fights(*character, uses_luck=False)
+
+
+for name, game in (("Luck test", luck_test), ("Two fights", two_fights),
+                   ("Two fights, without using luck", two_fights_without_luck)):
     print(name)
     for potion in POTIONS:
         chances = [game(*character, potion) for character in CHARACTERS]

@@ -410,3 +410,12 @@ or if it needs more memory than the computer has,
 it is stopped and done again without the use of luck in fights,
 as this reduces the number of situations.
 In that case, this is described as a limitation in the discussion.
+
+Without the use of luck in fights, the player never uses luck
+after hitting a monster, after being hit by it, or when escaping from it.
+The player still tests its luck when the story asks for it.
+The program can already do this calculation.
+For the example game with two fights, its results are the same as
+those of the separate script.
+As shown in [Table E5](example_games_results.md#without-luck-in-fights),
+the simulation also matches this calculation for the games with fights.

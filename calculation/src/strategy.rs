@@ -6,7 +6,9 @@
 
 use std::io::{self, Write};
 
-use crate::calculation::{BestChoice, Calculation, Choice, GivenUp, Question, name_potion};
+use crate::calculation::{
+    BestChoice, Calculation, Choice, GivenUp, LuckInFights, Question, name_potion,
+};
 use crate::character::Character;
 use crate::game::{DEFEATED, Game, POTIONS};
 use crate::situation::NONE;
@@ -46,11 +48,16 @@ pub struct StrategyWriter<'a, W: Write> {
 }
 
 impl<'a, W: Write> StrategyWriter<'a, W> {
-    pub fn new(game: &'a Game, junction: usize, mut output: W) -> io::Result<Self> {
+    pub fn new(
+        game: &'a Game,
+        junction: usize,
+        luck_in_fights: LuckInFights,
+        mut output: W,
+    ) -> io::Result<Self> {
         writeln!(output, "{STRATEGY_HEADER}")?;
         Ok(StrategyWriter {
             game,
-            calculation: Calculation::new(game, junction),
+            calculation: Calculation::new(game, junction, luck_in_fights),
             output,
         })
     }
@@ -151,7 +158,7 @@ mod tests {
     fn write_strategy(chapters: &[(usize, &str)], characters: &[Character]) -> Vec<String> {
         let game = parse(chapters).unwrap();
         let mut output = Vec::new();
-        let mut writer = StrategyWriter::new(&game, 0, &mut output).unwrap();
+        let mut writer = StrategyWriter::new(&game, 0, LuckInFights::Allowed, &mut output).unwrap();
         for character in characters {
             writer.write(character).unwrap();
         }

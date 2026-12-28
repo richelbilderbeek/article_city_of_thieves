@@ -3,6 +3,7 @@
 
 use std::path::Path;
 
+use calculation::calculation::LuckInFights;
 use calculation::character::Potion;
 use calculation::game::Game;
 use calculation::results::{
@@ -11,9 +12,13 @@ use calculation::results::{
 };
 
 fn measure_example_game(name: &str) -> Vec<Measurement> {
+    measure_with(name, LuckInFights::Allowed)
+}
+
+fn measure_with(name: &str, luck_in_fights: LuckInFights) -> Vec<Measurement> {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("example_games");
     let game = Game::read(&folder.join(name)).unwrap();
-    let measurements = measure(&game);
+    let measurements = measure(&game, luck_in_fights);
     assert_eq!(measurements.len(), 1188);
     measurements
 }
@@ -71,6 +76,23 @@ fn two_fights() {
     assert_percentages(average_per_street(&measurements), [93.7652; 3]);
     assert!(!is_h_2_accepted(&measurements));
     assert!(is_h_3_accepted(&measurements));
+}
+
+/// The fallback of the stopping rule
+#[test]
+fn two_fights_without_luck() {
+    let measurements = measure_with("two_fights", LuckInFights::NeverUsed);
+    assert_potions(&measurements, [[16.1674, 100.0, 86.0619]; 3], false);
+    assert!(is_h_2_accepted(&measurements));
+}
+
+#[test]
+fn a_test_of_luck_remains_without_luck_in_fights() {
+    let with_luck = measure_with("luck_test", LuckInFights::Allowed);
+    let without_luck = measure_with("luck_test", LuckInFights::NeverUsed);
+    for (a, b) in with_luck.iter().zip(&without_luck) {
+        assert!((a.p_win - b.p_win).abs() < 1e-12);
+    }
 }
 
 #[test]

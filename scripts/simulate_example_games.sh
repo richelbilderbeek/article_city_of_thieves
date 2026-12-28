@@ -27,10 +27,9 @@ export n_games n_parts
 simulate_part() {
   set -e
   game_folder="$1"
-  part="$2"
-  folder="$3/$part"
-  ./calculation/target/release/calculation \
-    --strategy "$game_folder" "$folder" "$part" "$n_parts"
+  folder="$2/$3"
+  ./calculation/target/release/calculation "${@:4}" \
+    --strategy "$game_folder" "$folder" "$3" "$n_parts"
   ./computer_game/Console/CityOfThievesConsole \
     --simulate "$game_folder" "$folder/characters.csv" "$folder/strategy.csv" \
     "$n_games" "$folder/results.csv"
@@ -38,21 +37,16 @@ simulate_part() {
 }
 export -f simulate_part
 
-(cd calculation && cargo build --release --locked --quiet)
-
-for game_folder in calculation/example_games/* calculation/test_games/*; do
-  game="$(basename "$game_folder")"
+# Simulate a game: the folder with chapters, the name of the results,
+# one in how many parts to do and any options of the calculation
+simulate_game() {
+  game_folder="$1"
+  game="$2"
+  parts="$(seq 1 "$3" "$n_parts")"
   echo "Simulating $game: $n_games games per character"
   temp_folder="$(mktemp -d)"
-  # The test games have more situations, hence only one in eleven parts is done,
-  # which is 108 characters
-  step=1
-  if [[ "$game_folder" == calculation/test_games/* ]]; then
-    step=11
-  fi
-  parts="$(seq 1 "$step" "$n_parts")"
   echo "$parts" | xargs --max-procs="$(nproc)" -I {} \
-    bash -c 'simulate_part "$@"' _ "$game_folder" {} "$temp_folder"
+    bash -c 'simulate_part "$@"' _ "$game_folder" "$temp_folder" {} "${@:4}"
 
   mkdir -p "calculation/results/$game"
   for name in results chances; do
@@ -63,4 +57,23 @@ for game_folder in calculation/example_games/* calculation/test_games/*; do
     done
   done
   rm -r "$temp_folder"
+}
+
+(cd calculation && cargo build --release --locked --quiet)
+
+for game_folder in calculation/example_games/*; do
+  simulate_game "$game_folder" "$(basename "$game_folder")" 1
+done
+
+# The test games have more situations, hence only one in eleven parts is done,
+# which is 108 characters
+for game_folder in calculation/test_games/*; do
+  simulate_game "$game_folder" "$(basename "$game_folder")" 11
+done
+
+# The fallback of the stopping rule, for the games with fights
+for game_folder in calculation/example_games/two_fights \
+  calculation/test_games/{equipment,fights,walking_back}; do
+  simulate_game "$game_folder" "$(basename "$game_folder")_without_luck_in_fights" 11 \
+    --without-luck-in-fights
 done

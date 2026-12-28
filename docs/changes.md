@@ -16,6 +16,7 @@ These are the changes between
 - Methods: the calculation supports all rules of the actual game,
   which is tested on four test games
 - Methods: the stopping rule also describes what is done when there is too little memory
+- Methods: the calculation without luck in fights, as used in the stopping rule, is tested
 - Added the DOI
 - References: added the source of Q learning, added links to books
 

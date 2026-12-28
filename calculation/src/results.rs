@@ -2,7 +2,7 @@
 
 use std::fmt::Write;
 
-use crate::calculation::Calculation;
+use crate::calculation::{Calculation, LuckInFights};
 use crate::character::{Character, Potion, create_all_characters};
 use crate::game::Game;
 
@@ -28,8 +28,8 @@ pub struct Measurement {
 }
 
 /// Do the measurements for all characters.
-pub fn measure(game: &Game) -> Vec<Measurement> {
-    let mut calculation = Calculation::new(game, JUNCTION);
+pub fn measure(game: &Game, luck_in_fights: LuckInFights) -> Vec<Measurement> {
+    let mut calculation = Calculation::new(game, JUNCTION, luck_in_fights);
     create_all_characters()
         .into_iter()
         .map(|character| {

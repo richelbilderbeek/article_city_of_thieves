@@ -3,6 +3,7 @@ use std::io::{BufWriter, Write};
 use std::path::Path;
 use std::process::ExitCode;
 
+use calculation::calculation::LuckInFights;
 use calculation::character::{Character, create_all_characters};
 use calculation::game::Game;
 use calculation::results::{
@@ -48,16 +49,24 @@ const USAGE: &str = "usage:
   calculation --strategy [game folder] [strategy folder] [part] [number of parts]
   calculation --check [game folder]
 
+Start with --without-luck-in-fights to never use luck in fights,
+which is only for when the calculation takes too long or needs too much memory
+
 --check only checks if the chapters can be read, which calculates nothing";
 
 fn run() -> Result<(), String> {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
     let arguments: Vec<&str> = arguments.iter().map(String::as_str).collect();
-    match arguments.as_slice() {
+    let (luck_in_fights, arguments) = match arguments.as_slice() {
+        ["--without-luck-in-fights", others @ ..] => (LuckInFights::NeverUsed, others),
+        all => (LuckInFights::Allowed, all),
+    };
+    match arguments {
         ["--strategy", game_folder, strategy_folder, part, n_parts] => {
             let parse = |s: &str| s.parse::<usize>().map_err(|e| format!("'{s}': {e}"));
             save_strategy(
                 &read_game(game_folder)?,
+                luck_in_fights,
                 Path::new(strategy_folder),
                 parse(part)?,
                 parse(n_parts)?,
@@ -69,9 +78,11 @@ fn run() -> Result<(), String> {
             println!("All {} chapters can be read", game.chapters.len());
             Ok(())
         }
-        [game_folder, results_folder] => {
-            save_results(&read_game(game_folder)?, Path::new(results_folder))
-        }
+        [game_folder, results_folder] => save_results(
+            &read_game(game_folder)?,
+            luck_in_fights,
+            Path::new(results_folder),
+        ),
         _ => Err(USAGE.to_string()),
     }
 }
@@ -82,8 +93,8 @@ fn read_game(folder: &str) -> Result<Game, String> {
     Game::read(folder)
 }
 
-fn save_results(game: &Game, folder: &Path) -> Result<(), String> {
-    let measurements = measure(game);
+fn save_results(game: &Game, luck_in_fights: LuckInFights, folder: &Path) -> Result<(), String> {
+    let measurements = measure(game, luck_in_fights);
     fs::create_dir_all(folder).map_err(|e| e.to_string())?;
     for (filename, csv) in [
         ("characters.csv", create_characters_csv(&measurements)),
@@ -111,7 +122,13 @@ fn characters_of_part(part: usize, n_parts: usize) -> Result<Vec<(usize, Charact
 
 /// Save the best choices of some characters, in the format of the computer game.
 /// As the files of all characters together are big, these are split up in parts.
-fn save_strategy(game: &Game, folder: &Path, part: usize, n_parts: usize) -> Result<(), String> {
+fn save_strategy(
+    game: &Game,
+    luck_in_fights: LuckInFights,
+    folder: &Path,
+    part: usize,
+    n_parts: usize,
+) -> Result<(), String> {
     let characters = characters_of_part(part, n_parts)?;
     fs::create_dir_all(folder).map_err(|e| e.to_string())?;
     let create = |filename: &str| {
@@ -126,7 +143,8 @@ fn save_strategy(game: &Game, folder: &Path, part: usize, n_parts: usize) -> Res
         .map_err(|e| e.to_string())?;
 
     let mut output = create("strategy.csv")?;
-    let mut writer = StrategyWriter::new(game, JUNCTION, &mut output).map_err(|e| e.to_string())?;
+    let mut writer = StrategyWriter::new(game, JUNCTION, luck_in_fights, &mut output)
+        .map_err(|e| e.to_string())?;
     let mut chances = String::from("condition,skill,luck,potion,p_win\n");
     for (_, c) in &characters {
         let p_win = writer.write(c).map_err(|e| e.to_string())?;

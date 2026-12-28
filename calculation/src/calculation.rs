@@ -92,6 +92,14 @@ fn strength_in_fight(situation: &Situation, fight: &Fight) -> i32 {
     situation.strength() + i32::from(fight.attack_strength)
 }
 
+/// If the player can use luck in fights, which includes escaping from these.
+/// Without it, there are fewer situations. This is the fallback of the stopping rule in the paper.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LuckInFights {
+    Allowed,
+    NeverUsed,
+}
+
 /// Without any chance to be lucky, using luck always has a worse outcome.
 /// Hence, this is not considered.
 fn choices_to_use_luck(situation: &Situation) -> &'static [Choice] {
@@ -155,6 +163,7 @@ pub struct Calculation<'a> {
     game: &'a Game,
     /// The chapter where a street is picked
     junction: usize,
+    luck_in_fights: LuckInFights,
     chapters_before_junction: HashSet<usize>,
     values: HashMap<Situation, Value, BuildHasherDefault<FastHasher>>,
     unfinished: Unfinished,
@@ -166,10 +175,11 @@ pub struct Calculation<'a> {
 type Origin = Situation;
 
 impl<'a> Calculation<'a> {
-    pub fn new(game: &'a Game, junction: usize) -> Calculation<'a> {
+    pub fn new(game: &'a Game, junction: usize, luck_in_fights: LuckInFights) -> Calculation<'a> {
         Calculation {
             game,
             junction,
+            luck_in_fights,
             chapters_before_junction: game.chapters_that_can_reach(junction),
             values: HashMap::default(),
             unfinished: Unfinished::default(),
@@ -237,10 +247,15 @@ impl<'a> Calculation<'a> {
             items,
             gold,
             arrows,
+            has_luck_test,
             ..
         } = self.game.relevances[&chapter];
         let lowest_luck = self.game.relevances[&chapter].lowest_luck();
         situation.luck = situation.luck.max(lowest_luck);
+        if self.luck_in_fights == LuckInFights::NeverUsed && !has_luck_test {
+            situation.luck = 0;
+            situation.initial_luck = 0;
+        }
         situation.items &= items;
         if !gold {
             situation.gold = 0;
@@ -365,6 +380,14 @@ impl<'a> Calculation<'a> {
             get_value(self, best);
         }
         highest
+    }
+
+    /// The choices when the player has lost condition in a fight, or when escaping.
+    fn choices_to_use_luck_after_damage(&self, situation: &Situation) -> &'static [Choice] {
+        match self.luck_in_fights {
+            LuckInFights::Allowed => choices_to_use_luck(situation),
+            LuckInFights::NeverUsed => &NO_OR_YES[..1],
+        }
     }
 
     /// The average of two values, weighted by the chance on the first.
@@ -837,7 +860,9 @@ impl<'a> Calculation<'a> {
             Question::UseLuckAfterHit,
             &situation,
             // Hitting a monster less hard could be useful, to escape or to win later
-            if fight.escape.is_some() || fight.max_rounds.is_some() {
+            if self.luck_in_fights == LuckInFights::NeverUsed {
+                &NO_OR_YES[..1]
+            } else if fight.escape.is_some() || fight.max_rounds.is_some() {
                 &NO_OR_YES
             } else {
                 choices_to_use_luck(&situation)
@@ -870,7 +895,7 @@ impl<'a> Calculation<'a> {
         self.choose(
             Question::UseLuckAfterBeingHit,
             asked_in,
-            choices_to_use_luck(&situation),
+            self.choices_to_use_luck_after_damage(&situation),
             &|c, choice| match choice {
                 Choice::Yes => c.test_luck(
                     situation,
@@ -954,7 +979,7 @@ impl<'a> Calculation<'a> {
         self.choose(
             Question::UseLuckWhenEscaping,
             asked_in,
-            choices_to_use_luck(&situation),
+            self.choices_to_use_luck_after_damage(&situation),
             &|c, choice| match choice {
                 Choice::Yes => c.test_luck(
                     situation,
@@ -1217,7 +1242,7 @@ mod tests {
 
     fn chance_of(chapters: &[(usize, &str)], situation: Situation) -> f64 {
         let game = parse(chapters).unwrap();
-        Calculation::new(&game, NO_JUNCTION).chance(situation)
+        Calculation::new(&game, NO_JUNCTION, LuckInFights::Allowed).chance(situation)
     }
 
     fn assert_close(a: f64, b: f64) {
@@ -1421,7 +1446,7 @@ mod tests {
             LOST,
         ])
         .unwrap();
-        let mut calculation = Calculation::new(&game, NO_JUNCTION);
+        let mut calculation = Calculation::new(&game, NO_JUNCTION, LuckInFights::Allowed);
         let choices = calculation.record(&character(20, 6, 7, Potion::Health));
         let picked: Vec<Choice> = choices.iter().map(|c| c.choice).collect();
         assert_eq!(picked, [Choice::Option(3, None), Choice::Option(8, None)]);
@@ -1436,7 +1461,7 @@ mod tests {
             WON,
         ])
         .unwrap();
-        let mut calculation = Calculation::new(&game, 74);
+        let mut calculation = Calculation::new(&game, 74, LuckInFights::Allowed);
         let character = character(20, 6, 7, Potion::Skill);
         assert_eq!(calculation.chance_to_win(&character, None), 1.0);
         assert_eq!(calculation.chance_to_win(&character, Some(8)), 0.0);

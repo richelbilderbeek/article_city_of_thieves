@@ -18,7 +18,7 @@ cargo test --release
 Calculate the results of all example games, let the computer game play these and the test games,
 and create the page with these results, from the folder above this one.
 This needs R, ggplot2 and what [the script that builds the computer game](../scripts/build_computer_game.sh)
-needs, and takes around 40 minutes on two processors:
+needs, and takes around 45 minutes on two processors:
 
 ```bash
 ./scripts/run_example_games.sh
@@ -36,6 +36,14 @@ cargo run --release -- --strategy example_games/two_fights strategy_folder 1 99
 This creates the files `characters.csv` and `strategy.csv`,
 in [the format of the computer game](https://richelbilderbeek.github.io/city_of_thieves/misc/simulation/#files),
 and the file `chances.csv` with the chance to win of each of these characters.
+
+If a calculation takes too long or needs too much memory, it can be done
+without the use of luck in fights, as described in
+[the stopping rule](../docs/methods.md#stopping-rule):
+
+```bash
+cargo run --release -- --without-luck-in-fights example_games/two_fights results/two_fights_without_luck_in_fights
+```
 
 ## Actual game
 

@@ -240,6 +240,8 @@ pub struct Relevance {
     pub items: Items,
     pub gold: bool,
     pub arrows: bool,
+    /// Can the story still ask to test your luck, outside of fights?
+    pub has_luck_test: bool,
     /// All the luck that can still be gained, without that of a potion of luck,
     /// as that potion restores the luck to its initial value
     pub luck_gain: i8,
@@ -393,6 +395,7 @@ impl Game {
                 all.items |= own[&chapter].items;
                 all.gold |= own[&chapter].gold;
                 all.arrows |= own[&chapter].arrows;
+                all.has_luck_test |= own[&chapter].has_luck_test;
                 all.luck_gain += own[&chapter].luck_gain;
             }
             self.relevances.insert(number, all);
@@ -446,7 +449,10 @@ impl Game {
                     }
                 }
             }
-            Kind::TestLuck(..) => relevance.items |= ITEMS_THAT_CHANGE_LUCK,
+            Kind::TestLuck(..) => {
+                relevance.items |= ITEMS_THAT_CHANGE_LUCK;
+                relevance.has_luck_test = true;
+            }
             Kind::TestSkill(..) => relevance.items |= ITEMS_THAT_CHANGE_SKILL,
             Kind::Fight(_) => {
                 relevance.items |=

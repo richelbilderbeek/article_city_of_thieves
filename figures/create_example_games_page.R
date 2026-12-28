@@ -23,6 +23,14 @@ test_games <- c(
   walking_back = "Walking back"
 )
 
+# The fallback of the stopping rule, for the games with fights
+games_without_luck_in_fights <- c(
+  two_fights_without_luck_in_fights = "Two fights",
+  equipment_without_luck_in_fights = "Equipment",
+  fights_without_luck_in_fights = "Fights",
+  walking_back_without_luck_in_fights = "Walking back"
+)
+
 figures_folder <- "docs/example_games"
 dir.create(figures_folder, showWarnings = FALSE)
 
@@ -94,7 +102,8 @@ summarize_games <- function(game_names, chances_filename) {
 
 summaries <- summarize_games(games, "characters.csv")
 test_summaries <- summarize_games(test_games, "chances.csv")
-n_test_characters <- unique(test_summaries$n_characters)
+without_luck_summaries <- summarize_games(games_without_luck_in_fights, "chances.csv")
+n_test_characters <- unique(c(test_summaries$n_characters, without_luck_summaries$n_characters))
 stopifnot(all(summaries$n_characters == 1188), length(n_test_characters) == 1)
 
 page <- c(
@@ -124,12 +133,22 @@ page <- c(
   create_simulation_table(test_summaries), "",
   "> Table E4: the simulation of the test games compared to the calculation,",
   "> with the biggest difference between the fraction of games won",
-  paste("> and the chance to win of", n_test_characters, "characters")
+  paste("> and the chance to win of", n_test_characters, "characters"), "",
+  "## Without luck in fights", "",
+  "If the calculation takes too long or needs too much memory,",
+  "it is done again without the use of luck in fights,",
+  "as described in [the methods](methods.md#stopping-rule).",
+  "Table E5 shows the simulation of this for the games with fights,",
+  "for the same characters as in Table E4.", "",
+  create_simulation_table(without_luck_summaries), "",
+  "> Table E5: as Table E4, for the games with fights,",
+  "> where the player never uses luck in a fight"
 )
 
 writeLines(page, "docs/example_games_results.md")
 
 # The page is created first, as it shows what is wrong
-if (any(c(summaries$verdict, test_summaries$verdict) != "Passed")) {
+verdicts <- c(summaries$verdict, test_summaries$verdict, without_luck_summaries$verdict)
+if (any(verdicts != "Passed")) {
   stop("the simulation does not match the calculation, see docs/example_games_results.md")
 }
