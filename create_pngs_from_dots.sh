@@ -1,6 +1,6 @@
 #!/bin/bash
-dot -Tpng example.dot -o example.png
-dot -Tpng simplified_example.dot -o simplified_example.png
-mogrify -resize 25% example.png
-mogrify -resize 25% simplified_example.png
+dot -Tpng example.dot -o docs/example.png
+dot -Tpng simplified_example.dot -o docs/simplified_example.png
+mogrify -resize 25% docs/example.png
+mogrify -resize 25% docs/simplified_example.png
 

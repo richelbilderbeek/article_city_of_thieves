@@ -11,4 +11,4 @@ graph TD;
     210-->|Fight final boss|300((Game won));
 ```
 
-![](simplified_example.png)
+![](docs/simplified_example.png)

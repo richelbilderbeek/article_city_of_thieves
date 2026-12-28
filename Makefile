@@ -1,7 +1,7 @@
-all: article.pdf
+all: docs/article.pdf
 
-article.pdf: simplified_example.png README.md
+docs/article.pdf: docs/simplified_example.png $(wildcard docs/*.md) create_pdf.sh
 	./create_pdf.sh
 
-simplified_example.png: create_pngs_from_dots.sh
+docs/simplified_example.png: create_pngs_from_dots.sh
 	./create_pngs_from_dots.sh
