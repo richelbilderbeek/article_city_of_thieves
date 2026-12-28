@@ -12,7 +12,8 @@
 Article about the optimal strategy to beat the text adventure City of Thieves.
 
 - [Go to the nicely rendered site](https://richelbilderbeek.github.io/article_city_of_thieves/)
-- [Article as PDF](docs/article.pdf)
+- [Article as PDF, of the latest release](https://github.com/richelbilderbeek/article_city_of_thieves/releases/latest/download/article.pdf)
+- [Changes between releases](docs/changes.md)
 - [Preregistration at Open Science Foundation](https://osf.io/7j5fc)
 
 The text of the article is in the [`docs`](docs/README.md) folder.

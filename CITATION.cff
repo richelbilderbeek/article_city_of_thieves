@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "City of Thieves solved"
+abstract: "The paper, and its code, about the optimal strategy to beat the text adventure 'City of Thieves'."
+authors:
+  - family-names: Bilderbeek
+    given-names: "Richèl J.C."
+    email: richel.bilderbeek@nbis.se
+    affiliation: "NBIS (National Bioinformatics Infrastructure Sweden)"
+    orcid: "https://orcid.org/0000-0003-1107-7049"
+keywords:
+  - City of Thieves
+  - dynamic programming
+  - gamebook
+  - optimal strategy
+  - preregistration
+  - text adventure
+license: GPL-3.0
+repository-code: "https://github.com/richelbilderbeek/article_city_of_thieves"
+url: "https://richelbilderbeek.github.io/article_city_of_thieves/"

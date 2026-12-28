@@ -1,0 +1,34 @@
+# Changes
+
+These are the changes between
+[the releases of this paper](https://github.com/richelbilderbeek/article_city_of_thieves/releases).
+
+## v1.1
+
+2026-12-28
+
+The paper is in its first phase:
+the experiment has not been run yet and all results are examples.
+
+- Methods: an exact calculation, using dynamic programming, replaces Q learning
+- Methods: the calculation is tested on four example games
+- Methods: the paper is written in two phases
+- Results: the example figures and tables are those of the example games
+- Discussion: describe all that was known about the outcome beforehand
+- Added the affiliation and contact details of the author, keywords, funding
+  and competing interests
+- Added the AI policy
+- Added a program, written in Rust, that does the calculation.
+  It does not run on the actual game yet
+- Added scripts, written in R, that create the figures and tables
+- Added the requirements of the paper, with tests
+- Added a website
+- Fixed the year of the book, the initial condition, three routes in the solution,
+  and spelling and grammar
+- Each release is created by a script, which adds the paper as a PDF
+
+## v1.0
+
+2022-09-16
+
+- First version, to be reviewed

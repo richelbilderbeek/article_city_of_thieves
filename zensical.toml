@@ -29,6 +29,7 @@ nav = [
   # Less important pages, in alphabetic order
   { "Misc" = [
     "acknowledgements.md",
+    "changes.md",
     "cover_letter.md",
     "requirements.md"
   ]}
