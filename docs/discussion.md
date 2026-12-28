@@ -18,9 +18,9 @@ an indefinite number of possible rounds, similar to any regular fight.
 Because the optimal strategy avoids this fight, I expect this has no
 consequence for our conclusions.
 
-For both approaches, the simulated player does not use luck in battles.
-This simplifies the problem quite drastically, as a player's 
-luck is only tested rarely in optimal runs.
+No assumption is made that the provisions last the whole game.
+Instead, the best moments to eat these are calculated,
+which takes into account that provisions can run out.
 
 ## Knowledge of the data
 
@@ -29,20 +29,20 @@ as he played the book as a kid,
 and played the game as an adult.
 
 There has been an informal attempt to solve the game for an optimal character
-(yet, without a potion) using approach 1.
+(yet, without a potion) using a machine learning technique called Q learning.
 
 ![Payoffs determined by an earlier attempt](final_payoffs.png)
 
-> Figure 5: Payoffs as determined by an earlier attempt.
+> Figure 3: Payoffs (i.e. estimated chances to win the game) as determined by an earlier attempt.
 
 This was done, however, with an algorithm that is probably incorrect,
 and for sure has not run long enough.
-This can be concluded in Figure 5, which shows the graph of the final fight.
+This can be concluded in Figure 3, which shows the graph of the final fight.
 In chapter 244 the player is asked to make one choice out of three,
 where one will win the game, and two result in game over.
 In a well-trained algorithm the payoff should be high for the correct
 choice and zero for the bad choices.
-In Figure 5 one can see that the payoffs for the bad choices are 1.0.
+In Figure 3 one can see that the payoffs for the bad choices are 1.0.
 This means that these have never been explored.
 
-This research will fix or rewrite that algorithm.
+This research uses a calculation instead of that algorithm.

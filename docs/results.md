@@ -3,7 +3,21 @@
 > This is a preregistration: all results marked with '[Example]'
 > or '[Example reasoning]' are examples, not actual results.
 
-## Results: Approach 1
+## Controls
+
+Control              |Expected                                      |Verdict
+---------------------|----------------------------------------------|-------
+Example adventure    |Chance to win is 0.81                         |Passed
+Final choice         |Chances to win are 1.0, 0.0 and 0.0           |Passed
+Getting into the city|Best route gives a reward without a fight     |Passed
+Simulation           |Fraction of games won equals the chance to win|Passed
+
+> [Example] Table 1: results of the controls
+
+[Example reasoning] Table 1 shows that all controls passed.
+Hence, the hypotheses can be answered.
+
+## Chance to win the game
 
 ![Example of the chance to win the game per character](test_fig_1.png)
 
@@ -12,89 +26,58 @@
 > (x axis: condition, y axis: skill, rows = luck)
 > and initial potion (column).
 > Colors denote this chance, from red (0%) to green (100%).
-> Values are determined using Approach 1
 
-Hypothesis                                                                |Verdict
---------------------------------------------------------------------------|-------
-`H_1_H`: When picking a health potion, the initial dice roll is irrelevant|Rejected
-`H_1_S`: When picking a skill potion, the initial dice roll is irrelevant |Rejected
-`H_1_L`: When picking a luck potion, the initial dice roll is irrelevant  |Rejected
+Hypothesis                                                                |Lowest  |Highest |Verdict
+--------------------------------------------------------------------------|--------|--------|--------
+`H_1_H`: When picking a health potion, the initial dice roll is irrelevant|[number]|[number]|Rejected
+`H_1_S`: When picking a skill potion, the initial dice roll is irrelevant |[number]|[number]|Rejected
+`H_1_L`: When picking a luck potion, the initial dice roll is irrelevant  |[number]|[number]|Rejected
 
-> [Example] Table 1: results of statistical tests regarding hypothesis `H_1`
+> [Example] Table 2: verdicts on hypothesis `H_1`,
+> with the lowest and highest chance to win the game per potion
 
-Hypothesis                                                                |Verdict
---------------------------------------------------------------------------|-------
-`H_2_HS`: Picking a health or skill potion is irrelevant                  |Accepted
-`H_2_SL`: Picking a skill or luck potion is irrelevant                    |Accepted
-`H_2_LH`: Picking a luck or health potion is irrelevant                   |Accepted
+[Example reasoning] As can be seen in Figure 1, there are different chances to win
+the game regarding the initial dice rolls.
+Table 2 shows that `H_1` is rejected for each of the three potions.
+The lowest chance to win the game is [number], for a character with [statistics].
 
-> [Example] Table 2: results of statistical tests regarding hypothesis `H_2`
+Potion|Average chance to win
+------|---------------------
+Health|[number]
+Skill |[number]
+Luck  |[number]
 
-[Example reasoning] As can be seen in figure 1, there are different probabilities to win
-the game regarding the initial dice rolls. This suggests that `H_1` can
-be rejected. 
-Table 1 shows that this is statistically true.
+> [Example] Table 3: average chance to win the game per potion,
+> weighted by the chance of each result of the dice rolls
 
-[Example reasoning] As can be seen in figure 1, there are different probabilities to win
-the game regarding the initial choice of potion. 
-This suggests that `H_2` can be rejected.
-Instead, picking a [some] potion gives the highest chance of success.
-Table 2 shows that this is statistically true and the [some] 
-potion results in the best chance to win the game.
+[Example reasoning] As can be seen in Figure 1, there are different chances to win
+the game regarding the initial choice of potion.
+Hence, `H_2` is rejected.
+Table 3 shows that picking a [some] potion gives the highest chance of success
+on average.
+
+## Best street
 
 ![Example of the best street choice per character](test_fig_2.png)
 
 > [Example] Figure 2: the best street choice at the initial junction,
-> when played optimally, 
+> when played optimally,
 > for the different initial statistics
 > (x axis: condition, y axis: skill, rows = luck)
 > and initial potion (column).
 > Colors indicate the best street choice.
-> Values are determined using Approach 1
 
-Hypothesis                                                                |Verdict
---------------------------------------------------------------------------|-------
-`H_3_CK`: Picking the Clock or Key Street is irrelevant                   |Accepted
-`H_3_KM`: Picking the Key or Market Street is irrelevant                  |Accepted
-`H_3_MC`: Picking the Market or Clock Street is irrelevant                |Accepted
+Street       |Average chance to win
+-------------|---------------------
+Clock Street |[number]
+Key Street   |[number]
+Market Street|[number]
 
-> [Example] Table 3: results of statistical tests regarding hypothesis `H_3`
+> [Example] Table 4: average chance to win the game per street,
+> weighted by the chance of each result of the dice rolls
 
-[Example reasoning] As can be seen in figure 2, 
-the best choice is usually Key Street. 
-In only one case, the best street to pick is Market Street.
-
-
-## Results: Approach 2
-
-![Example of the chance to win the game per character](test_fig_1.png)
-
-> [Example] Figure 3: the chance to win the game when played optimally,
-> for the different initial statistics
-> (x axis: condition, y axis: skill, rows = luck)
-> and initial potion (column).
-> Colors denote this chance, from red (0%) to green (100%).
-> Values are determined using Approach 2
-
-[Example reasoning] As can be seen in figure 3, there are different probabilities to win
-the game regarding the initial dice rolls. This suggests that `H_1` can
-be rejected. 
-
-[Example reasoning] As can be seen in figure 3, there are different probabilities to win
-the game regarding the initial choice of potion. 
-This suggests that `H_2` can be rejected.
-Instead, picking a [some] potion gives the highest chance of success.
-
-![Example of the best street choice per character](test_fig_2.png)
-
-> [Example] Figure 4: the best street choice at the initial junction,
-> when played optimally, 
-> for the different initial statistics
-> (x axis: condition, y axis: skill, rows = luck)
-> and initial potion (column).
-> Colors indicate the best street choice.
-> Values are determined using Approach 2
-
-[Example reasoning] As can be seen in figure 4, 
-the best choice is usually Key Street. 
-In only one case, the best street to pick is Market Street.
+[Example reasoning] As can be seen in Figure 2,
+the best choice is usually Clock Street.
+In only three cases, the best street to pick is Market Street.
+Hence, `H_3` is rejected.
+Table 4 shows how much the choice of street matters on average.

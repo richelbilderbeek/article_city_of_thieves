@@ -165,7 +165,7 @@ key item) is a sure fail.
 ### The first junction
 
 Upon passing the city gate, there is a junction, in which the player
-has to choose one of three streets (see also Figure S2). 
+has to choose one of three streets (see also Figure S1). 
 None of these streets contain an
 essential item and all converge back to the same 
 location (the bridge that crosses the Catfish River). 
