@@ -14,7 +14,7 @@ the 'Proof' column describes what is missing.
 
 ID  |Requirement
 ----|------------------------------------------------------------------------------------------
-R1.1|These requirements are not followed yet, they only provide an overview what is expected
+R1.1|Not all requirements are followed yet, they provide an overview of what is expected
 
 ## R2. Title and authors
 
