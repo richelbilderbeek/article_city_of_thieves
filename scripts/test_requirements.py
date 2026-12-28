@@ -343,7 +343,7 @@ class TestRequirements(unittest.TestCase):
         self.assert_in(
             "docs/methods.md",
             "The calculation is done when all situations have a chance to win.",
-            "If the calculation takes more than 10 days of run-time, it is stopped",
+            "If the calculation takes more than 10 days of run-time, or if it needs more memory than the computer has, it is stopped",
         )
 
     def test_r6_12(self):

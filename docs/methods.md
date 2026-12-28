@@ -406,6 +406,7 @@ of the actual game, which calculates nothing.
 
 The calculation is done when all situations have a chance to win.
 If the calculation takes more than 10 days of run-time,
+or if it needs more memory than the computer has,
 it is stopped and done again without the use of luck in fights,
 as this reduces the number of situations.
 In that case, this is described as a limitation in the discussion.

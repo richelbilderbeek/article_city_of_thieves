@@ -15,6 +15,7 @@ These are the changes between
 - Methods: the computer game has played the example games, as a control
 - Methods: the calculation supports all rules of the actual game,
   which is tested on four test games
+- Methods: the stopping rule also describes what is done when there is too little memory
 - Added the DOI
 - References: added the source of Q learning, added links to books
 
