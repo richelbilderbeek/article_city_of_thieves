@@ -94,14 +94,14 @@ Route                                    |Effect
 Route                                    |Effect
 -----------------------------------------|--------------------------------
 413 -> 398                               |Nothing
-413 -> 37 -> 398                         |-3 gold, +2 luck
+413 -> 3 -> 37 -> 398                    |-3 gold, +2 luck
 
 ### 398 (Strong man) -> 52 (Weapon stall)
 
 Route                                    |Effect
 -----------------------------------------|--------------------------------
 398 -> 52                                |Nothing
-398 -> 37 -> 52                          |50% chance +5 gold, 50% chance -5 gold
+398 -> 378 -> 52                         |50% chance +5 gold, 50% chance -5 gold
 
 ### 52 (Weapon stall) -> 200 (Clairvoyant)
 
