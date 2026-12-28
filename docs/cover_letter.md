@@ -1,5 +1,8 @@
 # Cover letter
 
+> This cover letter is kept as a record of the submission to PCI RR in 2022.
+> There are no plans anymore to submit the paper there.
+
  * 2022-09-22
 
 Dear PCI RR editors,
