@@ -241,3 +241,10 @@ together with [the criteria for these badges](https://osf.io/tvyxz/wiki/1.%20vie
 | R18.13 | In the second phase, all example results are replaced by actual results, and the abstract, discussion and conclusions are finished | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 | R18.14 | In the second phase, analyses that were not described in the first phase are called exploratory | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 | R18.15 | When the second phase of the paper is finished, the paper, code and results get a fixed version with a DOI, and are linked to the registration to get the badges | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
+
+## 19. Release
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R19.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the paper and attaches its files to a GitHub release | To do | [#15](https://github.com/richelbilderbeek/article_city_of_thieves/issues/15) |
+| R19.2 | Changes between releases are written down and readable from the Zensical website | To do | [#15](https://github.com/richelbilderbeek/article_city_of_thieves/issues/15) |
