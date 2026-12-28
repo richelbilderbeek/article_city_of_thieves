@@ -4,7 +4,7 @@
 > no matter how weak on initial dice rolls,
 > should be able to get through fairly easily. 
 >
-> Ian Livingstone, in the 'Hints' section of 'City of Thieves'
+> Ian Livingstone, in the 'Hints' section of 'City of Thieves' `[Livingstone, 1984]`
 
 ## Adventure books
 
@@ -22,7 +22,7 @@ or dies.
 
 > Cover of the first edition of 'City of Thieves'
 
-City of Thieves is an adventure book written by Ian Livingstone in 1984,
+City of Thieves is an adventure book written by Ian Livingstone in 1984 `[Livingstone, 1984]`,
 in which the player ventures to the castle of the antagonist,
 after having visited a certain person in a medieval city,
 the titular 'City of Thieves'. 

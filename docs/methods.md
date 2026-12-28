@@ -12,7 +12,7 @@ To conclude how to play the game optimally,
 I calculate the chance to win the game exactly,
 when each choice made is the best one.
 
-This calculation uses dynamic programming [Bellman, 1957]:
+This calculation uses dynamic programming `[Bellman, 1957]`:
 it starts at the end of the game,
 where it is known if the game is won or lost,
 and works backwards to the start of the game.
