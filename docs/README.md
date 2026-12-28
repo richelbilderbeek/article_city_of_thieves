@@ -7,6 +7,7 @@ Affiliation: NBIS (National Bioinformatics Infrastructure Sweden)
 Corresponding author: Richèl J.C. Bilderbeek, <richel.bilderbeek@nbis.se>
 
  * [Preregistration at Open Science Foundation](https://osf.io/7j5fc)
+ * [Releases of this paper, with a DOI](https://doi.org/10.5281/zenodo.25723064)
 
 ## Abstract
 
