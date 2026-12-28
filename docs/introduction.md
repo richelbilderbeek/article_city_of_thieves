@@ -60,7 +60,7 @@ To create a character, 4 dice are rolled.
 In a pre-defined order, the dice values determine the
 player's characteristics.
 A player's skill equals the first dice roll value plus three (this 
-deviates from the game, see 'Discussion'), the condition is the sum of two dice rolls,
+deviates from the game, see 'Discussion'), the condition is 12 plus the sum of two dice rolls,
 where luck is the last dice roll value plus six.
 The player may re-roll as often as possible.
 As stated earlier, according to the author, the adventure is constructed in such
