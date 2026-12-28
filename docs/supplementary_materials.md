@@ -10,6 +10,7 @@ AI agents are used:
 - To check if the requirements are fulfilled
 - To fix the spelling and/or grammar of the text
 - Point out inconsistency in the text and, after asking the author, making the text consistent
+- To add small clarifications, after asking the author
 
 ## Stopping rule
 
