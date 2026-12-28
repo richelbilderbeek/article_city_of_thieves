@@ -1,0 +1,75 @@
+#!/usr/bin/env Rscript
+#
+# Create the page with the results of the example games, with its figures.
+#
+# Usage, from the main folder, after the calculation is run:
+#
+#   Rscript figures/create_example_games_page.R
+
+source("figures/functions.R")
+
+games <- c(
+  no_danger = "No danger",
+  luck_test = "Luck test",
+  two_fights = "Two fights",
+  different_streets = "Different streets"
+)
+
+figures_folder <- "docs/example_games"
+dir.create(figures_folder, showWarnings = FALSE)
+
+# Figures S1 and S2 are in the supplementary materials
+figure_index <- 2
+table_index <- 0
+
+page <- c(
+  "# Results of the example games",
+  "",
+  "<!-- Do not edit: created by figures/create_example_games_page.R -->",
+  "",
+  "These are the results of the four example games,",
+  "which are described in [the methods](methods.md#example-games).",
+  "These are shown in the same way as the results of the actual game."
+)
+
+for (game in names(games)) {
+  results_folder <- file.path("calculation", "results", game)
+  characters <- read_characters(file.path(results_folder, "characters.csv"))
+  potions <- read.csv(file.path(results_folder, "potions.csv"))
+  streets <- read.csv(file.path(results_folder, "streets.csv"))
+
+  chance_filename <- paste0(game, "_chance_to_win.png")
+  street_filename <- paste0(game, "_best_street.png")
+  save_figure(plot_chance_to_win(characters), file.path(figures_folder, chance_filename))
+  save_figure(plot_best_street(characters), file.path(figures_folder, street_filename))
+
+  title <- games[[game]]
+  description <- paste0("the example game '", title, "'")
+  page <- c(
+    page, "",
+    paste("##", title), "",
+    paste0("Figure S", figure_index + 1, " and Table S", table_index + 1,
+           " show the chance to win,"),
+    paste0("Figure S", figure_index + 2, " and Table S", table_index + 2,
+           " show the best street."), "",
+    paste0("![The chance to win per character for ", description, "](example_games/",
+           chance_filename, ")"), "",
+    paste0("> Figure S", figure_index + 1, ": the chance to win ", description, ","),
+    "> per initial condition, skill, luck and potion", "",
+    create_potions_table(potions), "",
+    paste0("> Table S", table_index + 1, ": the lowest, highest and average chance to win"),
+    paste0("> ", description, " per potion"), "",
+    paste0("![The best street per character for ", description, "](example_games/",
+           street_filename, ")"), "",
+    paste0("> Figure S", figure_index + 2, ": the best street in ", description, ","),
+    "> per initial condition, skill, luck and potion", "",
+    create_streets_table(streets), "",
+    paste0("> Table S", table_index + 2, ": the average chance to win"),
+    paste0("> ", description, " per street,"),
+    "> when picking the best potion"
+  )
+  figure_index <- figure_index + 2
+  table_index <- table_index + 2
+}
+
+writeLines(page, "docs/example_games_results.md")

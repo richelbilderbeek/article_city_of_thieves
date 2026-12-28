@@ -172,14 +172,20 @@ These results can be reasoned about:
    the health potion is not needed, as there are enough provisions to
    restore all condition between the fights,
    and the skill potion has no use, as no skill is lost
- * Different streets: the best street is Clock Street for each character
+ * Different streets: Clock Street is always the best street.
+   For the strongest characters, however, Key Street is called equally good:
+   these characters win both fights so often, that the difference in chance
+   is less than 10^-6
 
 In the figure that shows the chance to win per character (as Figure 1),
 all characters have the same color for the games with no danger and with
 different streets, where there is a gradient for the other two.
 In the figure that shows the best street per character (as Figure 2),
 all streets are equally good, except for the game with different streets,
-where all characters have the color of Clock Street.
+where characters have the color of Clock Street,
+or that of two equally good streets for the strongest characters.
+All these figures and tables are shown at
+[the results of the example games](example_games_results.md).
 
 The values in Tables E1 and E2 are calculated by a separate and simpler script,
 `scripts/calculate_example_games.py`, that can only calculate these example games.
@@ -305,7 +311,13 @@ The program does the following:
  * It saves three comma-separated files: the measurements per character,
    the results per potion and the results per street, including the verdicts
 
-The program does not use any code of the computer game, which is written in C++.
+The figures and tables are created from these files by scripts written in R,
+version 4.3.3 `[R Core Team, 2024]`, using the package ggplot2,
+version 3.4.4 `[Wickham, 2016]`. These are the versions that come with the
+operating system Ubuntu 24.04. The scripts are in the folder `figures`.
+The colors of the figures can be read by the colorblind.
+
+The Rust program does not use any code of the computer game, which is written in C++.
 If it did, an error in that code would be in both the
 calculation and the simulation, and the simulation would not detect it.
 
@@ -315,11 +327,12 @@ Additionally, the program is tested on the four example games:
 its results are those of Tables E1 and E2.
 For the game with two fights, the chances to win of all 1188 characters
 were compared to those of the separate script, which differed by less than 10^-8.
-These tests are run by GitHub Actions for each change of the code.
-The results of the example games can be reproduced by running
-`scripts/run_example_games.sh`.
+These tests, and those of the R scripts,
+are run by GitHub Actions for each change of the code.
+The results of the example games, including the figures and tables,
+can be reproduced by running `scripts/run_example_games.sh`.
 
-The program refuses to run on the actual game until this paper is fully written.
+The Rust program refuses to run on the actual game until this paper is fully written.
 Before that, it must be extended,
 as the example games do not use all rules of the actual game.
 For example, it does not support loops, shops and fights against

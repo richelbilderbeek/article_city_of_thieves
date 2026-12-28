@@ -15,7 +15,8 @@ Run the tests:
 cargo test --release
 ```
 
-Calculate the results of all example games, from the folder above this one:
+Calculate the results of all example games, and create the page with these results
+(which needs R and ggplot2), from the folder above this one:
 
 ```bash
 ./scripts/run_example_games.sh

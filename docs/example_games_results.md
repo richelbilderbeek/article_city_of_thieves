@@ -1,0 +1,143 @@
+# Results of the example games
+
+<!-- Do not edit: created by figures/create_example_games_page.R -->
+
+These are the results of the four example games,
+which are described in [the methods](methods.md#example-games).
+These are shown in the same way as the results of the actual game.
+
+## No danger
+
+Figure S3 and Table S1 show the chance to win,
+Figure S4 and Table S2 show the best street.
+
+![The chance to win per character for the example game 'No danger'](example_games/no_danger_chance_to_win.png)
+
+> Figure S3: the chance to win the example game 'No danger',
+> per initial condition, skill, luck and potion
+
+Potion|Lowest|Highest|Average|`H_1`|`H_2`
+---|---|---|---|---|---
+Health|100%|100%|100%|Accepted|Accepted
+Skill|100%|100%|100%|Accepted|Accepted
+Luck|100%|100%|100%|Accepted|Accepted
+
+> Table S1: the lowest, highest and average chance to win
+> the example game 'No danger' per potion
+
+![The best street per character for the example game 'No danger'](example_games/no_danger_best_street.png)
+
+> Figure S4: the best street in the example game 'No danger',
+> per initial condition, skill, luck and potion
+
+Street|Average|`H_3`
+---|---|---
+Clock Street|100%|Accepted
+Key Street|100%|Accepted
+Market Street|100%|Accepted
+
+> Table S2: the average chance to win
+> the example game 'No danger' per street,
+> when picking the best potion
+
+## Luck test
+
+Figure S5 and Table S3 show the chance to win,
+Figure S6 and Table S4 show the best street.
+
+![The chance to win per character for the example game 'Luck test'](example_games/luck_test_chance_to_win.png)
+
+> Figure S5: the chance to win the example game 'Luck test',
+> per initial condition, skill, luck and potion
+
+Potion|Lowest|Highest|Average|`H_1`|`H_2`
+---|---|---|---|---|---
+Health|58.3%|100%|83.8%|Rejected|Rejected
+Skill|58.3%|100%|83.8%|Rejected|Rejected
+Luck|72.2%|100%|90.7%|Rejected|Rejected
+
+> Table S3: the lowest, highest and average chance to win
+> the example game 'Luck test' per potion
+
+![The best street per character for the example game 'Luck test'](example_games/luck_test_best_street.png)
+
+> Figure S6: the best street in the example game 'Luck test',
+> per initial condition, skill, luck and potion
+
+Street|Average|`H_3`
+---|---|---
+Clock Street|90.7%|Accepted
+Key Street|90.7%|Accepted
+Market Street|90.7%|Accepted
+
+> Table S4: the average chance to win
+> the example game 'Luck test' per street,
+> when picking the best potion
+
+## Two fights
+
+Figure S7 and Table S5 show the chance to win,
+Figure S8 and Table S6 show the best street.
+
+![The chance to win per character for the example game 'Two fights'](example_games/two_fights_chance_to_win.png)
+
+> Figure S7: the chance to win the example game 'Two fights',
+> per initial condition, skill, luck and potion
+
+Potion|Lowest|Highest|Average|`H_1`|`H_2`
+---|---|---|---|---|---
+Health|23.7%|100%|91.9%|Rejected|Rejected
+Skill|23.7%|100%|91.9%|Rejected|Rejected
+Luck|29.5%|100%|93.8%|Rejected|Rejected
+
+> Table S5: the lowest, highest and average chance to win
+> the example game 'Two fights' per potion
+
+![The best street per character for the example game 'Two fights'](example_games/two_fights_best_street.png)
+
+> Figure S8: the best street in the example game 'Two fights',
+> per initial condition, skill, luck and potion
+
+Street|Average|`H_3`
+---|---|---
+Clock Street|93.8%|Accepted
+Key Street|93.8%|Accepted
+Market Street|93.8%|Accepted
+
+> Table S6: the average chance to win
+> the example game 'Two fights' per street,
+> when picking the best potion
+
+## Different streets
+
+Figure S9 and Table S7 show the chance to win,
+Figure S10 and Table S8 show the best street.
+
+![The chance to win per character for the example game 'Different streets'](example_games/different_streets_chance_to_win.png)
+
+> Figure S9: the chance to win the example game 'Different streets',
+> per initial condition, skill, luck and potion
+
+Potion|Lowest|Highest|Average|`H_1`|`H_2`
+---|---|---|---|---|---
+Health|100%|100%|100%|Accepted|Accepted
+Skill|100%|100%|100%|Accepted|Accepted
+Luck|100%|100%|100%|Accepted|Accepted
+
+> Table S7: the lowest, highest and average chance to win
+> the example game 'Different streets' per potion
+
+![The best street per character for the example game 'Different streets'](example_games/different_streets_best_street.png)
+
+> Figure S10: the best street in the example game 'Different streets',
+> per initial condition, skill, luck and potion
+
+Street|Average|`H_3`
+---|---|---
+Clock Street|100%|Rejected
+Key Street|93.8%|Rejected
+Market Street|0%|Rejected
+
+> Table S8: the average chance to win
+> the example game 'Different streets' per street,
+> when picking the best potion

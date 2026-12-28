@@ -24,6 +24,7 @@ nav = [
   { "Conclusions and discussion" = "discussion.md"},
   "references.md",
   "supplementary_materials.md",
+  "example_games_results.md",
   "solution.md",
   # Less important pages, in alphabetic order
   { "Misc" = [

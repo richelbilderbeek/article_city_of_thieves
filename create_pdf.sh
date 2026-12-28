@@ -19,5 +19,6 @@ pandoc \
   acknowledgements.md \
   references.md \
   supplementary_materials.md \
+  example_games_results.md \
   solution.md \
   -o article.pdf

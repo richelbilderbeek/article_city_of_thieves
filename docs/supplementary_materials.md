@@ -13,7 +13,8 @@ AI agents are used:
 - To add small clarifications, after asking the author
 - To suggest the calculation and the example games described in the methods,
   which were accepted by the author
-- To write and test the program that does the calculation, upon request of the author
+- To write and test the program that does the calculation,
+  and the scripts that create the figures and tables, upon request of the author
 - To rewrite the methods, results, discussion and supplementary materials to this calculation,
   upon request of the author
 

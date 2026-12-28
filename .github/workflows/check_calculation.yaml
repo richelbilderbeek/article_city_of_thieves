@@ -8,11 +8,15 @@ on:
     paths:
       - .github/workflows/check_calculation.yaml
       - 'calculation/**'
+      - 'docs/example_games_results.md'
+      - 'figures/**'
       - 'scripts/**'
   pull_request:
     paths:
       - .github/workflows/check_calculation.yaml
       - 'calculation/**'
+      - 'docs/example_games_results.md'
+      - 'figures/**'
       - 'scripts/**'
 
 permissions:
@@ -20,7 +24,7 @@ permissions:
 
 jobs:
   check_calculation:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Fixes the versions of R and ggplot2
     steps:
       - uses: actions/checkout@v5
       - name: Install the version of Rust in rust-toolchain.toml
@@ -37,9 +41,19 @@ jobs:
       - name: Test
         working-directory: calculation
         run: cargo test --release --locked
+      - name: Install R
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y r-base-core r-cran-ggplot2 r-cran-testthat
+      - name: Test the creation of figures and tables
+        run: Rscript figures/test_functions.R
       - name: Run the example games
         run: ./scripts/run_example_games.sh
+      - name: Check that the page with the results is up to date
+        run: git diff --exit-code docs/example_games_results.md
       - uses: actions/upload-artifact@v4
         with:
           name: results_example_games
-          path: calculation/results
+          path: |
+            calculation/results
+            docs/example_games
