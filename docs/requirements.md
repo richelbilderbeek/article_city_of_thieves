@@ -194,3 +194,17 @@ R16.5|Badge 'Supplements': the other resources of the study are publicly availab
 R16.6|Each of these resources is stored in a permanent way, i.e. it has a DOI, a time stamp and cannot be changed|To do|
 R16.7|Each of these resources is linked to the OSF registration of this paper, by its DOI|To do|
 R16.8|The data has a data dictionary, i.e. a description of each variable|To do|Missing: the data
+
+## R17. Code
+
+ID|Requirement|Status|Proof
+---|---|---|---
+R17.1|The calculation is written in Rust, as this is fast, safe and reproducible|To do|
+R17.2|The calculation does not use the code of the computer game, so that the simulation by the computer game is an independent control|To do|
+R17.3|The Rust code is in the same repository as the paper, so that one version holds the paper, code and results|To do|
+R17.4|The versions of Rust and all its packages are fixed, using `rust-toolchain.toml` and `Cargo.lock`|To do|
+R17.5|The calculation reads the chapter files of the computer game, from a fixed version of the game|To do|
+R17.6|The simulation is done by the computer game itself, which is written in C++|To do|
+R17.7|The figures and tables are made in R, from the `.csv` files that are created by the calculation and the simulation|To do|
+R17.8|One script runs everything: the calculation, the simulation and the creation of the figures and tables|To do|
+R17.9|GitHub Actions runs that script on the example games, for each change of the code. It does not run it on the actual game before the paper is ready|To do|
