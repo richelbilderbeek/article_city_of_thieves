@@ -5,6 +5,12 @@
 AI agents are used in all parts of this paper in a transparent way,
 as the `git` commit history shows the author of each commit.
 
+AI agents are used:
+
+- To check if the requirements are fulfilled
+- To fix the spelling and/or grammar of the text
+- Point out inconsistency in the text and, after asking the author, making the text consistent
+
 ## Stopping rule
 
 ![](fig_s1.png)
