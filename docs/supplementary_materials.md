@@ -43,9 +43,9 @@ is played optimally.
 > Figure S2: graph of the chapters to get into the city.
 > Chapter 1 is the starting chapter.
 > Chapter 74 is the chapter of the first junction.
-> Red circles denote a fighting chapter.
-> Blue circles denote a luck chapter.
-> Green circles denote a skill chapter.
+> Orange rectangles denote a fighting chapter.
+> Blue diamonds denote a luck chapter.
+> Yellow hexagons denote a skill chapter.
 
 The first part of the game consists of the player
 getting into the city, by passing the city gate 

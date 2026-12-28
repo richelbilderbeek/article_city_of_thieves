@@ -1,0 +1,63 @@
+digraph {
+  // Colors are from the Okabe-Ito palette, which can be read by the colorblind.
+  // Additionally, each type of chapter has its own shape.
+  node [fontname="Helvetica", style=filled, fillcolor=white]
+  edge [fontname="Helvetica"]
+
+  // Fights
+  node [shape=box, fillcolor="#E69F00"]
+  10; 130; 157; 311; 405; 406; 407
+  // Luck tests
+  node [shape=diamond, fillcolor="#56B4E9"]
+  49; 291
+  // Skill test
+  node [shape=hexagon, fillcolor="#F0E442"]
+  69
+  // Others
+  node [shape=ellipse, fillcolor=white]
+
+  1 -> 202 [label="Choice"]
+  1 -> 33 [label="Choice"]
+  1 -> 49 [label="Choice"]
+  202 -> 151 [label="Choice"]
+  202 -> 69 [label="Choice"]
+  202 -> 276 [label="Choice"]
+  276 -> 109 [label="Choice"]
+  276 -> 267 [label="Choice"]
+  276 -> 41 [label="Choice"]
+  276 -> 151 [label="Choice"]
+  69 -> 151 [label="No skill"]
+  69 -> 355 [label="Skill"]
+  109 -> 151
+  151 -> 351 [label="Choice"]
+  151 -> 29 [label="Choice"]
+  29 -> 143 [label="Choice"]
+  29 -> 230 [label="Choice"]
+  143 -> 306 [label="Choice"]
+  143 -> 157 [label="Choice"]
+  351 -> 406
+  230 -> 407
+  406 -> 54
+  157 -> 54
+  407 -> 54
+  33 -> 381 [label="Choice"]
+  33 -> 291 [label="Choice"]
+  33 -> 49 [label="Choice"]
+  49 -> 311 [label="No luck"]
+  49 -> 10 [label="Luck"]
+  291 -> 10 [label="No luck"]
+  291 -> 74 [label="Luck"]
+  311 -> 405
+  10 -> 212
+  381 -> 261 [label="Choice"]
+  381 -> 74 [label="Choice"]
+  41 -> 74
+  54 -> 74
+  130 -> 74
+  212 -> 74
+  261 -> 74
+  267 -> 74
+  306 -> 74
+  355 -> 74
+  405 -> 74
+}

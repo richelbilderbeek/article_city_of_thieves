@@ -33,7 +33,7 @@ There has been an informal attempt to solve the game for an optimal character
 
 ![Payoffs determined by an earlier attempt](final_payoffs.png)
 
-> Figure 3: Payoffs (i.e. estimated chances to win the game) as determined by an earlier attempt.
+> Figure 3: Payoffs as determined by an earlier attempt.
 
 This was done, however, with an algorithm that is probably incorrect,
 and for sure has not run long enough.
