@@ -175,6 +175,21 @@ class TestRequirements(unittest.TestCase):
             "City of Thieves solved",
         )
 
+    def test_r2_2(self):
+        """Tests R2.2: The paper lists its authors, with their affiliations"""
+        self.assert_in(
+            "docs/README.md",
+            "Richèl J.C. Bilderbeek",
+            "Affiliation: NBIS (National Bioinformatics Infrastructure Sweden)",
+        )
+
+    def test_r2_3(self):
+        """Tests R2.3: The paper mentions the corresponding author, with contact details"""
+        self.assert_in(
+            "docs/README.md",
+            "Corresponding author: Richèl J.C. Bilderbeek, <richel.bilderbeek@nbis.se>",
+        )
+
     def test_r2_4(self):
         """Tests R2.4: The paper has keywords"""
         self.assert_in(

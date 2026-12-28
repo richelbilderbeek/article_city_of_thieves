@@ -34,8 +34,8 @@ The requirements of these requirements.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R2.1 | The paper has a title that describes its topic | Done | 1: ['City of Thieves solved'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/README.md?plain=1#L1) |
-| R2.2 | The paper lists its authors, with their affiliations | To do | [#12](https://github.com/richelbilderbeek/article_city_of_thieves/issues/12). Missing: the affiliation. [The author](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/README.md?plain=1#L3) is there |
-| R2.3 | The paper mentions the corresponding author, with contact details | To do | [#12](https://github.com/richelbilderbeek/article_city_of_thieves/issues/12). Missing: an email address. There is [an ORCID](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/README.md?plain=1#L3) |
+| R2.2 | The paper lists its authors, with their affiliations | Done | 1: ['Richèl J.C. Bilderbeek'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/16c107fd0a1495004e862f00fca06ab7de5bf7d8/docs/README.md?plain=1#L3)<br>2: ['Affiliation: NBIS (National Bioinformatics Infrastructure Sweden)'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/16c107fd0a1495004e862f00fca06ab7de5bf7d8/docs/README.md?plain=1#L5) |
+| R2.3 | The paper mentions the corresponding author, with contact details | Done | 1: ['Corresponding author: Richèl J.C. Bilderbeek, <richel.bilderbeek@nbis.se>'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/16c107fd0a1495004e862f00fca06ab7de5bf7d8/docs/README.md?plain=1#L7) |
 | R2.4 | The paper has keywords | Done | 1: ['Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy, preregistration, text adventure'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/README.md?plain=1#L17-L18) |
 
 ## 3. Abstract
