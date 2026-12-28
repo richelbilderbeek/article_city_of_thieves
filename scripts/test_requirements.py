@@ -211,6 +211,10 @@ class TestRequirements(unittest.TestCase):
             "The optimal strategy to beat this game is unknown",
         )
 
+    def test_r3_3(self):
+        """Tests R3.3: The abstract describes the method in one or two sentences"""
+        self.assert_in("docs/README.md", "For each of the 1188 possible characters, the chance to win the game when making the best choices is calculated exactly, using dynamic programming.")
+
     def test_r4_1(self):
         """Tests R4.1: The paper describes the goal of the research"""
         self.assert_in(
@@ -349,7 +353,7 @@ class TestRequirements(unittest.TestCase):
         self.assert_in(
             "docs/methods.md",
             "The chance to win the game is calculated for each situation:",
-            "these are the chances to win of the game with different streets, calculated from the end to the start:",
+            "Table M1 shows the chances to win of the game with different streets, calculated from the end to the start:",
         )
 
     def test_r6_15(self):
@@ -369,7 +373,7 @@ class TestRequirements(unittest.TestCase):
         """Tests R6.18: The methods describe how the results of the simpler example games look like, which is done in the same way as for the full game"""
         self.assert_in(
             "docs/methods.md",
-            "The results of the example games are shown in the same way as those of the actual game, i.e. with the same figures, tables and verdicts. This is what these look like:",
+            "The results of the example games are shown in the same way as those of the actual game, i.e. with the same figures, tables and verdicts. Tables E1 and E2 show what these look like:",
         )
 
     def test_r7_1(self):
@@ -413,6 +417,29 @@ class TestRequirements(unittest.TestCase):
             "docs/methods.md",
             "If a control fails, for example when the calculation and the simulation disagree, there is an error in the calculation or in the computer game.",
         )
+
+    def test_r9_1(self):
+        """Tests R9.1: Each figure and table is numbered and is referred to in the text"""
+        names = ["README", "introduction", "hypotheses", "methods", "results", "discussion"]
+        names += ["references", "supplementary_materials", "example_games_results", "solution"]
+        names += ["acknowledgements"]
+        captions, words = [], ""
+        for name in names:
+            lines = read(f"docs/{name}.md").splitlines()
+            for kind, start in [("Figure", r"!\["), ("Table", r":?-+:?(\|-+)+$")]:
+                n_shown = len([line for line in lines if re.match(start, line)])
+                found = [re.match(rf"> (?:\[Example\] )?({kind} [A-Z]?\d+):", line) for line in lines]
+                found = [match[1] for match in found if match]
+                self.assertEqual(n_shown, len(found), f"{kind}s without a caption in {name}")
+                captions += found
+            words += " ".join(line for line in lines if not line.startswith(">")) + " "
+        self.assertEqual(len(captions), len(set(captions)))
+        mentioned = set(re.findall(r"(?:Figure|Table) [A-Z]?\d+", words))
+        for kind, letter, first, link, last in re.findall(
+            r"(Figure|Table)s ([A-Z]?)(\d+) (and|to) [A-Z]?(\d+)", words
+        ):
+            mentioned |= {f"{kind} {letter}{n}" for n in range(int(first), int(last) + 1)}
+        self.assertEqual(set(), set(captions) - mentioned)
 
     def test_r9_4(self):
         """Tests R9.4: Each figure can be read by the colorblind"""
@@ -516,6 +543,13 @@ class TestRequirements(unittest.TestCase):
         listed = set(re.findall(r"`\[([^]`]+, \d{4})\]`", read("docs/references.md")))
         self.assertEqual(cited, listed)
 
+    def test_r13_3(self):
+        """Tests R13.3: Each reference has a DOI or URL, when available"""
+        references = [line for line in read("docs/references.md").splitlines() if line.startswith(" * ")]
+        self.assertGreater(len(references), 0)
+        for reference in references:
+            self.assertRegex(reference, r"<https://[^>]+>$")
+
     def test_r13_4(self):
         """Tests R13.4: The paper describes the source of each image made by others"""
         self.assert_in(
@@ -526,19 +560,20 @@ class TestRequirements(unittest.TestCase):
     def test_r13_5(self):
         """Tests R13.5: Sources are properly cited"""
         self.assert_in("docs/introduction.md", "`[Livingstone, 1983]`")
+        self.assert_in("docs/discussion.md", "`[Watkins & Dayan, 1992]`")
         self.assert_in("docs/methods.md", "`[Bellman, 1957]`", "`[R Core Team, 2024]`", "`[Wickham, 2016]`")
 
     def test_r13_6(self):
         """Tests R13.6: Sources are cited using `[author(s), year]`, i.e. they are in `code case`"""
         for path in (ROOT / "docs").glob("*.md"):
             text = path.read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"\([A-Z][A-Za-z ]+, \d{4}\)", path.name)
-            self.assertNotRegex(text, r"(?<!`)\[[A-Z][A-Za-z ]+, \d{4}\]", path.name)
+            self.assertNotRegex(text, r"\([A-Z][A-Za-z& ]+, \d{4}\)", path.name)
+            self.assertNotRegex(text, r"(?<!`)\[[A-Z][A-Za-z& ]+, \d{4}\]", path.name)
 
     def test_r13_7(self):
         """Tests R13.7: If a source is cited, the full citation can be found at the References page"""
         references = read("docs/references.md")
-        for reference in ["Bellman, 1957", "Livingstone, 1983", "R Core Team, 2024", "Wickham, 2016"]:
+        for reference in ["Bellman, 1957", "Livingstone, 1983", "R Core Team, 2024", "Watkins & Dayan, 1992", "Wickham, 2016"]:
             self.assertRegex(references, re.escape(f"`[{reference}]`") + r" .+\. .+\d{4}\.")
 
     def test_r14_1(self):
