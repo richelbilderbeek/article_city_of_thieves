@@ -5,7 +5,7 @@
 #
 # This needs git, make, g++ and qmake. On Ubuntu:
 #
-#   sudo apt-get install git make g++ qt5-qmake
+#   sudo apt-get install git make g++ qtbase5-dev
 #
 # The computer game is put in the folder 'computer_game'.
 #

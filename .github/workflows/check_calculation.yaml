@@ -44,7 +44,7 @@ jobs:
       - name: Install R, and what the computer game needs
         run: |
           sudo apt-get update
-          sudo apt-get install -y r-base-core r-cran-ggplot2 r-cran-testthat qt5-qmake
+          sudo apt-get install -y r-base-core r-cran-ggplot2 r-cran-testthat qtbase5-dev
       - name: Test the creation of figures and tables
         run: Rscript figures/test_functions.R
       - name: Calculate and simulate the example games
