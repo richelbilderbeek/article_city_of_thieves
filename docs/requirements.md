@@ -110,7 +110,7 @@ ID|Requirement|Status|Proof
 R9.1|Each figure and table is numbered and is referred to in the text|To do|Missing: numbers for the tables in the methods
 R9.2|Each figure and table has a caption that can be understood without reading the text|To do|
 R9.3|Each figure has labelled axes and a legend|To do|
-R9.4|Each figure can be read by the colorblind|To do|Missing: the new colors in the results, as the example Figure 1 uses a scale from red to green. [The figures of the example games](https://github.com/richelbilderbeek/article_city_of_thieves/blob/80ce193ef8ccb21e04852de7a17f4a71f66ae118/docs/example_games_results.md) have these colors
+R9.4|Each figure can be read by the colorblind|To do|Missing: other colors for Figure S2, as it uses red, green and blue circles
 R9.5|A figure shows the chance to win the game, per combination of initial statistics and potion|To do|Missing: actual results, the current figures are examples
 R9.6|A figure shows the best street at the first junction, per combination of initial statistics and potion|To do|Missing: actual results, the current figures are examples
 
