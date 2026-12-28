@@ -16,9 +16,19 @@ const CONDITION_PER_PROVISION: i32 = 4;
 
 /// The condition points a monster loses when it is hit,
 /// without using luck, when lucky and when unlucky
-const DAMAGE: i32 = 2;
-const DAMAGE_WHEN_LUCKY: i32 = 4;
-const DAMAGE_WHEN_UNLUCKY: i32 = 1;
+pub(crate) const DAMAGE: i32 = 2;
+pub(crate) const DAMAGE_WHEN_LUCKY: i32 = 4;
+pub(crate) const DAMAGE_WHEN_UNLUCKY: i32 = 1;
+
+/// The condition points the player loses when hit, when lucky
+pub(crate) fn damage_when_lucky(damage: i32) -> i32 {
+    damage - damage / 2
+}
+
+/// The condition points the player loses when hit, when unlucky
+pub(crate) fn damage_when_unlucky(damage: i32) -> i32 {
+    damage + damage / 2
+}
 
 /// All information that determines what can still happen in the game.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -61,7 +71,7 @@ impl Situation {
     }
 
     /// The skill, including that of the equipment.
-    fn total_skill(&self) -> i32 {
+    pub(crate) fn total_skill(&self) -> i32 {
         let equipment: i32 = INITIAL_EQUIPMENT
             .iter()
             .enumerate()
@@ -71,13 +81,27 @@ impl Situation {
         self.skill + equipment
     }
 
-    fn eat(mut self) -> Situation {
+    pub(crate) fn can_eat(&self) -> bool {
+        self.provisions > 0 && self.condition < self.initial_condition
+    }
+
+    pub(crate) fn eat(mut self) -> Situation {
         self.provisions -= 1;
         self.change_condition(CONDITION_PER_PROVISION);
         self
     }
 
-    fn drink(mut self) -> Situation {
+    /// Does drinking the potion restore or increase anything?
+    pub(crate) fn can_use_potion(&self) -> bool {
+        match self.potion {
+            Some(Potion::Health) => self.condition < self.initial_condition,
+            Some(Potion::Skill) => self.skill < self.initial_skill,
+            Some(Potion::Luck) => true,
+            None => false,
+        }
+    }
+
+    pub(crate) fn drink(mut self) -> Situation {
         match self.potion.take().expect("must have a potion") {
             Potion::Health => self.condition = self.initial_condition,
             Potion::Skill => self.skill = self.initial_skill,
@@ -93,7 +117,7 @@ impl Situation {
         self.condition = (self.condition + change).min(self.initial_condition);
     }
 
-    fn apply(mut self, consequence: &Consequence) -> Situation {
+    pub(crate) fn apply(mut self, consequence: &Consequence) -> Situation {
         self.fight = None;
         self.change_condition(consequence.condition);
         self.skill = (self.skill + consequence.skill).min(self.initial_skill);
@@ -107,7 +131,7 @@ impl Situation {
         self
     }
 
-    fn satisfies(&self, requirement: Requirement) -> bool {
+    pub(crate) fn satisfies(&self, requirement: Requirement) -> bool {
         match requirement {
             Requirement::None => true,
             Requirement::Has(item) => self.items & item != 0,
@@ -116,11 +140,47 @@ impl Situation {
             Requirement::Provisions(provisions) => self.provisions >= provisions,
         }
     }
+
+    /// The situation after a test of luck, before its consequences.
+    pub(crate) fn use_luck(mut self) -> Situation {
+        self.luck -= 1;
+        self
+    }
+
+    pub(crate) fn start_fight(mut self, monsters: &[Monster]) -> Situation {
+        self.fight = Some((0, monsters[0].condition));
+        self
+    }
+
+    /// The player hits the monster that is being fought.
+    pub(crate) fn hit(
+        mut self,
+        damage: i32,
+        monsters: &[Monster],
+        consequence: &Consequence,
+    ) -> Situation {
+        let (index, condition) = self.fight.expect("must be in a fight");
+        if condition > damage {
+            self.fight = Some((index, condition - damage));
+            self
+        } else if let Some(next_monster) = monsters.get(index + 1) {
+            self.fight = Some((index + 1, next_monster.condition));
+            self
+        } else {
+            self.apply(consequence)
+        }
+    }
+
+    /// The player is hit by a monster.
+    pub(crate) fn be_hit(mut self, damage: i32) -> Situation {
+        self.condition -= damage;
+        self
+    }
 }
 
 /// Calculates the chances to win a game.
 pub struct Calculation<'a> {
-    game: &'a Game,
+    pub(crate) game: &'a Game,
     /// The chapter where a street is picked
     junction: usize,
     chapters_before_junction: HashSet<usize>,
@@ -187,7 +247,7 @@ impl<'a> Calculation<'a> {
             _ => {}
         }
         let mut best = self.chance_when_going_on(situation, chapter);
-        if situation.provisions > 0 && situation.condition < situation.initial_condition {
+        if situation.can_eat() {
             best = best.max(self.chance(situation.eat()));
         }
         if situation.potion.is_some() {
@@ -196,7 +256,7 @@ impl<'a> Calculation<'a> {
         best
     }
 
-    fn chance_when_going_on(&mut self, situation: Situation, chapter: &Chapter) -> f64 {
+    pub(crate) fn chance_when_going_on(&mut self, situation: Situation, chapter: &Chapter) -> f64 {
         match chapter {
             Chapter::Won => 1.0,
             Chapter::Lost => 0.0,
@@ -220,8 +280,7 @@ impl<'a> Calculation<'a> {
             }
             Chapter::TestLuck(lucky, unlucky) => {
                 let chance = chance_to_throw_at_most(situation.luck);
-                let mut after_test = situation;
-                after_test.luck -= 1;
+                let after_test = situation.use_luck();
                 self.average(chance, after_test.apply(lucky), after_test.apply(unlucky))
             }
             Chapter::TestSkill(success, failure) => self.average(
@@ -229,11 +288,7 @@ impl<'a> Calculation<'a> {
                 situation.apply(success),
                 situation.apply(failure),
             ),
-            Chapter::Fight(monsters, _) => {
-                let mut in_fight = situation;
-                in_fight.fight = Some((0, monsters[0].condition));
-                self.chance(in_fight)
-            }
+            Chapter::Fight(monsters, _) => self.chance(situation.start_fight(monsters)),
         }
     }
 
@@ -255,74 +310,61 @@ impl<'a> Calculation<'a> {
         let Chapter::Fight(monsters, consequence) = &game.chapters[&situation.chapter] else {
             panic!("must be in a fighting chapter: {situation:?}");
         };
-        let monster = &monsters[index];
-        let chance_to_hit = chance_to_hit(situation.total_skill(), monster.skill);
+        let chance_to_hit = chance_to_hit(situation.total_skill(), monsters[index].skill);
         let mut chance = 0.0;
         if chance_to_hit > 0.0 {
-            chance += chance_to_hit
-                * self.chance_after_hit(situation, index, condition, monsters, consequence);
+            let mut best = self.chance(situation.hit(DAMAGE, monsters, consequence));
+            // Using luck has no use when the monster dies anyway
+            if condition > DAMAGE {
+                best =
+                    best.max(self.chance_when_hitting_with_luck(situation, monsters, consequence));
+            }
+            chance += chance_to_hit * best;
         }
         if chance_to_hit < 1.0 {
-            chance += (1.0 - chance_to_hit) * self.chance_after_being_hit(situation, monster);
+            let damage = monsters[index].damage;
+            let without_luck = self.chance(situation.be_hit(damage));
+            let with_luck = self.chance_when_being_hit_with_luck(situation, damage);
+            chance += (1.0 - chance_to_hit) * without_luck.max(with_luck);
         }
         chance
     }
 
-    /// The player has hit the monster. The player can use luck to do more damage.
-    fn chance_after_hit(
+    /// The player has hit the monster and uses luck to do more damage.
+    pub(crate) fn chance_when_hitting_with_luck(
         &mut self,
         situation: Situation,
-        index: usize,
-        condition: i32,
         monsters: &[Monster],
         consequence: &Consequence,
     ) -> f64 {
-        let hit = |mut situation: Situation, damage: i32| {
-            if condition > damage {
-                situation.fight = Some((index, condition - damage));
-                situation
-            } else if let Some(next_monster) = monsters.get(index + 1) {
-                situation.fight = Some((index + 1, next_monster.condition));
-                situation
-            } else {
-                situation.apply(consequence)
-            }
-        };
-        let without_luck = self.chance(hit(situation, DAMAGE));
-        let chance_to_be_lucky = chance_to_throw_at_most(situation.luck);
-        // Using luck has no use when the monster dies anyway
-        if condition <= DAMAGE || chance_to_be_lucky == 0.0 {
-            return without_luck;
-        }
-        let mut after_test = situation;
-        after_test.luck -= 1;
-        let with_luck = self.average(
-            chance_to_be_lucky,
-            hit(after_test, DAMAGE_WHEN_LUCKY),
-            hit(after_test, DAMAGE_WHEN_UNLUCKY),
-        );
-        without_luck.max(with_luck)
-    }
-
-    /// The player is hit by the monster. The player can use luck to get less damage.
-    fn chance_after_being_hit(&mut self, situation: Situation, monster: &Monster) -> f64 {
-        let be_hit = |mut situation: Situation, damage: i32| {
-            situation.condition -= damage;
-            situation
-        };
-        let without_luck = self.chance(be_hit(situation, monster.damage));
         let chance_to_be_lucky = chance_to_throw_at_most(situation.luck);
         if chance_to_be_lucky == 0.0 {
-            return without_luck;
+            return 0.0;
         }
-        let mut after_test = situation;
-        after_test.luck -= 1;
-        let with_luck = self.average(
+        let after_test = situation.use_luck();
+        self.average(
             chance_to_be_lucky,
-            be_hit(after_test, monster.damage - monster.damage / 2),
-            be_hit(after_test, monster.damage + monster.damage / 2),
-        );
-        without_luck.max(with_luck)
+            after_test.hit(DAMAGE_WHEN_LUCKY, monsters, consequence),
+            after_test.hit(DAMAGE_WHEN_UNLUCKY, monsters, consequence),
+        )
+    }
+
+    /// The player is hit by the monster and uses luck to get less damage.
+    pub(crate) fn chance_when_being_hit_with_luck(
+        &mut self,
+        situation: Situation,
+        damage: i32,
+    ) -> f64 {
+        let chance_to_be_lucky = chance_to_throw_at_most(situation.luck);
+        if chance_to_be_lucky == 0.0 {
+            return 0.0;
+        }
+        let after_test = situation.use_luck();
+        self.average(
+            chance_to_be_lucky,
+            after_test.be_hit(damage_when_lucky(damage)),
+            after_test.be_hit(damage_when_unlucky(damage)),
+        )
     }
 }
 

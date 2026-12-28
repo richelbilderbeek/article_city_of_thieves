@@ -1,6 +1,7 @@
 #!/bin/bash
 #
-# Calculate the results of all example games,
+# Calculate the results of all example games, let the computer game play these
+# with the choices that are calculated to be the best,
 # and create the page with these results, with its figures and tables.
 #
 # The results are saved in 'calculation/results/[name of the game]'
@@ -9,6 +10,8 @@
 # Usage:
 #
 #   ./scripts/run_example_games.sh
+#
+# This needs Rust, R with ggplot2, and what 'scripts/build_computer_game.sh' needs.
 
 set -e
 
@@ -22,4 +25,6 @@ for game_folder in example_games/*; do
 done
 
 cd ..
+./scripts/build_computer_game.sh
+./scripts/simulate_example_games.sh
 Rscript figures/create_example_games_page.R

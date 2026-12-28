@@ -12,6 +12,7 @@ These are the changes between
 - Introduction: replace the placeholders on places that can be visited multiple times
 - Discussion: describe that an AI agent has seen results of players, the author has not
 - Discussion: correct which equipment adds skill, remove a deviation from the book that is solved
+- Methods: the computer game has played the example games, as a control
 - Added the DOI
 - References: added the source of Q learning, added links to books
 

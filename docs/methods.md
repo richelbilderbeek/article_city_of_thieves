@@ -204,6 +204,12 @@ All these figures and tables are shown at
 The values in Tables E1 and E2 are calculated by a separate and simpler script,
 `scripts/calculate_example_games.py`, that can only calculate these example games.
 
+The computer game has also played these example games,
+100,000 times per character, using the choices that were calculated to be the best.
+As shown in [Table E3](example_games_results.md#simulation),
+the fraction of games won matches the calculated chance to win
+for each of the 1188 characters of each example game.
+
 ## Measurements
 
 The calculation is done for each possible character,
@@ -337,6 +343,13 @@ The Rust program does not use any code of the computer game, which is written in
 If it did, an error in that code would be in both the
 calculation and the simulation, and the simulation would not detect it.
 
+For the simulation, the Rust program saves the best choice
+for each situation that can happen when making the best choices.
+The console version of the computer game plays the games using these choices.
+If a situation is not in that file, it stops with an error, so that it never guesses.
+The version of the computer game that is used is commit `c6304c2` of
+<https://github.com/richelbilderbeek/city_of_thieves>.
+
 Each rule of the game is tested by itself, such as eating provisions,
 using luck in a fight and picking the best option.
 Additionally, the program is tested on the four example games:
@@ -348,9 +361,9 @@ are run by GitHub Actions for each change of the code.
 The results of the example games, including the figures and tables,
 can be reproduced by running `scripts/run_example_games.sh`.
 
-The Rust program refuses to run on the actual game
+The Rust program and the simulation refuse to run on the actual game
 until the first phase of this paper is finished.
-Before that, it must be extended,
+Before that, the Rust program must be extended,
 as the example games do not use all rules of the actual game.
 For example, it does not support loops, shops and fights against
 two monsters at the same time yet.

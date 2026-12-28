@@ -15,14 +15,26 @@ Run the tests:
 cargo test --release
 ```
 
-Calculate the results of all example games, and create the page with these results
-(which needs R and ggplot2), from the folder above this one:
+Calculate the results of all example games, let the computer game play these
+and create the page with these results, from the folder above this one.
+This needs R, ggplot2 and what [the script that builds the computer game](../scripts/build_computer_game.sh)
+needs, and takes around 15 minutes on two processors:
 
 ```bash
 ./scripts/run_example_games.sh
 ```
 
 The results are saved in `calculation/results`.
+
+Save the best choices for the computer game, for example for the first of 99 parts
+of the characters, from this folder:
+
+```bash
+cargo run --release -- --strategy example_games/two_fights strategy_folder 1 99
+```
+
+This creates the files `characters.csv` and `strategy.csv`,
+in [the format of the computer game](https://richelbilderbeek.github.io/city_of_thieves/misc/simulation/#files).
 
 ## Actual game
 

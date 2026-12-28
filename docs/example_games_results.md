@@ -141,3 +141,22 @@ Market Street|0%|Rejected
 > Table S8: the average chance to win
 > the example game 'Different streets' per street,
 > when picking the best potion
+
+## Simulation
+
+The computer game has played these example games,
+using the choices that were calculated to be the best.
+Table E3 compares the fraction of games won to the calculated chance to win,
+as described in [the methods](methods.md#controls).
+A character differs if its p value is below 0.0000084.
+
+Game|Games per character|Biggest difference|Lowest p value|Characters that differ|Verdict
+---|---|---|---|---|---
+No danger|100,000|0.00%|1|0|Passed
+Luck test|100,000|0.44%|0.0011|0|Passed
+Two fights|100,000|0.38%|0.002|0|Passed
+Different streets|100,000|0.00%|1|0|Passed
+
+> Table E3: the simulation of the example games compared to the calculation,
+> with the biggest difference between the fraction of games won
+> and the chance to win of all 1188 characters

@@ -41,13 +41,13 @@ jobs:
       - name: Test
         working-directory: calculation
         run: cargo test --release --locked
-      - name: Install R
+      - name: Install R, and what the computer game needs
         run: |
           sudo apt-get update
-          sudo apt-get install -y r-base-core r-cran-ggplot2 r-cran-testthat
+          sudo apt-get install -y r-base-core r-cran-ggplot2 r-cran-testthat qt5-qmake
       - name: Test the creation of figures and tables
         run: Rscript figures/test_functions.R
-      - name: Run the example games
+      - name: Calculate and simulate the example games
         run: ./scripts/run_example_games.sh
       - name: Check that the page with the results is up to date
         run: git diff --exit-code docs/example_games_results.md

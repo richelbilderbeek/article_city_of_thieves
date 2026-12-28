@@ -2,7 +2,7 @@
 #
 # Create the page with the results of the example games, with its figures.
 #
-# Usage, from the main folder, after the calculation is run:
+# Usage, from the main folder, after the calculation and the simulation are run:
 #
 #   Rscript figures/create_example_games_page.R
 
@@ -72,4 +72,35 @@ for (game in names(games)) {
   table_index <- table_index + 2
 }
 
+summaries <- do.call(rbind, lapply(names(games), function(game) {
+  results_folder <- file.path("calculation", "results", game)
+  comparison <- compare_simulation(
+    read_characters(file.path(results_folder, "characters.csv")),
+    read.csv(file.path(results_folder, "simulation.csv"))
+  )
+  cbind(game = games[[game]], summarize_simulation(comparison))
+}))
+
+page <- c(
+  page, "",
+  "## Simulation", "",
+  "The computer game has played these example games,",
+  "using the choices that were calculated to be the best.",
+  "Table E3 compares the fraction of games won to the calculated chance to win,",
+  "as described in [the methods](methods.md#controls).",
+  paste0(
+    "A character differs if its p value is below ",
+    format_number(get_corrected_alpha(1188)), "."
+  ), "",
+  create_simulation_table(summaries), "",
+  "> Table E3: the simulation of the example games compared to the calculation,",
+  "> with the biggest difference between the fraction of games won",
+  "> and the chance to win of all 1188 characters"
+)
+
 writeLines(page, "docs/example_games_results.md")
+
+# The page is created first, as it shows what is wrong
+if (any(summaries$verdict != "Passed")) {
+  stop("the simulation does not match the calculation, see docs/example_games_results.md")
+}

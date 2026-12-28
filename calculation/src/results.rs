@@ -127,7 +127,7 @@ pub fn create_characters_csv(measurements: &[Measurement]) -> String {
         let c = &m.character;
         write!(
             csv,
-            "{},{},{},{},{:.9}",
+            "{},{},{},{},{:.12}",
             c.condition,
             c.skill,
             c.luck,
@@ -154,7 +154,7 @@ pub fn create_potions_csv(measurements: &[Measurement]) -> String {
     for result in summarize_potions(measurements) {
         writeln!(
             csv,
-            "{},{:.9},{:.9},{:.9},{},{h_2}",
+            "{},{:.12},{:.12},{:.12},{},{h_2}",
             result.potion.name(),
             result.lowest,
             result.highest,

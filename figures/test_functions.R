@@ -45,3 +45,56 @@ test_that("the versions are those described in the methods", {
   expect_equal(as.character(getRversion()), "4.3.3")
   expect_equal(as.character(packageVersion("ggplot2")), "3.4.4")
 })
+
+create_characters <- function(p_win) {
+  data.frame(condition = 14, skill = 4, luck = 7, potion = c("health", "skill"), p_win = p_win)
+}
+
+create_simulation <- function(n_games_won) {
+  data.frame(
+    condition = 14, skill = 4, luck = 7, potion = c("health", "skill"),
+    n_games = 1000, n_games_won = n_games_won
+  )
+}
+
+test_that("a simulation that matches the calculation passes", {
+  comparison <- compare_simulation(create_characters(c(0.5, 1.0)), create_simulation(c(510, 1000)))
+  expect_equal(comparison$p_value[1], binom.test(510, 1000, 0.5)$p.value)
+  expect_equal(comparison$p_value[2], 1)
+  summary <- summarize_simulation(comparison)
+  expect_equal(summary$verdict, "Passed")
+  expect_equal(summary$biggest_difference, 0.01)
+})
+
+test_that("a simulation that differs for one character fails", {
+  comparison <- compare_simulation(create_characters(c(0.5, 0.5)), create_simulation(c(600, 500)))
+  summary <- summarize_simulation(comparison)
+  expect_equal(summary$verdict, "Failed")
+  expect_equal(summary$n_different, 1)
+})
+
+test_that("losing one game fails when the chance to win is 100%", {
+  comparison <- compare_simulation(create_characters(c(1.0, 1.0)), create_simulation(c(999, 1000)))
+  expect_equal(summarize_simulation(comparison)$verdict, "Failed")
+})
+
+test_that("a rounding error does not matter", {
+  comparison <- compare_simulation(
+    create_characters(c(1 + 1e-15, 1.0)), create_simulation(c(1000, 1000))
+  )
+  expect_equal(summarize_simulation(comparison)$verdict, "Passed")
+})
+
+test_that("the characters must be the same", {
+  simulation <- create_simulation(c(500, 500))
+  simulation$luck <- 8
+  expect_error(compare_simulation(create_characters(c(0.5, 0.5)), simulation))
+})
+
+test_that("the corrected alpha is that of the methods", {
+  expect_equal(signif(get_corrected_alpha(1188), 2), 0.0000084)
+})
+
+test_that("a p value is never shown as 0", {
+  expect_equal(format_p_value(c(0, 0.00123, 1)), c("< 0.0000001", "0.0012", "1"))
+})

@@ -124,3 +124,60 @@ create_streets_table <- function(streets) {
     check.names = FALSE
   ))
 }
+
+# Compare the simulation to the calculation, as described in the methods.
+# Per character, an exact binomial test determines if the fraction of games won
+# differs from the calculated chance to win.
+compare_simulation <- function(characters, simulation) {
+  statistics <- c("condition", "skill", "luck", "potion")
+  stopifnot(all(characters[, statistics] == simulation[, statistics]))
+  # A chance can be slightly more than 1 due to rounding
+  p_win <- pmin(pmax(characters$p_win, 0), 1)
+  p_value <- mapply(
+    function(n_games_won, n_games, p) binom.test(n_games_won, n_games, p)$p.value,
+    simulation$n_games_won, simulation$n_games, p_win
+  )
+  data.frame(
+    simulation[, statistics],
+    p_win = p_win,
+    simulated_p_win = simulation$n_games_won / simulation$n_games,
+    n_games = simulation$n_games,
+    p_value = p_value
+  )
+}
+
+# The type 1 error level, with a Bonferroni correction
+get_corrected_alpha <- function(n_characters) 0.01 / n_characters
+
+# One row of the table that shows if the simulation matches the calculation
+summarize_simulation <- function(comparison) {
+  corrected_alpha <- get_corrected_alpha(nrow(comparison))
+  data.frame(
+    n_games = unique(comparison$n_games),
+    biggest_difference = max(abs(comparison$p_win - comparison$simulated_p_win)),
+    lowest_p_value = min(comparison$p_value),
+    n_different = sum(comparison$p_value < corrected_alpha),
+    verdict = ifelse(any(comparison$p_value < corrected_alpha), "Failed", "Passed")
+  )
+}
+
+create_simulation_table <- function(summaries) {
+  create_markdown_table(data.frame(
+    Game = summaries$game,
+    `Games per character` = format(summaries$n_games, big.mark = ",", trim = TRUE, scientific = FALSE),
+    `Biggest difference` = sprintf("%.2f%%", 100 * summaries$biggest_difference),
+    `Lowest p value` = format_p_value(summaries$lowest_p_value),
+    `Characters that differ` = summaries$n_different,
+    Verdict = summaries$verdict,
+    check.names = FALSE
+  ))
+}
+
+# Never show a p value as 0
+format_p_value <- function(p_value) {
+  ifelse(p_value < 1e-7, "< 0.0000001", format_number(p_value))
+}
+
+format_number <- function(x) {
+  vapply(x, function(value) format(signif(value, 2), scientific = FALSE), "")
+}

@@ -1,11 +1,14 @@
 use std::fs;
+use std::io::{BufWriter, Write};
 use std::path::Path;
 use std::process::ExitCode;
 
+use calculation::character::{Character, create_all_characters};
 use calculation::game::Game;
 use calculation::results::{
-    create_characters_csv, create_potions_csv, create_streets_csv, measure,
+    JUNCTION, create_characters_csv, create_potions_csv, create_streets_csv, measure,
 };
+use calculation::strategy::{StrategyWriter, write_characters};
 
 /// The paper describes that nothing is calculated about the actual game
 /// before the first phase of the paper is finished.
@@ -40,27 +43,86 @@ fn count_chapters(folder: &Path) -> Result<usize, String> {
         .count())
 }
 
+const USAGE: &str = "usage:
+  calculation [game folder] [results folder]
+  calculation --strategy [game folder] [strategy folder] [part] [number of parts]";
+
 fn run() -> Result<(), String> {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
-    let [game_folder, results_folder] = arguments.as_slice() else {
-        return Err("usage: calculation [game folder] [results folder]".to_string());
-    };
-    let game_folder = Path::new(game_folder);
-    let results_folder = Path::new(results_folder);
-    check_is_allowed(count_chapters(game_folder)?)?;
-    let game = Game::read(game_folder)?;
-    let measurements = measure(&game);
+    let arguments: Vec<&str> = arguments.iter().map(String::as_str).collect();
+    match arguments.as_slice() {
+        ["--strategy", game_folder, strategy_folder, part, n_parts] => {
+            let parse = |s: &str| s.parse::<usize>().map_err(|e| format!("'{s}': {e}"));
+            save_strategy(
+                &read_game(game_folder)?,
+                Path::new(strategy_folder),
+                parse(part)?,
+                parse(n_parts)?,
+            )
+        }
+        [game_folder, results_folder] => {
+            save_results(&read_game(game_folder)?, Path::new(results_folder))
+        }
+        _ => Err(USAGE.to_string()),
+    }
+}
 
-    fs::create_dir_all(results_folder).map_err(|e| e.to_string())?;
+fn read_game(folder: &str) -> Result<Game, String> {
+    let folder = Path::new(folder);
+    check_is_allowed(count_chapters(folder)?)?;
+    Game::read(folder)
+}
+
+fn save_results(game: &Game, folder: &Path) -> Result<(), String> {
+    let measurements = measure(game);
+    fs::create_dir_all(folder).map_err(|e| e.to_string())?;
     for (filename, csv) in [
         ("characters.csv", create_characters_csv(&measurements)),
         ("potions.csv", create_potions_csv(&measurements)),
         ("streets.csv", create_streets_csv(&measurements)),
     ] {
-        let path = results_folder.join(filename);
+        let path = folder.join(filename);
         fs::write(&path, csv).map_err(|e| format!("{}: {e}", path.display()))?;
     }
     Ok(())
+}
+
+/// The characters of a part, with their seeds.
+/// The seed is the index of the character, starting at 1.
+fn characters_of_part(part: usize, n_parts: usize) -> Result<Vec<(usize, Character)>, String> {
+    if !(1..=n_parts).contains(&part) {
+        return Err(format!(
+            "the part must be from 1 to and including {n_parts}"
+        ));
+    }
+    let characters: Vec<(usize, Character)> = (1..).zip(create_all_characters()).collect();
+    let n = characters.len();
+    Ok(characters[(part - 1) * n / n_parts..part * n / n_parts].to_vec())
+}
+
+/// Save the best choices of some characters, in the format of the computer game.
+/// As the files of all characters together are big, these are split up in parts.
+fn save_strategy(game: &Game, folder: &Path, part: usize, n_parts: usize) -> Result<(), String> {
+    let characters = characters_of_part(part, n_parts)?;
+    fs::create_dir_all(folder).map_err(|e| e.to_string())?;
+    let create = |filename: &str| {
+        let path = folder.join(filename);
+        fs::File::create(&path)
+            .map(BufWriter::new)
+            .map_err(|e| format!("{}: {e}", path.display()))
+    };
+    let mut output = create("characters.csv")?;
+    write_characters(&characters, &mut output)
+        .and_then(|()| output.flush())
+        .map_err(|e| e.to_string())?;
+
+    let mut output = create("strategy.csv")?;
+    let mut writer = StrategyWriter::new(game, JUNCTION, &mut output).map_err(|e| e.to_string())?;
+    for (_, character) in &characters {
+        writer.write(character).map_err(|e| e.to_string())?;
+    }
+    drop(writer);
+    output.flush().map_err(|e| e.to_string())
 }
 
 fn main() -> ExitCode {
@@ -81,5 +143,18 @@ mod tests {
     fn the_actual_game_is_refused_before_the_paper_is_ready() {
         assert!(check_is_allowed(9).is_ok());
         assert_eq!(check_is_allowed(424).is_ok(), IS_PAPER_READY);
+    }
+
+    #[test]
+    fn each_character_is_in_one_part_with_its_own_seed() {
+        for n_parts in [1, 7, 99] {
+            let seeds: Vec<usize> = (1..=n_parts)
+                .flat_map(|part| characters_of_part(part, n_parts).unwrap())
+                .map(|(seed, _)| seed)
+                .collect();
+            assert_eq!(seeds, (1..=1188).collect::<Vec<usize>>());
+        }
+        assert!(characters_of_part(0, 7).is_err());
+        assert!(characters_of_part(8, 7).is_err());
     }
 }
