@@ -635,6 +635,19 @@ class TestRequirements(unittest.TestCase):
             "In the second phase, the results and conclusions are described, after having seen the data.",
         )
 
+    def test_r19_1(self):
+        """Tests R19.1: A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the paper and attaches its files to a GitHub release"""
+        script = read(".github/workflows/create_release.yaml")
+        for text in ["tags:", "./create_pdf.sh", "gh release create", "docs/article.pdf"]:
+            self.assertIn(text, script)
+        self.assertIn("v1.1", git("tag").splitlines())
+
+    def test_r19_2(self):
+        """Tests R19.2: Changes between releases are written down and readable from the Zensical website"""
+        self.assertIn('"changes.md"', read("zensical.toml"))
+        for version in git("tag").splitlines():
+            self.assertIn(f"## {version}", read("docs/changes.md").splitlines())
+
 
 if __name__ == "__main__":
     unittest.main()

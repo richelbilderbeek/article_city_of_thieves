@@ -247,5 +247,5 @@ together with [the criteria for these badges](https://osf.io/tvyxz/wiki/1.%20vie
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R19.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the paper and attaches its files to a GitHub release | To do | [#15](https://github.com/richelbilderbeek/article_city_of_thieves/issues/15) |
-| R19.2 | Changes between releases are written down and readable from the Zensical website | To do | [#15](https://github.com/richelbilderbeek/article_city_of_thieves/issues/15) |
+| R19.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the paper and attaches its files to a GitHub release | Done | 1: [Release v1.1, that was created by the CI script and has the paper attached](https://github.com/richelbilderbeek/article_city_of_thieves/releases/tag/v1.1)<br>2: [The CI script](https://github.com/richelbilderbeek/article_city_of_thieves/blob/0e883511c2a5c5454ff2ca8f2428e8805dd492d5/.github/workflows/create_release.yaml) |
+| R19.2 | Changes between releases are written down and readable from the Zensical website | Done | 1: [The page with the changes](https://github.com/richelbilderbeek/article_city_of_thieves/blob/0e883511c2a5c5454ff2ca8f2428e8805dd492d5/docs/changes.md)<br>2: [The script that uses these changes as the description of a release](https://github.com/richelbilderbeek/article_city_of_thieves/blob/0e883511c2a5c5454ff2ca8f2428e8805dd492d5/scripts/get_changes.sh) |
