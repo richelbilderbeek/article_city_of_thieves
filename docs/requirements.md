@@ -212,7 +212,7 @@ R17.9|GitHub Actions runs that script on the example games, for each change of t
 
 ID|Requirement|Status|Proof
 ---|---|---|---
-R18.1|The paper has two phases. The first phase describes the experiment without looking at the data. The second phase describes the results and conclusion after having seen the data|To do|Missing: a description of these two phases in the paper
+R18.1|The paper has two phases. The first phase describes the experiment without looking at the data. The second phase describes the results and conclusion after having seen the data|Done|['This paper is written in two phases. In the first phase, the experiment is described without looking at the data.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e919d22d16a1e372a8f78891150c17acfa6ccf7b/docs/methods.md?plain=1#L5-L6)<br>['In the second phase, the results and conclusions are described, after having seen the data.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e919d22d16a1e372a8f78891150c17acfa6ccf7b/docs/methods.md?plain=1#L10-L11)
 R18.2|The first phase is finished when all requirements are done, except those that need the actual results, i.e. R3.4 to R3.6, R8, R9.5, R9.6, R10.1 to R10.3, R11.3, R11.5 to R11.7, R16 and R18|To do|
 R18.3|The author decides when the first phase is finished. An AI agent never does so|To do|
 R18.4|When the first phase of the paper is finished, the example games are run a final time, and all their results are as expected|To do|
