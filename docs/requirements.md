@@ -21,9 +21,9 @@ R1.2|The paper is mostly written by a human. An AI agent is mostly used to check
 ID|Requirement|Status|Proof
 ---|---|---|---
 R2.1|The paper has a title that describes its topic|Done|['City of Thieves solved'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/README.md?plain=1#L1)
-R2.2|The paper lists its authors, with their affiliations|To do|
-R2.3|The paper mentions the corresponding author, with contact details|To do|
-R2.4|The paper has keywords|To do|
+R2.2|The paper lists its authors, with their affiliations|To do|Missing: the affiliation. [The author](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/README.md?plain=1#L3) is there
+R2.3|The paper mentions the corresponding author, with contact details|To do|Missing: an email address. There is [an ORCID](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/README.md?plain=1#L3)
+R2.4|The paper has keywords|Done|['Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy, preregistration, text adventure'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/README.md?plain=1#L17-L18)
 
 ## R3. Abstract
 
@@ -142,11 +142,11 @@ R11.9|All scripts needed to run any code for this research are public|To do|Miss
 
 ID|Requirement|Status|Proof
 ---|---|---|---
-R12.1|The paper describes the contribution of each author|Done|['RJCB was the main writer of the manuscript.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/acknowledgements.md?plain=1#L3)
+R12.1|The paper describes the contribution of each author|Done|['RJCB is the only author of the manuscript.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/acknowledgements.md?plain=1#L3)
 R12.2|The paper acknowledges those that helped, but are not an author|Done|['together with Jeroen Niemandal, Carmen IJsebaart and Greg Fivash.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/acknowledgements.md?plain=1#L5-L6)<br>['RJCB would like to thank the publisher of City Of Thieves'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/acknowledgements.md?plain=1#L8-L9)
 R12.3|The paper describes the permission by the publisher of the book to convert it to a game|Done|['allowed the conversion from book to game, as long as the game would be free, i.e. not commercial.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/acknowledgements.md?plain=1#L9-L10)
-R12.4|The paper describes the funding, or that there was none|To do|
-R12.5|The paper describes the competing interests, or that there are none|To do|
+R12.4|The paper describes the funding, or that there was none|Done|['This work is not funded.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/acknowledgements.md?plain=1#L14)
+R12.5|The paper describes the competing interests, or that there are none|Done|['The author declares that there are no competing interests.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/b1cbfd9eb94802639d46ed4a062fd94c73cd0f69/docs/acknowledgements.md?plain=1#L18)
 R12.6|The paper describes if and how artificial intelligence was used to write it|Done|['To check if the requirements are fulfilled'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L10)<br>['To fix the spelling and/or grammar of the text'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L11)<br>['To point out inconsistencies in the text and, after asking the author, to make the text consistent'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L12)<br>['To add small clarifications, after asking the author'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L13)<br>['To suggest the calculation and the example games described in the methods, which were accepted by the author'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/bae15c26b6b837670183fea84651f662745bd140/docs/supplementary_materials.md?plain=1#L14-L15)<br>['To rewrite the methods, results, discussion and supplementary materials to this calculation, upon request of the author'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/133b10e7c90678dec34ab9a91a884686d3f1dcf2/docs/supplementary_materials.md?plain=1#L15-L16)<br>['To write and test the program that does the calculation, and the scripts that create the figures and tables, upon request of the author'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/80ce193ef8ccb21e04852de7a17f4a71f66ae118/docs/supplementary_materials.md?plain=1#L16-L17)
 
 ## R13. References
