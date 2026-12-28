@@ -15,7 +15,7 @@ the 'Proof' column describes what is missing.
 ID|Requirement|Status|Proof
 ---|---|---|---
 R1.1|Not all requirements are followed yet, they provide an overview of what is expected|Done|The requirements below with status 'To do'
-R1.2|The paper is mostly written by a human. An AI agent is mostly used to check if all requirements are fulfilled. AI agents are used for small modifications to the text|?|?
+R1.2|The paper is mostly written by a human. An AI agent is mostly used to check if all requirements are fulfilled. AI agents are used for small modifications to the text|Done|The text of the paper is word for word the same as [the version from before an AI agent worked on this repository](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e169f01c803af63f2fbf22327f345a1b1de1a78e/README.md), except for [an addition by the author](https://github.com/richelbilderbeek/article_city_of_thieves/commit/65058b9ddb2b83161db7009eac059b12e0e92161)
 
 ## R2. Title and authors
 
@@ -142,7 +142,7 @@ R12.2|The paper acknowledges those that helped, but are not an author|Done|['tog
 R12.3|The paper describes the permission by the publisher of the book to convert it to a game|Done|['allowed the conversion from book to game, as long as the game would be free, i.e. not commercial.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/acknowledgements.md?plain=1#L9-L10)
 R12.4|The paper describes the funding, or that there was none|To do|
 R12.5|The paper describes the competing interests, or that there are none|To do|
-R12.6|The paper describes if and how artificial intelligence was used to write it|To do|
+R12.6|The paper describes if and how artificial intelligence was used to write it|To do|Missing: how it was used
 
 ## R13. References
 
@@ -165,5 +165,5 @@ R14.3|The supplementary materials contain the details that are not needed to fol
 
 ID|Requirement|Status|Proof
 ---|---|---|---
-R15.1|The paper is transparent in its AI usage|To do|Missing: a description of the AI usage in the paper
+R15.1|The paper is transparent in its AI usage|Done|['AI agents are used in all parts of this paper in a transparent way, as the `git` commit history shows the author of each commit.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/65058b9ddb2b83161db7009eac059b12e0e92161/docs/supplementary_materials.md?plain=1#L5-L6)
 R15.2|The version commit history is transparent in who/what authored a commit|Done|[The commit history](https://github.com/richelbilderbeek/article_city_of_thieves/commits/07099118dfec9947842659a0a4236928c7be0ab2) shows the author of each commit, such as [a commit by the author of the paper](https://github.com/richelbilderbeek/article_city_of_thieves/commit/e169f01c803af63f2fbf22327f345a1b1de1a78e), [a commit by a contributor](https://github.com/richelbilderbeek/article_city_of_thieves/commit/819637c64d6972e634635b0c9a86df9ef0f9f059) and [a commit by an AI agent](https://github.com/richelbilderbeek/article_city_of_thieves/commit/07099118dfec9947842659a0a4236928c7be0ab2)
