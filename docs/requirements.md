@@ -160,3 +160,10 @@ ID|Requirement|Status|Proof
 R14.1|The paper is written in correct English, without spelling errors|To do|
 R14.2|The paper follows the author guidelines of the journal it is submitted to|To do|
 R14.3|The supplementary materials contain the details that are not needed to follow the paper, and are referred to in the text|Done|['See Supplementary materials chapter 'Getting into the city' for this optimal route.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/methods.md?plain=1#L108)
+
+## R15. AI policy
+
+ID|Requirement|Status|Proof
+---|---|---|---
+R15.1|The paper is transparent in its AI usage|To do|Missing: a description of the AI usage in the paper
+R15.2|The version commit history is transparent in who/what authored a commit|Done|[The commit history](https://github.com/richelbilderbeek/article_city_of_thieves/commits/07099118dfec9947842659a0a4236928c7be0ab2) shows the author of each commit, such as [a commit by the author of the paper](https://github.com/richelbilderbeek/article_city_of_thieves/commit/e169f01c803af63f2fbf22327f345a1b1de1a78e), [a commit by a contributor](https://github.com/richelbilderbeek/article_city_of_thieves/commit/819637c64d6972e634635b0c9a86df9ef0f9f059) and [a commit by an AI agent](https://github.com/richelbilderbeek/article_city_of_thieves/commit/07099118dfec9947842659a0a4236928c7be0ab2)
