@@ -207,3 +207,23 @@ R17.6|The simulation is done by the computer game itself, which is written in C+
 R17.7|The figures and tables are made in R, from the `.csv` files that are created by the calculation and the simulation|To do|Missing: the results of the simulation. [The R scripts](https://github.com/richelbilderbeek/article_city_of_thieves/blob/80ce193ef8ccb21e04852de7a17f4a71f66ae118/figures/functions.R) do so for the calculation
 R17.8|One script runs everything: the calculation, the simulation and the creation of the figures and tables|To do|Missing: the simulation. There is [a script that runs the calculation and creates the figures and tables](https://github.com/richelbilderbeek/article_city_of_thieves/blob/80ce193ef8ccb21e04852de7a17f4a71f66ae118/scripts/run_example_games.sh)
 R17.9|GitHub Actions runs that script on the example games, for each change of the code. It does not run it on the actual game before the paper is ready|To do|Missing: the simulation. [GitHub Actions runs that script](https://github.com/richelbilderbeek/article_city_of_thieves/blob/80ce193ef8ccb21e04852de7a17f4a71f66ae118/.github/workflows/check_calculation.yaml), and [the program refuses to run on the actual game](https://github.com/richelbilderbeek/article_city_of_thieves/blob/80ce193ef8ccb21e04852de7a17f4a71f66ae118/calculation/src/main.rs)
+
+## R18. Phases
+
+ID|Requirement|Status|Proof
+---|---|---|---
+R18.1|The paper has two phases. The first phase describes the experiment without looking at the data. The second phase describes the results and conclusion after having seen the data|To do|Missing: a description of these two phases in the paper
+R18.2|The first phase is finished when all requirements are done, except those that need the actual results, i.e. R3.4 to R3.6, R8, R9.5, R9.6, R10.1 to R10.3, R11.3, R11.5 to R11.7, R16 and R18|To do|
+R18.3|The author decides when the first phase is finished. An AI agent never does so|To do|
+R18.4|When the first phase of the paper is finished, the example games are run a final time, and all their results are as expected|To do|
+R18.5|When the first phase of the paper is finished, the paper, the code and the computer game each get a fixed version|To do|
+R18.6|When the first phase of the paper is finished, that version is registered at the Open Science Foundation, before the experiment is run|To do|
+R18.7|When that version is registered, `IS_PAPER_READY` is set to `true` in the code, in a commit that changes nothing else|To do|
+R18.8|When the code allows it, the full experiment is run once: the calculation and the simulation on the actual game, by the script that was also used for the example games|To do|
+R18.9|When the experiment is run, its results are published unchanged, before these are interpreted|To do|
+R18.10|When the results are published, the controls are checked first. The hypotheses are only answered when all controls passed|To do|
+R18.11|If a control fails, the error is fixed, the experiment is run again and this is described in the paper. The results of the first run stay public|To do|
+R18.12|In the second phase, the introduction, hypotheses and methods do not change, except for the deviations that are described as such|To do|
+R18.13|In the second phase, all example results are replaced by actual results, and the abstract, discussion and conclusions are finished|To do|
+R18.14|In the second phase, analyses that were not described in the first phase are called exploratory|To do|
+R18.15|When the second phase of the paper is finished, the paper, code and results get a fixed version with a DOI, and are linked to the registration to get the badges|To do|
