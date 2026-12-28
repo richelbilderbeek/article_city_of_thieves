@@ -145,19 +145,21 @@ The adventure starts at the gates of the city, the first junction,
 a bridge at which a vital character lives, some more city streets,
 after which the city is left. If the player has acquired some essential items,
 the adventure goes through a forest, followed by the keep of the antagonist.
-The story always goes forwards, that is, each location can only be visited once,
+The story nearly always goes forwards: no street can be visited twice,
 as the player cannot venture back.
-There is only one location (the keep's 2nd and 3rd [check] floor) in which
-a location can be visited multiple times, but doing so is either
+In the castle of Zanbar Bone, however,
+the 4th and 5th floor ([chapter 65](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/65.txt) and [chapter 197](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/197.txt))
+can be visited multiple times, but doing so is either
 neutral or detrimental.
 
 ### Cannot go back
 
 Because the player cannot go back and the player needs to acquire some
 essential items, some decisions cause the player to lose the game due to
-this. For example, at the first junction after crossing the bridge,
-the player must go towards the [name] street to acquire such a key item,
-after which the game takes the player back to follow the other street 
+this. For example, at the junction in [chapter 100](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/100.txt),
+the player must go into Stable Street to acquire such a key item.
+When going into Tower Street instead, the player cannot go back to get it,
+although both streets lead to the same location
 afterwards. Therefore, reaching the latter location by itself is uninformative:
 only with the key item acquired the player has a chance of winning the game.
 The state transition, however, is informative: going from that 
