@@ -136,6 +136,8 @@ R11.4|The paper describes where the code can be found, at a fixed version|To do|
 R11.5|The paper describes where the data can be found|To do|
 R11.6|The code and data have a license that allows reuse|To do|Missing: the code and data, the repository itself does have a license
 R11.7|The experiment is not run before the paper is fully written. This assures that the author has no idea about the outcome|To do|Missing: the fully written paper. The experiment has not been run yet, although [something is known about the outcome of `H_1`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/a10333ea424c1339bbd7446b64cf0dd762c54fe2/docs/discussion.md?plain=1#L60)
+R11.8|The method must be fully reproducible|To do|Missing: the program that does the calculation, and the versions of all software used
+R11.9|All scripts needed to run any code for this research are public|To do|Missing: the scripts for the actual game. [The script for the example games](https://github.com/richelbilderbeek/article_city_of_thieves/blob/52e4a84f5d522155524be96ed2ea561f39f47da4/scripts/calculate_example_games.py) is public
 
 ## R12. Statements
 
