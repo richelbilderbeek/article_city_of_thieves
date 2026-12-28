@@ -4,6 +4,9 @@ These are the requirements of the research and its article.
 This is a first sketch, extracted from the content of this website.
 The 'Source' column links to where a requirement comes from.
 
+Health and condition are the same statistic:
+'condition' is the word used by the book.
+
 ## R1. Requirements
 
 ID  |Requirement
@@ -22,16 +25,19 @@ R2.5|The research uses two approaches that serve as controls for each other: App
 
 ## R3. Game
 
-ID  |Requirement|Source
-----|-----------|------
-R3.1|The book is converted to a computer game|[Methods](methods.md#book-to-digital-conversion)
-R3.2|The game is converted to a directional graph|[Methods](methods.md#book-to-digital-conversion)
-R3.3|A character has a skill of one dice roll plus three, a condition of the sum of two dice rolls and a luck of one dice roll plus six|[Introduction](introduction.md#three-statistics-initialization)
-R3.4|A character starts with one of three potions: health, skill or luck. A health or skill potion restores its statistic to the initial value, a luck potion does so and adds one point|[Introduction](introduction.md#potions)
-R3.5|A character starts with 3 items (including the potion), 30 gold coins and 10 provisions|[Introduction](introduction.md#initial-inventory)
-R3.6|The simulated player does not use luck in battles|[Discussion](discussion.md#discussions)
-R3.7|The fight in chapter 130 may have an indefinite number of rounds, unlike in the book|[Discussion](discussion.md#discussions)
-R3.8|The game is free, i.e. not commercial|[Acknowledgements](acknowledgements.md)
+ID   |Requirement|Source
+-----|-----------|------
+R3.1 |The book is converted to a computer game|[Methods](methods.md#book-to-digital-conversion)
+R3.2 |The game is converted to a directional graph|[Methods](methods.md#book-to-digital-conversion)
+R3.3 |A character has a skill of one dice roll plus three, a condition of the sum of two dice rolls and a luck of one dice roll plus six|[Introduction](introduction.md#three-statistics-initialization)
+R3.4 |A character starts with one of three potions: health, skill or luck. A health or skill potion restores its statistic to the initial value, a luck potion does so and adds one point|[Introduction](introduction.md#potions)
+R3.5 |A character starts with 3 items (including the potion), 30 gold coins and 10 provisions|[Introduction](introduction.md#initial-inventory)
+R3.6 |The simulated player does not use luck in battles|[Discussion](discussion.md#discussions)
+R3.7 |The fight in chapter 130 may have an indefinite number of rounds, unlike in the book|[Discussion](discussion.md#discussions)
+R3.8 |The game is free, i.e. not commercial|[Acknowledgements](acknowledgements.md)
+R3.9 |The simulated player eats provisions when needed, already when 1 health point is lost|[Issue #4](https://github.com/richelbilderbeek/article_city_of_thieves/issues/4)
+R3.10|The simulated player drinks a potion whenever this is useful|[Issue #4](https://github.com/richelbilderbeek/article_city_of_thieves/issues/4)
+R3.11|The article describes that the simulated player is assumed to have enough provisions to last the whole game, which may not be true|[Issue #4](https://github.com/richelbilderbeek/article_city_of_thieves/issues/4)
 
 ## R4. Simplification of the game
 
