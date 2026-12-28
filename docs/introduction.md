@@ -151,6 +151,8 @@ In the castle of Zanbar Bone, however,
 the 4th and 5th floor ([chapter 65](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/65.txt) and [chapter 197](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/197.txt))
 can be visited multiple times, but doing so is either
 neutral or detrimental.
+Also in the sewers and on the pirate ship,
+the player can return to the entrance or corridor.
 
 ### Cannot go back
 
