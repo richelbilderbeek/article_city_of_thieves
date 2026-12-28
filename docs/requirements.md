@@ -15,7 +15,7 @@ the 'Proof' column describes what is missing.
 ID|Requirement|Status|Proof
 ---|---|---|---
 R1.1|Not all requirements are followed yet, they provide an overview of what is expected|Done|The requirements below with status 'To do'
-R1.2|The paper is mostly written by a human. An AI agent is mostly used to check if all requirements are fulfilled. AI agents are used for small modifications to the text|Done|The text of the paper is word for word the same as [the version from before an AI agent worked on this repository](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e169f01c803af63f2fbf22327f345a1b1de1a78e/README.md), except for [an addition by the author](https://github.com/richelbilderbeek/article_city_of_thieves/commit/65058b9ddb2b83161db7009eac059b12e0e92161)
+R1.2|The paper is mostly written by a human. An AI agent is mostly used to check if all requirements are fulfilled. AI agents are used for small modifications to the text|Done|The text of the paper is word for word the same as [the version from before an AI agent worked on this repository](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e169f01c803af63f2fbf22327f345a1b1de1a78e/README.md), except for [the AI policy, written by the author](https://github.com/richelbilderbeek/article_city_of_thieves/blob/d6239ead2252d880f0bf3bc0dfbef0c02bae0fed/docs/supplementary_materials.md?plain=1#L3-L12)
 
 ## R2. Title and authors
 
@@ -142,7 +142,7 @@ R12.2|The paper acknowledges those that helped, but are not an author|Done|['tog
 R12.3|The paper describes the permission by the publisher of the book to convert it to a game|Done|['allowed the conversion from book to game, as long as the game would be free, i.e. not commercial.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/acknowledgements.md?plain=1#L9-L10)
 R12.4|The paper describes the funding, or that there was none|To do|
 R12.5|The paper describes the competing interests, or that there are none|To do|
-R12.6|The paper describes if and how artificial intelligence was used to write it|To do|Missing: how it was used
+R12.6|The paper describes if and how artificial intelligence was used to write it|Done|['To check if the requirements are fulfilled'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/d6239ead2252d880f0bf3bc0dfbef0c02bae0fed/docs/supplementary_materials.md?plain=1#L10)<br>['To fix the spelling and/or grammar of the text'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/d6239ead2252d880f0bf3bc0dfbef0c02bae0fed/docs/supplementary_materials.md?plain=1#L11)<br>['Point out inconsistency in the text and, after asking the author, making the text consistent'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/d6239ead2252d880f0bf3bc0dfbef0c02bae0fed/docs/supplementary_materials.md?plain=1#L12)
 
 ## R13. References
 
