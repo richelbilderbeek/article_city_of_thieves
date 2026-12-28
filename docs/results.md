@@ -19,13 +19,14 @@ Hence, the hypotheses can be answered.
 
 ## Chance to win the game
 
-![Example of the chance to win the game per character](test_fig_1.png)
+![Example of the chance to win the game per character](example_games/two_fights_chance_to_win.png)
 
 > [Example] Figure 1: the chance to win the game when played optimally,
 > for the different initial statistics
 > (x axis: condition, y axis: skill, rows = luck)
 > and initial potion (column).
-> Colors denote this chance, from red (0%) to green (100%).
+> Colors denote this chance, from dark blue (0%) to yellow (100%).
+> This is the figure of the example game with two fights.
 
 Hypothesis                                                                |Lowest  |Highest |Verdict
 --------------------------------------------------------------------------|--------|--------|--------
@@ -58,7 +59,7 @@ on average.
 
 ## Best street
 
-![Example of the best street choice per character](test_fig_2.png)
+![Example of the best street choice per character](example_games/different_streets_best_street.png)
 
 > [Example] Figure 2: the best street choice at the initial junction,
 > when played optimally,
@@ -66,6 +67,7 @@ on average.
 > (x axis: condition, y axis: skill, rows = luck)
 > and initial potion (column).
 > Colors indicate the best street choice.
+> This is the figure of the example game with different streets.
 
 Street       |Average chance to win
 -------------|---------------------
@@ -79,6 +81,6 @@ Market Street|[number]
 
 [Example reasoning] As can be seen in Figure 2,
 the best choice is usually Clock Street.
-In only three cases, the best street to pick is Market Street.
+For the strongest characters, two streets are equally good.
 Hence, `H_3` is rejected.
 Table 4 shows how much the choice of street matters on average.
