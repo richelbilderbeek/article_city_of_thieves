@@ -1,0 +1,23 @@
+name: Check requirements
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check_requirements:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # The proofs link to lines in earlier commits
+      - name: Install codespell
+        run: pipx install codespell
+      - name: Test the requirements that are done
+        run: python3 scripts/test_requirements.py

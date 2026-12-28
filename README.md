@@ -4,6 +4,7 @@
 
 [![Check bash style](https://github.com/richelbilderbeek/article_city_of_thieves/actions/workflows/check_bash_style.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/article_city_of_thieves/actions/workflows/check_bash_style.yaml)
 [![Check links](https://github.com/richelbilderbeek/article_city_of_thieves/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/article_city_of_thieves/actions/workflows/check_links.yaml)
+[![Check requirements](https://github.com/richelbilderbeek/article_city_of_thieves/actions/workflows/check_requirements.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/article_city_of_thieves/actions/workflows/check_requirements.yaml)
 [![Create the Zensical website](https://github.com/richelbilderbeek/article_city_of_thieves/actions/workflows/create_zensical_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/article_city_of_thieves/actions/workflows/create_zensical_website.yaml)
 
 <!-- markdownlint-enable MD013 -->

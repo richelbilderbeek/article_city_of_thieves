@@ -1,0 +1,573 @@
+#!/usr/bin/env python3
+"""Tests the requirements of the paper, which are in docs/requirements.md.
+
+Each requirement that is done has one test here,
+which starts with 'Tests R1.2: ' and the text of that requirement.
+A test of a requirement on the text of the paper checks that the quotes,
+that prove the requirement, are still in the paper.
+
+Usage, from any folder: python3 scripts/test_requirements.py
+"""
+
+import inspect
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+URL = "https://github.com/richelbilderbeek/article_city_of_thieves/"
+QUOTE = re.compile(
+    r"\['(.*?)'\]\(" + re.escape(URL) + r"blob/([0-9a-f]+)/([^?#)]+)\?plain=1#L(\d+)(?:-L(\d+))?\)"
+)
+
+
+def read(filename):
+    """Read a file of this repository."""
+    return (ROOT / filename).read_text(encoding="utf-8")
+
+
+def git(*args):
+    """Get the output of a git command."""
+    return subprocess.run(
+        ["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True
+    ).stdout
+
+
+def on_one_line(text):
+    """Remove the line breaks and the Markdown at the start of lines."""
+    text = re.sub(r"(?m)^\s*(?:[-*>]|#+|\d+\.)\s+", "", text)
+    return re.sub(r"\s+", " ", text)
+
+
+def get_lines():
+    """Get the lines of the page with requirements."""
+    return read("docs/requirements.md").splitlines()
+
+
+def get_headings():
+    """Get the headings of the sections, such as '1. Requirements'."""
+    return [line[3:] for line in get_lines() if line.startswith("## ")]
+
+
+def get_anchor(heading):
+    """Get the link to a heading, e.g. '#1-requirements' for '1. Requirements'."""
+    return "#" + re.sub(r"[^a-z0-9 -]", "", heading.lower()).replace(" ", "-")
+
+
+def get_requirements():
+    """Get the ID, text, status and proof of each requirement."""
+    return [
+        [cell.strip() for cell in line.strip("| ").split(" | ")]
+        for line in get_lines()
+        if re.match(r"\| R\d", line)
+    ]
+
+
+def get_done():
+    """Get the requirements that are done."""
+    return [row for row in get_requirements() if row[2] == "Done"]
+
+
+def get_tests():
+    """Get the documentation and line number of each test."""
+    return [
+        (test.__doc__, inspect.getsourcelines(test)[1])
+        for name, test in inspect.getmembers(TestRequirements, inspect.isfunction)
+        if name.startswith("test_")
+    ]
+
+
+class TestRequirements(unittest.TestCase):
+    """One test per requirement that is done."""
+
+    maxDiff = None
+
+    def assert_in(self, filename, *quotes):
+        """Check that a file has these quotes."""
+        text = on_one_line(read(filename))
+        for quote in quotes:
+            self.assertIn(on_one_line(quote), text)
+
+    def test_r1_1(self):
+        """Tests R1.1: All requirements are kept in [`docs/requirements.md`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/docs/requirements.md), in a table for each section"""
+        self.assertEqual(len(get_headings()), read("docs/requirements.md").count("\n| ID |"))
+        self.assertGreater(len(get_requirements()), 100)
+
+    def test_r1_1_1(self):
+        """Tests R1.1.1: A table of requirements has the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof'"""
+        headers = [line for line in get_lines() if line.startswith("| ID")]
+        self.assertEqual({"| ID | Requirement | Status | Proof |"}, set(headers))
+        for row in get_requirements():
+            self.assertEqual(4, len(row), row)
+
+    def test_r1_1_2(self):
+        """Tests R1.1.2: The status of a requirement is 'Done' or 'To do'"""
+        self.assertEqual({"Done", "To do"}, {row[2] for row in get_requirements()})
+
+    def test_r1_1_3(self):
+        """Tests R1.1.3: The 'Proof' column links to one or more pieces of proof that the requirement is done: a quote from the paper, the code or its version history, a test in the code, a screenshot or a GitHub issue that has been closed with success"""
+        lines = {doc.split(":")[0]: line for doc, line in get_tests()}
+        for id_, _, _, proof in get_done():
+            self.assertIn("](https://", proof, id_)
+            for quote, commit, filename, first, last in QUOTE.findall(proof):
+                text = git("show", f"{commit}:{filename}").splitlines()
+                text = "\n".join(text[int(first) - 1:int(last or first)])
+                self.assertIn(on_one_line(quote), on_one_line(text), id_)
+            for line in re.findall(r"test_requirements\.py#L(\d+)", proof):
+                self.assertEqual(lines[f"Tests {id_}"], int(line), id_)
+
+    def test_r1_1_4(self):
+        """Tests R1.1.4: The pieces of proof are numbered, e.g. '1, 2, 3'"""
+        for id_, _, _, proof in get_done():
+            for number, piece in enumerate(proof.split("<br>"), 1):
+                self.assertTrue(piece.startswith(f"{number}: "), id_)
+
+    def test_r1_1_5(self):
+        """Tests R1.1.5: The proof for a requirement with the 'To do' status always links to a GitHub issue"""
+        for id_, _, status, proof in get_requirements():
+            if status == "To do":
+                self.assertRegex(proof, r"^\[#(\d+)\]\(" + URL + r"issues/\1\)", id_)
+
+    def test_r1_2(self):
+        """Tests R1.2: Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in the section (and `Ra.b.c` for a part of a requirement)"""
+        ids = [row[0] for row in get_requirements()]
+        for id_ in ids:
+            self.assertRegex(id_, r"^R\d+\.\d+(\.\d+)?$")
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_r1_2_1(self):
+        """Tests R1.2.1: Each requirement that is done is tested by one minimal test, of which the documentation says which requirement it tests, such as `Tests R1.2: ...`"""
+        expected = sorted(f"Tests {id_}: {text}" for id_, text, _, _ in get_done())
+        self.assertEqual(expected, sorted(doc for doc, _ in get_tests()))
+
+    def test_r1_3(self):
+        """Tests R1.3: The section headings are numbered successively, starting at 1, such as '1. Requirements'. The requirements of a section start with the number of their section, such as `R1.`, and are numbered successively, as are their parts"""
+        section, previous = 0, [0]
+        for line in get_lines():
+            if line.startswith("## "):
+                section += 1
+                self.assertTrue(line.startswith(f"## {section}. "), line)
+                previous = [section, 0]
+            elif re.match(r"\| R\d", line):
+                current = [int(n) for n in line.split(" ")[1][1:].split(".")]
+                following = [previous[:2] + [(previous + [0])[2] + 1]] if previous[1] else []
+                following.append([section, previous[1] + 1])
+                self.assertIn(current, following)
+                previous = current
+
+    def test_r1_4(self):
+        """Tests R1.4: When a requirement mentions another section, such as [the abstract](#3-abstract) or [the badges](#16-badges), it links to that section"""
+        anchors = [get_anchor(heading) for heading in get_headings()]
+        for id_, text, _, _ in get_requirements():
+            text = re.sub(r"`[^`]*`", "", text)
+            for anchor in re.findall(r"\]\((#[^)]*)\)", text):
+                self.assertIn(anchor, anchors, id_)
+            for words, anchor in re.findall(r"\[([^]]*)\]\((#[^)]*)\)", text):
+                for section in re.findall(r"\bR(\d+)", words):
+                    self.assertTrue(anchor.startswith(f"#{section}-"), id_)
+            self.assertNotRegex(re.sub(r"\[[^]]*\]\([^)]*\)", "", text), r"\bR\d", id_)
+
+    def test_r2_1(self):
+        """Tests R2.1: The paper has a title that describes its topic"""
+        self.assert_in(
+            "docs/README.md",
+            "City of Thieves solved",
+        )
+
+    def test_r2_4(self):
+        """Tests R2.4: The paper has keywords"""
+        self.assert_in(
+            "docs/README.md",
+            "Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy, preregistration, text adventure",
+        )
+
+    def test_r3_1(self):
+        """Tests R3.1: The abstract introduces the topic"""
+        self.assert_in(
+            "docs/README.md",
+            "City of Thieves is a text adventure in the form of a book.",
+        )
+
+    def test_r3_2(self):
+        """Tests R3.2: The abstract describes the problem, i.e. what is unknown"""
+        self.assert_in(
+            "docs/README.md",
+            "The optimal strategy to beat this game is unknown",
+        )
+
+    def test_r4_1(self):
+        """Tests R4.1: The paper describes the goal of the research"""
+        self.assert_in(
+            "docs/README.md",
+            "Here I show the optimal strategy to beat this game for different amounts of luck involved.",
+        )
+
+    def test_r4_2(self):
+        """Tests R4.2: The paper describes why the research is relevant"""
+        self.assert_in(
+            "docs/introduction.md",
+            "answers all the questions a player of 'City of Thieves' may have, solving one more puzzle that has plagued humanity for decades.",
+        )
+
+    def test_r4_4(self):
+        """Tests R4.4: The paper describes the knowledge gap"""
+        self.assert_in(
+            "docs/introduction.md",
+            "It is an open question which potion is best to pick.",
+            "It is unknown which of these three streets results in the highest chance of success.",
+        )
+
+    def test_r4_5(self):
+        """Tests R4.5: The paper describes the claim by the author of the book that is challenged, with a reference"""
+        self.assert_in(
+            "docs/introduction.md",
+            "Ian Livingstone, in the 'Hints' section (page 16) of 'City of Thieves' `[Livingstone, 1983]`",
+        )
+
+    def test_r5_1(self):
+        """Tests R5.1: The paper describes each research question as a testable hypothesis"""
+        self.assert_in(
+            "docs/hypotheses.md",
+            "`H_1`: the dice rolls at the start of the game do not influence the chance of winning the game, when the game is played optimally",
+            "`H_2`: the potion picked at the start of the game does not influence the chance of winning the game, when the game is played optimally",
+            "`H_3`: it does not matter which of the three streets is picked at the initial junction for the chance of winning the game, when the game is played optimally",
+        )
+
+    def test_r5_3(self):
+        """Tests R5.3: The paper describes, per hypothesis, which outcome accepts it and which outcome rejects it"""
+        self.assert_in(
+            "docs/methods.md",
+            "If all values of `p_win` in a group are equal, `H_1` is accepted for that potion, else it is rejected.",
+            "If the values of `p_win` are equal within each group, `H_2` is accepted, else it is rejected.",
+            "If these three are equal for each character, `H_3` is accepted, else it is rejected.",
+        )
+
+    def test_r6_3(self):
+        """Tests R6.3: The paper describes all differences between the book and the computer game"""
+        self.assert_in(
+            "docs/discussion.md",
+            "There are some minor deviations from the book:",
+        )
+
+    def test_r6_4(self):
+        """Tests R6.4: The paper describes how the simulated player behaves automatically, i.e. when it eats provisions, drinks potions and uses luck"""
+        self.assert_in(
+            "docs/methods.md",
+            "The player can also choose when to eat provisions, when to drink the potion and when to use luck in a fight, at all moments that the game allows this.",
+        )
+
+    def test_r6_5(self):
+        """Tests R6.5: The paper describes why its approach is used"""
+        self.assert_in(
+            "docs/methods.md",
+            "I use a calculation, instead of training a computer by letting it play, as a calculation results in the true chance to win the game",
+        )
+
+    def test_r6_6(self):
+        """Tests R6.6: The paper describes why and how the game is simplified"""
+        self.assert_in(
+            "docs/methods.md",
+            "These are too many to try one by one.",
+            "an item is removed from a situation when it cannot be used anymore in any of the chapters that can still be reached.",
+        )
+
+    def test_r6_7(self):
+        """Tests R6.7: The paper describes the algorithm, with a reference"""
+        self.assert_in(
+            "docs/methods.md",
+            "This calculation uses dynamic programming `[Bellman, 1957]`",
+        )
+
+    def test_r6_8(self):
+        """Tests R6.8: The paper describes the value of each parameter, and the reason for that value"""
+        self.assert_in(
+            "docs/methods.md",
+            "This value is picked, as it is far smaller than any difference that matters to a player.",
+            "This value is picked, as it is bigger than the error of the calculation and far smaller than any difference that matters to a player.",
+            "as the standard error of the fraction of games won is then at most 0.0016.",
+        )
+
+    def test_r6_9(self):
+        """Tests R6.9: The paper describes the variables that are measured, and which hypothesis each of these helps answer"""
+        self.assert_in(
+            "docs/methods.md",
+            "The first variable is used to answer `H_1` and `H_2`.",
+            "The other three variables are used to answer `H_3`.",
+        )
+
+    def test_r6_10(self):
+        """Tests R6.10: The paper describes the sample size, i.e. the number of characters and the number of runs per character"""
+        self.assert_in(
+            "docs/methods.md",
+            "resulting in 1188 characters.",
+            "the computer game is played 100,000 times per character",
+        )
+
+    def test_r6_11(self):
+        """Tests R6.11: The paper describes the stopping rule"""
+        self.assert_in(
+            "docs/methods.md",
+            "The calculation is done when all situations have a chance to win.",
+            "If the calculation takes more than 10 days of run-time, it is stopped",
+        )
+
+    def test_r6_12(self):
+        """Tests R6.12: The paper describes the controls, and what is concluded if a control fails"""
+        self.assert_in(
+            "docs/methods.md",
+            "There are four controls:",
+            "In that case, no hypothesis is answered.",
+        )
+
+    def test_r6_13(self):
+        """Tests R6.13: The paper describes how the chance to win the game is calculated mathematically"""
+        self.assert_in(
+            "docs/methods.md",
+            "The chance to win the game is calculated for each situation:",
+            "these are the chances to win of the game with different streets, calculated from the end to the start:",
+        )
+
+    def test_r6_15(self):
+        """Tests R6.15: The paper describes the random number generator seeds used"""
+        self.assert_in(
+            "docs/methods.md",
+            "Each character has its own random number generator seed, which is the index of that character, from 1 to and including 1188.",
+        )
+
+    def test_r6_17(self):
+        """Tests R6.17: The methods are tested on some simpler example games that follow identical rules, but are simple enough to reason about"""
+        tests = read("calculation/tests/example_games.rs")
+        for folder in (ROOT / "calculation/example_games").iterdir():
+            self.assertIn(folder.name, tests)
+
+    def test_r6_18(self):
+        """Tests R6.18: The methods describe how the results of the simpler example games look like, which is done in the same way as for the full game"""
+        self.assert_in(
+            "docs/methods.md",
+            "The results of the example games are shown in the same way as those of the actual game, i.e. with the same figures, tables and verdicts. This is what these look like:",
+        )
+
+    def test_r7_1(self):
+        """Tests R7.1: The paper describes one statistical test per hypothesis, or why no test is needed"""
+        self.assert_in(
+            "docs/methods.md",
+            "Hence, no statistical tests are needed to answer the hypotheses.",
+        )
+
+    def test_r7_2(self):
+        """Tests R7.2: The paper describes why each statistical test is suitable, including its assumptions"""
+        self.assert_in(
+            "docs/methods.md",
+            "This test is suitable, as the games are independent and each of these has the same chance to be won.",
+        )
+
+    def test_r7_3(self):
+        """Tests R7.3: The paper describes the significance level, and the reason for that value"""
+        self.assert_in(
+            "docs/methods.md",
+            "The type 1 error level (aka `alpha`) is 0.01, which is strict enough for a control.",
+        )
+
+    def test_r7_4(self):
+        """Tests R7.4: The paper describes how multiple testing is corrected for"""
+        self.assert_in(
+            "docs/methods.md",
+            "A Bonferroni correction is used to control for multiple testing, resulting in a corrected alpha value of 0.01 / 1188 = 0.0000084.",
+        )
+
+    def test_r7_5(self):
+        """Tests R7.5: The paper describes which data are excluded, if any, and why"""
+        self.assert_in(
+            "docs/methods.md",
+            "No data is excluded.",
+        )
+
+    def test_r7_6(self):
+        """Tests R7.6: The paper describes what is concluded if the calculation and the simulation disagree"""
+        self.assert_in(
+            "docs/methods.md",
+            "If a control fails, for example when the calculation and the simulation disagree, there is an error in the calculation or in the computer game.",
+        )
+
+    def test_r9_4(self):
+        """Tests R9.4: Each figure can be read by the colorblind"""
+        self.assert_in("figures/functions.R", "scale_fill_viridis_c(")
+        okabe_ito = {"#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#999999"}
+        for filename in ["figures/functions.R", "city_gate.dot"]:
+            colors = re.findall(r'"(#[0-9A-Fa-f]{6})"', read(filename))
+            self.assertLessEqual(set(colors), okabe_ito)
+
+    def test_r10_4(self):
+        """Tests R10.4: The paper describes the limitations of the research, and their consequences for the conclusions"""
+        self.assert_in(
+            "docs/discussion.md",
+            "Because the optimal strategy avoids this fight, I expect this has no consequence for our conclusions.",
+        )
+
+    def test_r10_5(self):
+        """Tests R10.5: The paper describes what is assumed about the provisions lasting the whole game"""
+        self.assert_in(
+            "docs/discussion.md",
+            "No assumption is made that the provisions last the whole game. Instead, the best moments to eat these are calculated, which takes into account that provisions can run out.",
+        )
+
+    def test_r11_1(self):
+        """Tests R11.1: The paper links to its preregistration"""
+        self.assert_in(
+            "docs/README.md",
+            "Preregistration at Open Science Foundation",
+        )
+
+    def test_r11_2(self):
+        """Tests R11.2: The paper describes what the authors knew about the data before the preregistration"""
+        self.assert_in(
+            "docs/discussion.md",
+            "The author is familiar with the book, as he played the book as a kid, and played the game as an adult.",
+            "There has been an informal attempt to solve the game for an optimal character",
+            "Hence, the author expects that `H_1` will be rejected. This was only one fight: the experiment itself has not been run.",
+        )
+
+    def test_r12_1(self):
+        """Tests R12.1: The paper describes the contribution of each author"""
+        self.assert_in(
+            "docs/acknowledgements.md",
+            "RJCB is the only author of the manuscript.",
+        )
+
+    def test_r12_2(self):
+        """Tests R12.2: The paper acknowledges those that helped, but are not an author"""
+        self.assert_in(
+            "docs/acknowledgements.md",
+            "together with Jeroen Niemandal, Carmen IJsebaart and Greg Fivash.",
+            "RJCB would like to thank the publisher of City Of Thieves",
+        )
+
+    def test_r12_3(self):
+        """Tests R12.3: The paper describes the permission by the publisher of the book to convert it to a game"""
+        self.assert_in(
+            "docs/acknowledgements.md",
+            "allowed the conversion from book to game, as long as the game would be free, i.e. not commercial.",
+        )
+
+    def test_r12_4(self):
+        """Tests R12.4: The paper describes the funding, or that there was none"""
+        self.assert_in(
+            "docs/acknowledgements.md",
+            "This work is not funded.",
+        )
+
+    def test_r12_5(self):
+        """Tests R12.5: The paper describes the competing interests, or that there are none"""
+        self.assert_in(
+            "docs/acknowledgements.md",
+            "The author declares that there are no competing interests.",
+        )
+
+    def test_r12_6(self):
+        """Tests R12.6: The paper describes if and how artificial intelligence was used to write it"""
+        self.assert_in(
+            "docs/supplementary_materials.md",
+            "To check if the requirements are fulfilled",
+            "To fix the spelling and/or grammar of the text",
+            "To point out inconsistencies in the text and, after asking the author, to make the text consistent",
+            "To add small clarifications, after asking the author",
+            "To suggest the calculation and the example games described in the methods, which were accepted by the author",
+            "To rewrite the methods, results, discussion and supplementary materials to this calculation, upon request of the author",
+            "To write and test the program that does the calculation, and the scripts that create the figures and tables, upon request of the author",
+        )
+
+    def test_r13_2(self):
+        """Tests R13.2: Each reference is cited in the text, and each citation is in the list of references"""
+        pages = [path for path in (ROOT / "docs").glob("*.md") if path.name not in ("references.md", "requirements.md")]
+        cited = {c for path in pages for c in re.findall(r"`\[([^]`]+, \d{4})\]`", path.read_text(encoding="utf-8"))}
+        listed = set(re.findall(r"`\[([^]`]+, \d{4})\]`", read("docs/references.md")))
+        self.assertEqual(cited, listed)
+
+    def test_r13_4(self):
+        """Tests R13.4: The paper describes the source of each image made by others"""
+        self.assert_in(
+            "docs/acknowledgements.md",
+            "Cover of the first edition, featuring art by Iain McCaig",
+        )
+
+    def test_r13_5(self):
+        """Tests R13.5: Sources are properly cited"""
+        self.assert_in("docs/introduction.md", "`[Livingstone, 1983]`")
+        self.assert_in("docs/methods.md", "`[Bellman, 1957]`", "`[R Core Team, 2024]`", "`[Wickham, 2016]`")
+
+    def test_r13_6(self):
+        """Tests R13.6: Sources are cited using `[author(s), year]`, i.e. they are in `code case`"""
+        for path in (ROOT / "docs").glob("*.md"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"\([A-Z][A-Za-z ]+, \d{4}\)", path.name)
+            self.assertNotRegex(text, r"(?<!`)\[[A-Z][A-Za-z ]+, \d{4}\]", path.name)
+
+    def test_r13_7(self):
+        """Tests R13.7: If a source is cited, the full citation can be found at the References page"""
+        references = read("docs/references.md")
+        for reference in ["Bellman, 1957", "Livingstone, 1983", "R Core Team, 2024", "Wickham, 2016"]:
+            self.assertRegex(references, re.escape(f"`[{reference}]`") + r" .+\. .+\d{4}\.")
+
+    def test_r14_1(self):
+        """Tests R14.1: The paper is written in correct English, without spelling errors"""
+        pages = [str(path) for path in (ROOT / "docs").glob("*.md")]
+        result = subprocess.run(["codespell", *pages], capture_output=True, text=True, check=False)
+        self.assertEqual("", result.stdout + result.stderr)
+
+    def test_r14_3(self):
+        """Tests R14.3: The supplementary materials contain the details that are not needed to follow the paper, and are referred to in the text"""
+        self.assert_in(
+            "docs/methods.md",
+            "See Supplementary materials chapter 'Getting into the city' for this optimal route",
+        )
+
+    def test_r15_1(self):
+        """Tests R15.1: The paper is transparent in its AI usage"""
+        self.assert_in(
+            "docs/supplementary_materials.md",
+            "AI agents are used in all parts of this paper in a transparent way, as the `git` commit history shows the author of each commit.",
+        )
+
+    def test_r15_2(self):
+        """Tests R15.2: The version commit history is transparent in who/what authored a commit"""
+        authors = set(git("log", "--format=%an").splitlines())
+        self.assertIn("Claude", authors)
+        self.assertIn("richelbilderbeek", authors)
+
+    def test_r15_3(self):
+        """Tests R15.3: The paper is mostly written by a human. An AI agent is mostly used to check if all requirements are fulfilled. AI agents are used for small modifications to the text, and for bigger ones only upon request of the author"""
+        self.assert_in(
+            "docs/supplementary_materials.md",
+            "To check if the requirements are fulfilled",
+            "upon request of the author",
+        )
+
+    def test_r17_1(self):
+        """Tests R17.1: The calculation is written in Rust, as this is fast, safe and reproducible"""
+        self.assertTrue(list((ROOT / "calculation/src").glob("*.rs")))
+
+    def test_r17_2(self):
+        """Tests R17.2: The calculation does not use the code of the computer game, so that the simulation by the computer game is an independent control"""
+        self.assertRegex(read("calculation/Cargo.toml") + "\n[end]", r"^(?![\s\S]*\[dependencies\]\s*\w)")
+
+    def test_r17_3(self):
+        """Tests R17.3: The Rust code is in the same repository as the paper, so that one version holds the paper, code and results"""
+        self.assertIn("calculation/src/main.rs", git("ls-files").splitlines())
+
+    def test_r17_4(self):
+        """Tests R17.4: The versions of Rust and all its packages are fixed, using `rust-toolchain.toml` and `Cargo.lock`"""
+        self.assertRegex(read("calculation/rust-toolchain.toml"), r'channel = "\d+\.\d+\.\d+"')
+        self.assertIn("calculation/Cargo.lock", git("ls-files").splitlines())
+
+    def test_r18_1(self):
+        """Tests R18.1: The paper has two phases. The first phase describes the experiment without looking at the data. The second phase describes the results and conclusion after having seen the data"""
+        self.assert_in(
+            "docs/methods.md",
+            "This paper is written in two phases. In the first phase, the experiment is described without looking at the data.",
+            "In the second phase, the results and conclusions are described, after having seen the data.",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
