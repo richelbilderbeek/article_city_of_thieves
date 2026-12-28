@@ -127,12 +127,12 @@ R10.6|The paper describes possible future research|To do|
 ID|Requirement|Status|Proof
 ---|---|---|---
 R11.1|The paper links to its preregistration|Done|['Preregistration at Open Science Foundation'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/README.md?plain=1#L3)
-R11.2|The paper describes what the authors knew about the data before the preregistration|Done|['The author is familiar with the book, as he played the book as a kid, and played the game as an adult.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/discussion.md?plain=1#L29-L31)<br>['There has been an informal attempt to solve the game for an optimal character'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/discussion.md?plain=1#L33)
+R11.2|The paper describes what the authors knew about the data before the preregistration|Done|['The author is familiar with the book, as he played the book as a kid, and played the game as an adult.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/discussion.md?plain=1#L29-L31)<br>['There has been an informal attempt to solve the game for an optimal character'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/discussion.md?plain=1#L33)<br>['Hence, the author expects that `H_1` will be rejected. This was only one fight: the experiment itself has not been run.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/a10333ea424c1339bbd7446b64cf0dd762c54fe2/docs/discussion.md?plain=1#L60-L61)
 R11.3|The paper describes all deviations from the preregistration|To do|
 R11.4|The paper describes where the code can be found, at a fixed version|To do|
 R11.5|The paper describes where the data can be found|To do|
 R11.6|The code and data have a license that allows reuse|To do|Missing: the code and data, the repository itself does have a license
-R11.7|The experiment is not run before the paper is fully written. This assures that the author has no idea about the outcome|To do|Missing: the fully written paper. The experiment has not been run yet
+R11.7|The experiment is not run before the paper is fully written. This assures that the author has no idea about the outcome|To do|Missing: the fully written paper. The experiment has not been run yet, although [something is known about the outcome of `H_1`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/a10333ea424c1339bbd7446b64cf0dd762c54fe2/docs/discussion.md?plain=1#L60)
 
 ## R12. Statements
 
