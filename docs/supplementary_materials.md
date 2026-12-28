@@ -1,5 +1,10 @@
 # Supplementary materials
 
+## AI policy
+
+AI agents are used in all parts of this paper in a transparent way,
+as the `git` commit history shows the author of each commit.
+
 ## Stopping rule
 
 ![](fig_s1.png)
