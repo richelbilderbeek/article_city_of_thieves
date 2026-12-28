@@ -136,7 +136,7 @@ pub fn create_characters_csv(measurements: &[Measurement]) -> String {
         )
         .unwrap();
         for p in m.p_streets {
-            write!(csv, ",{p:.9}").unwrap();
+            write!(csv, ",{p:.12}").unwrap();
         }
         csv.push('\n');
     }
@@ -171,7 +171,7 @@ pub fn create_streets_csv(measurements: &[Measurement]) -> String {
     let mut csv = String::from("street,average_p_win,h_3\n");
     let h_3 = verdict(is_h_3_accepted(measurements));
     for ((street, _), average) in STREETS.iter().zip(average_per_street(measurements)) {
-        writeln!(csv, "{street},{average:.9},{h_3}").unwrap();
+        writeln!(csv, "{street},{average:.12},{h_3}").unwrap();
     }
     csv
 }

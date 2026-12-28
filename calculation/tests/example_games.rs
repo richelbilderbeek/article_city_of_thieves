@@ -123,11 +123,13 @@ fn creates_csv_files() {
     );
     assert_eq!(
         characters.lines().nth(1).unwrap(),
-        "14,4,7,health,0.583333333,0.583333333,0.583333333,0.583333333"
+        "14,4,7,health,0.583333333333,0.583333333333,0.583333333333,0.583333333333"
     );
     let potions = create_potions_csv(&measurements);
     assert_eq!(potions.lines().count(), 1 + Potion::ALL.len());
-    assert!(potions.contains("luck,0.722222222,1.000000000000,0.907407407,rejected,rejected"));
+    assert!(
+        potions.contains("luck,0.722222222222,1.000000000000,0.907407407407,rejected,rejected")
+    );
     let streets = create_streets_csv(&measurements);
-    assert!(streets.contains("key_street,0.907407407,accepted"));
+    assert!(streets.contains("key_street,0.907407407407,accepted"));
 }
