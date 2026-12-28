@@ -3,11 +3,15 @@
 #   git tag v1.1
 #   git push origin v1.1
 #
-# The changes must be described in docs/changes.md first
+# The changes must be described in docs/changes.md first.
+# At a push to main, the paper is only built, to check that this works
 name: Create release
 
 on:
+  workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - 'v[0-9]+.[0-9]+*'
 
@@ -20,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Get the changes of this version
+        if: github.ref_type == 'tag'
         run: ./scripts/get_changes.sh "$GITHUB_REF_NAME" > changes.md
       - name: Install pandoc and LaTeX
         run: |
@@ -30,7 +35,12 @@ jobs:
           rm docs/article.pdf
           ./create_pdf.sh
           ls -l docs/article.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article
+          path: docs/article.pdf
       - name: Create the release, with the paper attached
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" docs/article.pdf --verify-tag --title "$GITHUB_REF_NAME" --notes-file changes.md
