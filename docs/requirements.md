@@ -76,6 +76,9 @@ R6.12|The paper describes the controls, and what is concluded if a control fails
 R6.13|The paper describes how the chance to win the game is calculated mathematically|Done|['The chance to win the game is calculated for each situation:'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f8ef21dba88dc28875f29fa359595cc766118731/docs/methods.md?plain=1#L61)<br>['The chance to win is calculated from the end to the start:'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f8ef21dba88dc28875f29fa359595cc766118731/docs/methods.md?plain=1#L119)
 R6.14|The paper describes the software used, with version numbers and references|To do|
 R6.15|The paper describes the random number generator seeds used|Done|['Each character has its own random number generator seed, which is the index of that character, from 1 to and including 1188.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f8ef21dba88dc28875f29fa359595cc766118731/docs/methods.md?plain=1#L215-L216)
+R6.16|The methods are not run on the actual game before the paper is ready to do so|To do|Missing: a paper that is ready. The paper does [describe this rule](https://github.com/richelbilderbeek/article_city_of_thieves/blob/8e9a77d74c91021e5cc7a4620677c2e4cb987c7b/docs/discussion.md?plain=1#L64-L67)
+R6.17|The methods are tested on some simpler example games that follow identical rules, but are simple enough to reason about|To do|Missing: example games with identical rules. There is [one example adventure](https://github.com/richelbilderbeek/article_city_of_thieves/blob/8e9a77d74c91021e5cc7a4620677c2e4cb987c7b/docs/methods.md?plain=1#L99), but its chances are assumed, instead of following from the dice
+R6.18|The methods describe how the results of the simpler example games look like, which is done in the same way as for the full game|To do|Missing: the figures and tables of the results, for the example games
 
 ## R7. Statistics
 
