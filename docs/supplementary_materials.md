@@ -62,4 +62,4 @@ Three fights give the same reward.
 Before one of these, chapter 230 adds one luck point.
 This has no use, as the player still has the initial luck at that chapter,
 which luck cannot exceed.
-All actions leading to this chapter should hence give a higher chance to win the game.
+All actions leading to chapter 306 should hence give a higher chance to win the game.
