@@ -110,7 +110,7 @@ ID|Requirement|Status|Proof
 R9.1|Each figure and table is numbered and is referred to in the text|To do|Missing: numbers for the tables in the methods
 R9.2|Each figure and table has a caption that can be understood without reading the text|To do|
 R9.3|Each figure has labelled axes and a legend|To do|
-R9.4|Each figure can be read by the colorblind|To do|Missing: other colors for Figure S2, as it uses red, green and blue circles
+R9.4|Each figure can be read by the colorblind|Done|[The colors of the figures of the results](https://github.com/richelbilderbeek/article_city_of_thieves/blob/7355f5b6bf7a5a7dc1ab2a1438cc6bd9bc6ad713/figures/functions.R) are from the viridis and Okabe-Ito palettes, as are [those of Figure S2](https://github.com/richelbilderbeek/article_city_of_thieves/blob/7355f5b6bf7a5a7dc1ab2a1438cc6bd9bc6ad713/city_gate.dot), which also uses a different shape per type of chapter. The other figures do not need color to be understood
 R9.5|A figure shows the chance to win the game, per combination of initial statistics and potion|To do|Missing: actual results, the current figures are examples
 R9.6|A figure shows the best street at the first junction, per combination of initial statistics and potion|To do|Missing: actual results, the current figures are examples
 
