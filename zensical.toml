@@ -22,11 +22,14 @@ nav = [
   "methods.md",
   "results.md",
   "discussion.md",
-  "acknowledgements.md",
   "references.md",
   "supplementary_materials.md",
   "solution.md",
-  "cover_letter.md"
+  # Less important pages, in alphabetic order
+  { "Misc" = [
+    "acknowledgements.md",
+    "cover_letter.md"
+  ]}
 ]
 
 [project.theme]

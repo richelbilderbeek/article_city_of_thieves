@@ -142,6 +142,13 @@ body::after {
   white-space: pre;
 }
 
+/* Indent the pages within a section, such as 'Misc' */
+@media screen and (min-width: 76.25em) {
+  .md-nav__item--section > .md-nav > .md-nav__list {
+    padding-left: 1.7rem;
+  }
+}
+
 .md-nav__link:hover,
 .md-nav__link:focus,
 .md-nav__link--active,
