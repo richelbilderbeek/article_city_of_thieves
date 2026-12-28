@@ -46,3 +46,16 @@ In Figure 3 one can see that the payoffs for the bad choices are 1.0.
 This means that these have never been explored.
 
 This research uses a calculation instead of that algorithm.
+
+Before the paper was fully written, an AI agent calculated
+the chance to survive the unavoidable fight against the three skeletons,
+just before the final choice.
+For this, the character starts the fight with its initial condition,
+and has no extra items and does not use luck.
+With the rules of the computer game at that time,
+this chance is 0.02% for the character with the worst dice rolls
+and 99.98% for the character with the best dice rolls.
+When adding 12 points to the condition of both characters,
+these chances are 12% and nearly 100%.
+Hence, the author expects that `H_1` will be rejected.
+This was only one fight: the experiment itself has not been run.
