@@ -21,9 +21,9 @@ or dies.
 
 ![Cover of the first edition of 'City of Thieves'](Ff5puffin.jpg)
 
-> Cover of the first edition of 'City of Thieves'
+> Figure I1: cover of the first edition of 'City of Thieves'
 
-City of Thieves is an adventure book written by Ian Livingstone in 1983 `[Livingstone, 1983]`,
+City of Thieves (see Figure I1) is an adventure book written by Ian Livingstone in 1983 `[Livingstone, 1983]`,
 in which the player ventures to the castle of the antagonist,
 after having visited a certain person in a medieval city,
 the titular 'City of Thieves'. 

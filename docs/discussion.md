@@ -29,7 +29,7 @@ as he played the book as a kid,
 and played the game as an adult.
 
 There has been an informal attempt to solve the game for an optimal character
-(yet, without a potion) using a machine learning technique called Q learning.
+(yet, without a potion) using a machine learning technique called Q learning `[Watkins & Dayan, 1992]`.
 
 ![Payoffs determined by an earlier attempt](final_payoffs.png)
 

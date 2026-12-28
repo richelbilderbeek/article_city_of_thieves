@@ -133,7 +133,7 @@ use of luck. Figure E1 shows these games:
    Key Street gives it, after which there are the same two fights as in the
    game above, and Market Street does not give it
 
-As an illustration, these are the chances to win of the game with different
+As an illustration, Table M1 shows the chances to win of the game with different
 streets, calculated from the end to the start:
 
 Situation                           |Chance to win
@@ -145,9 +145,11 @@ Key Street                          |The chance to win both fights
 Market Street                       |0.0
 First junction                      |That of the best street, i.e. 1.0
 
+> Table M1: chance to win per situation of the example game with different streets
+
 The results of the example games are shown in the same way as
 those of the actual game, i.e. with the same figures, tables and verdicts.
-This is what these look like:
+Tables E1 and E2 show what these look like:
 
 Game             |Potion         |Lowest|Highest    |Average|`H_1`   |`H_2`
 -----------------|---------------|------|-----------|-------|--------|--------
@@ -209,7 +211,7 @@ i.e. each combination of condition, skill, luck and initial potion.
 There are 11 different values for condition, 6 for skill, 6 for luck and
 3 different potions, resulting in 1188 characters.
 
-Per character, the following is measured:
+Per character, the variables in Table M2 are measured:
 
 Variable         |Description
 -----------------|--------------------------------------------------------
@@ -217,6 +219,8 @@ Variable         |Description
 `p_clock_street` |Chance to win the game when always taking Clock Street
 `p_key_street`   |Chance to win the game when always taking Key Street
 `p_market_street`|Chance to win the game when always taking Market Street
+
+> Table M2: the variables that are measured per character
 
 The first variable is used to answer `H_1` and `H_2`.
 The other three variables are used to answer `H_3`.

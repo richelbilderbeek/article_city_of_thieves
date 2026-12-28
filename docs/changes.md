@@ -3,6 +3,12 @@
 These are the changes between
 [the releases of this paper](https://github.com/richelbilderbeek/article_city_of_thieves/releases).
 
+## Not released yet
+
+- Abstract: describe the method
+- All figures and tables have a number and are referred to
+- References: added the source of Q learning, added links to books
+
 ## v1.1
 
 2026-12-28
