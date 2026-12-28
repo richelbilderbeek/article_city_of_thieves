@@ -54,8 +54,12 @@ As can be seen in Figure S2,
 there is only a modest number of ways to reach the first junction.
 
 The ideal route is a route without fighting, skill and luck chapters,
-as these are perfectly deterministic (note that all fights in these
-chapters yield no reward), leaving open a dozen routes.
+as these are perfectly deterministic (note that no fight in these
+chapters gives a better reward than chapter 306), leaving open a dozen routes.
 Chapter 306, however, is the only chapter that gives a reward (a merchant
 pass and 2 gold pieces) without the need for any fights. 
+Three fights give the same reward.
+Before one of these, chapter 230 adds one luck point.
+This has no use, as the player still has the initial luck at that chapter,
+which luck cannot exceed.
 All actions leading to this chapter should hence give a higher chance to win the game.
