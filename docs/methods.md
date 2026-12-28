@@ -1,5 +1,17 @@
 # Methods
 
+## Two phases
+
+This paper is written in two phases.
+In the first phase, the experiment is described without looking at the data.
+In this phase, all results are examples.
+When the first phase is finished, the paper is registered at
+the Open Science Foundation, after which the experiment is run.
+In the second phase, the results and conclusions are described,
+after having seen the data.
+In that phase, the introduction, hypotheses and methods do not change,
+except for deviations that are described as such.
+
 ## Book to digital conversion
 
 To allow the game to be solved by a computer, it has been converted
@@ -332,7 +344,8 @@ are run by GitHub Actions for each change of the code.
 The results of the example games, including the figures and tables,
 can be reproduced by running `scripts/run_example_games.sh`.
 
-The Rust program refuses to run on the actual game until this paper is fully written.
+The Rust program refuses to run on the actual game
+until the first phase of this paper is finished.
 Before that, it must be extended,
 as the example games do not use all rules of the actual game.
 For example, it does not support loops, shops and fights against

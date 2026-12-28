@@ -8,7 +8,7 @@ use calculation::results::{
 };
 
 /// The paper describes that nothing is calculated about the actual game
-/// before the paper is fully written.
+/// before the first phase of the paper is finished.
 const IS_PAPER_READY: bool = false;
 
 /// The example games have only a few chapters, the actual game has more than 400.
@@ -18,7 +18,7 @@ fn check_is_allowed(n_chapters: usize) -> Result<(), String> {
     if n_chapters > MAX_CHAPTERS_OF_EXAMPLE_GAME && !IS_PAPER_READY {
         return Err(format!(
             "this game has {n_chapters} chapters, hence it is not an example game. \
-             Nothing is calculated about the actual game before the paper is ready"
+             Nothing is calculated about the actual game before the first phase of the paper is finished"
         ));
     }
     Ok(())
