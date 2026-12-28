@@ -47,13 +47,23 @@ This means that these have never been explored.
 
 This research uses a calculation instead of that algorithm.
 
+In October 2022, the author let the computer game play one fixed winning route
+1000 times per character.
+The character with the best dice rolls died in 8 of these 1000 runs,
+the character with the worst dice rolls died in 999 of these.
+These numbers were written down in
+[the code of an earlier version of the experiment](https://github.com/richelbilderbeek/city_of_thieves_experiment/blob/a6935f5edf4bd037e2514939a12ef9985af7ee9e/src/main.cpp).
+That route was not necessarily the optimal one,
+and the rules of the computer game have changed since:
+at that time, the condition was only the sum of two dice rolls.
+
 Before the first phase of the paper was finished, an AI agent calculated
 the chance to survive the unavoidable fight against the three skeletons,
 just before the final choice.
 For this, the character starts the fight with its initial condition,
 and has no extra items and does not use luck.
 With the rules of the computer game at that time,
-where the condition was only the sum of two dice rolls,
+where the condition was still only the sum of two dice rolls,
 this chance is 0.02% for the character with the worst dice rolls
 and 99.98% for the character with the best dice rolls.
 When adding 12 points to the condition of both characters, as the book does,
