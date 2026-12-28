@@ -223,7 +223,7 @@ Chapter|Action/description       |Result
 -------|-------------------------|-------------------------------------------------------------------------
 196    |End of split             |.
 287    |Stall                    |1 gold piece for two condition points
-413    |Musician                 |3 gold for 1 luck
+413    |Musician                 |3 gold for 2 luck
 398    |Cannonball man           |Chance 50% to get 5 gold pieces
 52     |Stall                    |Buy iron spike for 1 gold piece
 200    |Madame Star              |Ignore
