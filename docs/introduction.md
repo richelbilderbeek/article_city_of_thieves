@@ -89,7 +89,8 @@ one of three potions, for one of the three statistics.
 Where the health and skill potions refresh their respective values
 to the initial values, a luck potion does so, as well as add one additional 
 point. It is an open question which potion is best to pick.
-This research investigates the impact of picking each of these potions (`H_2`).
+In a game as complex as this one, the choice of a potion feels irrelevant.
+To change 'feeling' into 'knowing', this research investigates the impact of picking each of these potions (`H_2`).
 
 ### Initial inventory
 
@@ -174,7 +175,11 @@ Yet, these three routes
 vary in the items a player can find as well as the amount of danger.
 It is unknown which of these three streets results in the
 highest chance of success.
-This research investigates which of these three roads gives the highest
+People (including the author) pick a street based on what feels best,
+which is probably the street they could travel through without too
+much trouble.
+To turn this 'feeling' into 'knowing',
+this research investigates which of these three roads gives the highest
 probability of finishing the game (`H_3`).
 
 ## Conclusion
