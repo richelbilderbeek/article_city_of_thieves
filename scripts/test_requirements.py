@@ -229,6 +229,12 @@ class TestRequirements(unittest.TestCase):
             "answers all the questions a player of 'City of Thieves' may have, solving one more puzzle that has plagued humanity for decades.",
         )
 
+    def test_r4_3(self):
+        """Tests R4.3: The paper describes what is already known, with references to the literature"""
+        self.assert_in("docs/introduction.md", "Earlier scientific research calculated the optimal use of luck in a single fight of the same series `[Johnston, 2022]`.")
+        self.assert_in("docs/introduction.md", "a player has let a computer solve a complete adventure book of another series `[Hbtvl, 2022]`")
+        self.assert_in("docs/introduction.md", "players have estimated the chance to win 'City of Thieves' by simulation `[Fighting Fantazine, 2024]`.")
+
     def test_r4_4(self):
         """Tests R4.4: The paper describes the knowledge gap"""
         self.assert_in(
@@ -536,6 +542,13 @@ class TestRequirements(unittest.TestCase):
             "To write and test the program that does the calculation, and the scripts that create the figures and tables, upon request of the author",
         )
 
+    def test_r13_1(self):
+        """Tests R13.1: Each claim that is not shown by the paper itself has a reference"""
+        self.assert_in("docs/introduction.md", "similar to fantasy role-playing games of that time `[Fine, 1983]`.")
+        self.assert_in("docs/introduction.md", "In the 1980s, adventure books, such as 'City of Thieves' `[Livingstone, 1983]`")
+        self.assert_in("docs/discussion.md", "a machine learning technique called Q learning `[Watkins & Dayan, 1992]`.")
+        self.assert_in("docs/introduction.md", "A search on Google Scholar on 2026-12-28, for 'City of Thieves', gave no relevant results.")
+
     def test_r13_2(self):
         """Tests R13.2: Each reference is cited in the text, and each citation is in the list of references"""
         pages = [path for path in (ROOT / "docs").glob("*.md") if path.name not in ("references.md", "requirements.md")]
@@ -559,7 +572,14 @@ class TestRequirements(unittest.TestCase):
 
     def test_r13_5(self):
         """Tests R13.5: Sources are properly cited"""
-        self.assert_in("docs/introduction.md", "`[Livingstone, 1983]`")
+        self.assert_in(
+            "docs/introduction.md",
+            "`[Fighting Fantazine, 2024]`",
+            "`[Fine, 1983]`",
+            "`[Hbtvl, 2022]`",
+            "`[Johnston, 2022]`",
+            "`[Livingstone, 1983]`",
+        )
         self.assert_in("docs/discussion.md", "`[Watkins & Dayan, 1992]`")
         self.assert_in("docs/methods.md", "`[Bellman, 1957]`", "`[R Core Team, 2024]`", "`[Wickham, 2016]`")
 
@@ -573,7 +593,17 @@ class TestRequirements(unittest.TestCase):
     def test_r13_7(self):
         """Tests R13.7: If a source is cited, the full citation can be found at the References page"""
         references = read("docs/references.md")
-        for reference in ["Bellman, 1957", "Livingstone, 1983", "R Core Team, 2024", "Watkins & Dayan, 1992", "Wickham, 2016"]:
+        for reference in [
+            "Bellman, 1957",
+            "Fighting Fantazine, 2024",
+            "Fine, 1983",
+            "Hbtvl, 2022",
+            "Johnston, 2022",
+            "Livingstone, 1983",
+            "R Core Team, 2024",
+            "Watkins & Dayan, 1992",
+            "Wickham, 2016",
+        ]:
             self.assertRegex(references, re.escape(f"`[{reference}]`") + r" .+\. .+\d{4}\.")
 
     def test_r14_1(self):
