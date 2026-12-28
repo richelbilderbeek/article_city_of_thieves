@@ -15,7 +15,7 @@ the 'Proof' column describes what is missing.
 ID|Requirement|Status|Proof
 ---|---|---|---
 R1.1|Not all requirements are followed yet, they provide an overview of what is expected|Done|The requirements below with status 'To do'
-R1.2|The paper is completely written by a human. An AI agent is used if the human fulfilled all requirements of a high-quality paper|Done|The text of the paper is word for word the same as [the version from before an AI agent worked on this repository](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e169f01c803af63f2fbf22327f345a1b1de1a78e/README.md)
+R1.2|The paper is completely written by a human. An AI agent is only used to check if all requirements are fulfilled. AI agents are never used to write the text|Done|The text of the paper is word for word the same as [the version from before an AI agent worked on this repository](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e169f01c803af63f2fbf22327f345a1b1de1a78e/README.md)
 
 ## R2. Title and authors
 
