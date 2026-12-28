@@ -8,6 +8,8 @@ These are the changes between
 - Abstract: describe the method
 - All figures and tables have a number and are referred to
 - Introduction: adventure books are not from before the era of computing
+- Introduction: describe earlier work
+- Discussion: describe that an AI agent has seen results of players, the author has not
 - Added the DOI
 - References: added the source of Q learning, added links to books
 

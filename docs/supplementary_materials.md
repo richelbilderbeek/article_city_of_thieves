@@ -11,6 +11,7 @@ AI agents are used:
 - To fix the spelling and/or grammar of the text
 - To point out inconsistencies in the text and, after asking the author, to make the text consistent
 - To add small clarifications, after asking the author
+- To search for earlier work and for sources of claims, upon request of the author
 - To suggest the calculation and the example games described in the methods,
   which were accepted by the author
 - To write and test the program that does the calculation,

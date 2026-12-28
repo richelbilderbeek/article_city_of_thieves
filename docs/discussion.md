@@ -71,6 +71,13 @@ these chances are 12% and nearly 100%.
 Hence, the author expects that `H_1` will be rejected.
 This was only one fight: the experiment itself has not been run.
 
+Also before the first phase of the paper was finished,
+an AI agent searched the internet for earlier work.
+It found chances to win 'City of Thieves',
+as estimated by players by simulation `[Fighting Fantazine, 2024]`.
+The AI agent has seen these results, the author has not.
+The hypotheses and methods were already written at that time.
+
 Until the first phase of the paper is finished,
 nothing more is calculated about the outcome of the game.
 The program that does the calculation can be written before that,

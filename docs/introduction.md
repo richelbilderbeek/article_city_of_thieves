@@ -56,7 +56,7 @@ avoid the (lethal!) arrow.
 ### Three statistics initialization
 
 The game starts with a character generation session, 
-similar to most role-playing games.
+similar to fantasy role-playing games of that time `[Fine, 1983]`.
 To create a character, 4 dice are rolled.
 In a pre-defined order, the dice values determine the
 player's characteristics.
@@ -184,7 +184,19 @@ probability of finishing the game (`H_3`).
 
 ## Conclusion
 
-This research is the first experiment that
+To the best of my knowledge, this is the first scientific research
+that calculates the optimal strategy for a complete adventure book.
+Earlier scientific research calculated the optimal use of luck
+in a single fight of the same series `[Johnston, 2022]`.
+Outside of the scientific literature,
+a player has let a computer solve a complete adventure book
+of another series `[Hbtvl, 2022]`, and players have estimated
+the chance to win 'City of Thieves' by simulation `[Fighting Fantazine, 2024]`.
+The author has not seen the results of those simulations (see 'Discussion').
+A search on Google Scholar on 2026-12-28, for 'City of Thieves',
+gave no relevant results.
+
+This research
 answers all the questions a player of 'City of Thieves'
 may have, solving one more puzzle that has plagued humanity for decades.
 
