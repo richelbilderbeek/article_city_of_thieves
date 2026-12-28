@@ -2,6 +2,10 @@
 
 Richèl J.C. Bilderbeek ([ORCID](https://orcid.org/0000-0003-1107-7049))
 
+Affiliation: NBIS (National Bioinformatics Infrastructure Sweden)
+
+Corresponding author: Richèl J.C. Bilderbeek, <richel.bilderbeek@nbis.se>
+
  * [Preregistration at Open Science Foundation](https://osf.io/7j5fc)
 
 ## Abstract
