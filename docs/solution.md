@@ -168,9 +168,9 @@ Route                                    |Effect
 
 You must board the ship for a vital item
 
-Route                                     |Effect
-------------------------------------------|--------------------------------
-171 -> 399 -> 87 -> 50 -> 271 -> 162 -> 78|Get Pearls
+Route                                          |Effect
+-----------------------------------------------|---------------------------------------
+171 -> 399 -> 87 -> 50 -> 271 -> 162 -> 7 -> 78|Test your luck: get pearls, +2 luck
 
 
 ### 78 (Third junction, North Harbour street) -> 216 (Small boy at Clog Street)
