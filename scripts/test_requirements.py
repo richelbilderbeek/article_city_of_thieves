@@ -249,6 +249,15 @@ class TestRequirements(unittest.TestCase):
             "`H_3`: it does not matter which of the three streets is picked at the initial junction for the chance of winning the game, when the game is played optimally",
         )
 
+    def test_r5_2(self):
+        """Tests R5.2: The paper describes the reasoning behind each hypothesis"""
+        self.assert_in(
+            "docs/introduction.md",
+            "according to the author, the adventure is constructed in such a way that these dice rolls are of less importance.",
+            "In a game as complex as this one, the choice of a potion feels irrelevant.",
+            "People (including the author) pick a street based on what feels best",
+        )
+
     def test_r5_3(self):
         """Tests R5.3: The paper describes, per hypothesis, which outcome accepts it and which outcome rejects it"""
         self.assert_in(
@@ -441,6 +450,14 @@ class TestRequirements(unittest.TestCase):
             "The author is familiar with the book, as he played the book as a kid, and played the game as an adult.",
             "There has been an informal attempt to solve the game for an optimal character",
             "Hence, the author expects that `H_1` will be rejected. This was only one fight: the experiment itself has not been run.",
+        )
+
+    def test_r11_10(self):
+        """Tests R11.10: Whenever the AI agent discovers initial knowledge by the author, this is always mentioned in the paper"""
+        self.assert_in(
+            "docs/discussion.md",
+            "The character with the best dice rolls died in 8 of these 1000 runs, the character with the worst dice rolls died in 999 of these.",
+            "an AI agent calculated the chance to survive the unavoidable fight against the three skeletons",
         )
 
     def test_r12_1(self):
