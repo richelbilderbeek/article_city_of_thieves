@@ -31,7 +31,7 @@ Chapter|Description
 321    |At the bottom of the ladder
 356    |Unavoidable fight: `first_rat 4 4 2`,`second_rat 5 4 2`,`third_rat 5 5 2`,
 265    |May use potion of Mind Control
-205    |Eery silence
+205    |Eerie silence
 .      |.
 246    |Old man, Stable street
 363    |Manhole cover, Stable street
@@ -210,7 +210,7 @@ Chapter|Action/description       |Result
 161    |house with 4m high door  |Fight Ogre 8 9/9, two gems, 15 gold, do not wear glove
 282    |small boy                |3 gp for 1 condition
 247    |dwarf attack: test luck  |don't follow
-396    |flower shop              |but gold flower for 2 provisions
+396    |flower shop              |buy gold flower for 2 provisions
 24     |jeweller's shop          |sell 2 gems for 9 gold pieces, buy ring of fire for 8 gold pieces, buy ring of ice for 7 gold pieces
 
 ### Key Street
@@ -228,7 +228,7 @@ Chapter|Action/description       |Result
 52     |Stall                    |Buy iron spike for 1 gold piece
 200    |Madame Star              |Ignore
 117    |Derelict house           |Ignore
-31     |Wooden bride             |Climb down
+31     |Wooden bridge            |Climb down
 
 ## Second junction
 
@@ -241,7 +241,7 @@ Chapter|Action/description       |Result
 238    |doorway with six skulls  |Ignore
 139    |door to house            |Ignore: Give item for 4 condition points
 375    |dead end                 |Climb over the wall
-40     |bays' ball               |Ask to join in their game
+40     |boys' ball               |Ask to join in their game
 359    |skill test was successful|8 gold pieces, 'Potion of Mind Control', a silver flute, a piece of chalk, an eye-patch. 2 condition points
 
 ### Harbour street, before ship
@@ -279,7 +279,7 @@ Chapter|Action/description       |Result
 -------|-------------------------|-------------------------------------------------------------------------
 127    |Man is attacked          |Help, first robber 7 8/8, second robber 8 6/6, 5 condition points
 348    |Small cloaked people     |Ignore
-76     |Barn doors               |Go in, but chainmail for ?gold coins
+76     |Barn doors               |Go in, buy chainmail for ?gold coins
 115    |Hand him over            |5 gold pieces
 222    |Go into the gardens      |-1 gold piece
 370    |Risk picking flower      |if no Ring Of Fire: leaf beasts 6 6/6

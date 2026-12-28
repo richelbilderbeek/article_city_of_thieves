@@ -16,7 +16,7 @@ Chapter 130 has a fight that has a maximum number of rounds.
 In the current implementation of the game, this fight has
 an indefinite number of possible rounds, similar to any regular fight.
 Because the optimal strategy avoids this fight, I expect this has no
-consequence on our conclusions.
+consequence for our conclusions.
 
 For both approaches, the simulated player does not use luck in battles.
 This simplifies the problem quite drastically, as a player's 
@@ -43,6 +43,6 @@ where one will win the game, and two result in game over.
 In a well-trained algorithm the payoff should be high for the correct
 choice and zero for the bad choices.
 In Figure 5 one can see that the payoffs for the bad choices are 1.0.
-This means that these have never explored.
+This means that these have never been explored.
 
 This research will fix or rewrite that algorithm.

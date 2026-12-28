@@ -30,15 +30,15 @@ Hypothesis                                                                |Verdi
 
 > [Example] Table 2: results of statistical tests regarding hypothesis `H_2`
 
-[Example reasoning] As can be seen in figure 1, there are different probabilies to win
+[Example reasoning] As can be seen in figure 1, there are different probabilities to win
 the game regarding the initial dice rolls. This suggests that `H_1` can
 be rejected. 
 Table 1 shows that this is statistically true.
 
-[Example reasoning] As can be seen in figure 1, there are different probabilies to win
+[Example reasoning] As can be seen in figure 1, there are different probabilities to win
 the game regarding the initial choice of potion. 
 This suggests that `H_2` can be rejected.
-Instead, picking a [some] potions gives the highest chance of success.
+Instead, picking a [some] potion gives the highest chance of success.
 Table 2 shows that this is statistically true and the [some] 
 potion results in the best chance to win the game.
 
@@ -55,8 +55,8 @@ potion results in the best chance to win the game.
 Hypothesis                                                                |Verdict
 --------------------------------------------------------------------------|-------
 `H_2_CK`: Picking the Clock or Key Street is irrelevant                   |Accepted
-`H_2_KM`: Picking the Key or Market Street irrelevant                     |Accepted
-`H_2_MC`: Picking the Market or Clock street is irrelevant                |Accepted
+`H_2_KM`: Picking the Key or Market Street is irrelevant                  |Accepted
+`H_2_MC`: Picking the Market or Clock Street is irrelevant                |Accepted
 
 > [Example] Table 3: results of statistical tests regarding hypothesis `H_3`
 
@@ -76,14 +76,14 @@ In only one case, the best street to pick is Market Street.
 > Colors denote this chance, from red (0%) to green (100%).
 > Values are determined using Approach 2
 
-[Example reasoning] As can be seen in figure 3, there are different probabilies to win
+[Example reasoning] As can be seen in figure 3, there are different probabilities to win
 the game regarding the initial dice rolls. This suggests that `H_1` can
 be rejected. 
 
-[Example reasoning] As can be seen in figure 3, there are different probabilies to win
+[Example reasoning] As can be seen in figure 3, there are different probabilities to win
 the game regarding the initial choice of potion. 
 This suggests that `H_2` can be rejected.
-Instead, picking a [some] potions gives the highest chance of success.
+Instead, picking a [some] potion gives the highest chance of success.
 
 ![Example of the best street choice per character](test_fig_2.png)
 

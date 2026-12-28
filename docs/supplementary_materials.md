@@ -9,7 +9,7 @@ AI agents are used:
 
 - To check if the requirements are fulfilled
 - To fix the spelling and/or grammar of the text
-- Point out inconsistency in the text and, after asking the author, making the text consistent
+- To point out inconsistencies in the text and, after asking the author, to make the text consistent
 - To add small clarifications, after asking the author
 
 ## Stopping rule
@@ -18,10 +18,10 @@ AI agents are used:
 
 > [This is an example] Figure S1: 
 > payoffs for a possible character (i.e. combination of health, skill, luck and initial potion)
-> in time for the final decion.
+> in time for the final decision.
 > The final decision is to pick one out of three options. 
 > One decision wins the game (hence, payoff is 1.0), where
-> each of the two others kill the player (with a payoff of 0.0).
+> each of the two others kills the player (with a payoff of 0.0).
 > As the agent is set to assign a payoff of 1.0 to unexplored states,
 > it will try out each of these three states multiple times,
 > hence lowering the estimated payoff.
@@ -30,13 +30,13 @@ AI agents are used:
 
 ## First junction
 
-Figure S2 shows part of the graphs' section where the initial junction is.
+Figure S2 shows part of the graph's section where the initial junction is.
 
 ![Graph of the game at the first junction](fig_s2.png)
 
 > [Example] Figure S2: graph of the game at the first junction,
 > in which the nodes are the chapters,
-> and edges denotes the possible actions. The number within the node
+> and edges denote the possible actions. The number within the node
 > denotes the chapter number as used in the book. 
 > Node 1 is the starting chapter,
 > where node 74 is the focal junction. The transitions between nodes 1 and
@@ -60,7 +60,7 @@ As a control, I show the estimated payoffs for a best and a worst character.
 > at the first junction 
 > for a player with the worst dice rolls and a condition potion.
 
-[Example reasoning] As can bee seen in Figures S3 and S4, 
+[Example reasoning] As can be seen in Figures S3 and S4, 
 our algorithm assigned the same street as the best, which is Key Street.
 Interestingly, the other 2 streets have a lower payoff when the character 
 is worse. 
@@ -76,15 +76,15 @@ is worse.
 > Blue circles denote a luck chapter.
 > Green circles denote a skill chapter.
 
-The first part of the game consists out of the player
+The first part of the game consists of the player
 getting into the city, by passing the city gate 
 and arriving at the first junction.
 As can be seen in figure S5, 
-there is a only modest amount of ways to reach the first junction.
+there is only a modest number of ways to reach the first junction.
 
 The ideal route is a route without fighting, skill and luck chapters,
 as these are perfectly deterministic (note that all fights in these
-chapters yield no reward), leaving open a dozen of routes.
+chapters yield no reward), leaving open a dozen routes.
 Chapter 306, however, is the only chapter that gives a reward (a merchant
 pass and 2 gold pieces) without the need for any fights. 
 All actions leading to this chapter should hence give a higher payoff.
