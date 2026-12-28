@@ -1,11 +1,12 @@
 # Requirements
 
-These are the requirements of the research and its article.
-This is a first sketch, extracted from the content of this website.
-The 'Source' column links to where a requirement comes from.
+These are the requirements of the paper.
+This is a sketch, based on the content of this website
+and on what is expected of a scientific paper in general.
 
-Health and condition are the same statistic:
-'condition' is the word used by the book.
+The 'Where' column links to where a requirement belongs in the paper,
+or to its GitHub issue.
+It is 'Not yet' if the paper has no such part yet.
 
 ## R1. Requirements
 
@@ -13,86 +14,146 @@ ID  |Requirement
 ----|------------------------------------------------------------------------------------------
 R1.1|These requirements are not followed yet, they only provide an overview what is expected
 
-## R2. Research questions
+## R2. Title and authors
 
-ID  |Requirement|Source
-----|-----------|------
-R2.1|The research determines the optimal strategy to beat the game, for different amounts of luck involved|[Abstract](README.md#abstract)
-R2.2|The research concludes if the dice rolls at the start of the game influence the chance of winning the game, when played optimally (`H_1`)|[Hypotheses](hypotheses.md)
-R2.3|The research concludes if the potion picked at the start of the game influences the chance of winning the game, when played optimally (`H_2`)|[Hypotheses](hypotheses.md)
-R2.4|The research concludes if the street picked at the first junction influences the chance of winning the game, when played optimally (`H_3`)|[Hypotheses](hypotheses.md)
-R2.5|The research uses two approaches that serve as controls for each other: Approach 1 estimates the chance to win the game, Approach 2 calculates it|[Methods](methods.md#approaches)
+ID|Requirement|Where
+---|---|---
+R2.1|The paper has a title that describes its topic|[Start](README.md)
+R2.2|The paper lists its authors, with their affiliations|Not yet
+R2.3|The paper mentions the corresponding author, with contact details|Not yet
+R2.4|The paper has keywords|Not yet
 
-## R3. Game
+## R3. Abstract
 
-ID   |Requirement|Source
------|-----------|------
-R3.1 |The book is converted to a computer game|[Methods](methods.md#book-to-digital-conversion)
-R3.2 |The game is converted to a directional graph|[Methods](methods.md#book-to-digital-conversion)
-R3.3 |A character has a skill of one dice roll plus three, a condition of the sum of two dice rolls and a luck of one dice roll plus six|[Introduction](introduction.md#three-statistics-initialization)
-R3.4 |A character starts with one of three potions: health, skill or luck. A health or skill potion restores its statistic to the initial value, a luck potion does so and adds one point|[Introduction](introduction.md#potions)
-R3.5 |A character starts with 3 items (including the potion), 30 gold coins and 10 provisions|[Introduction](introduction.md#initial-inventory)
-R3.6 |The simulated player does not use luck in battles|[Discussion](discussion.md#discussions)
-R3.7 |The fight in chapter 130 may have an indefinite number of rounds, unlike in the book|[Discussion](discussion.md#discussions)
-R3.8 |The game is free, i.e. not commercial|[Acknowledgements](acknowledgements.md)
-R3.9 |The simulated player eats provisions when needed, already when 1 health point is lost|[Issue #4](https://github.com/richelbilderbeek/article_city_of_thieves/issues/4)
-R3.10|The simulated player drinks a potion whenever this is useful|[Issue #4](https://github.com/richelbilderbeek/article_city_of_thieves/issues/4)
-R3.11|The article describes that the simulated player is assumed to have enough provisions to last the whole game, which may not be true|[Issue #4](https://github.com/richelbilderbeek/article_city_of_thieves/issues/4)
+ID|Requirement|Where
+---|---|---
+R3.1|The abstract introduces the topic|[Abstract](README.md#abstract)
+R3.2|The abstract describes the problem, i.e. what is unknown|[Abstract](README.md#abstract)
+R3.3|The abstract describes the method in one or two sentences|[Abstract](README.md#abstract)
+R3.4|The abstract describes the main result|[Abstract](README.md#abstract)
+R3.5|The abstract describes the relevance of the main result|[Abstract](README.md#abstract)
+R3.6|The abstract can be understood without reading the rest of the paper|[Abstract](README.md#abstract)
 
-## R4. Simplification of the game
+## R4. Introduction
 
-ID  |Requirement|Source
-----|-----------|------
-R4.1|All actions that bypass an essential item are removed, so that all routes have the potential of winning the game|[Methods](methods.md#how-to-simplify-the-problem)
-R4.2|The two lethally wrong options at the final choice are kept, as a control|[Methods](methods.md#how-to-simplify-the-problem)
+ID|Requirement|Where
+---|---|---
+R4.1|The paper describes the goal of the research|[Introduction](introduction.md)
+R4.2|The paper describes why the research is relevant|[Introduction](introduction.md)
+R4.3|The paper describes what is already known, with references to the literature|[Introduction](introduction.md)
+R4.4|The paper describes the knowledge gap|[Introduction](introduction.md)
+R4.5|The paper describes the claim by the author of the book that is challenged, with a reference|[Introduction](introduction.md#premise)
+R4.6|The paper describes the rules of the game, in enough detail for a reader that does not know the book|[Introduction](introduction.md#game-rules)
+R4.7|The paper defines each term before it is used, and describes which terms mean the same, such as 'health' and 'condition'|[Introduction](introduction.md#three-statistics-description)
 
-## R5. Approach 1: train a computer
+## R5. Hypotheses
 
-ID   |Requirement|Source
------|-----------|------
-R5.1 |The computer learns to play the game optimally by Q learning|[Methods](methods.md#approach-1-q-learning)
-R5.2 |Learning is done for each of the 1188 characters, i.e. each combination of health, skill, luck and initial potion|[Methods](methods.md#approach-1-inference)
-R5.3 |The learning rate, `alpha`, is 0.5|[Methods](methods.md#approach-1-q-learning-parameters)
-R5.4 |The discount factor, `lambda`, is 0.9|[Methods](methods.md#approach-1-q-learning-parameters)
-R5.5 |The initial state-action value, `Q_0`, is 1.0|[Methods](methods.md#approach-1-q-learning-parameters)
-R5.6 |The final payoff is 1.0 for completing the game and 0.0 for dying, without intermediate payoffs|[Methods](methods.md#approach-1-q-learning-parameters)
-R5.7 |When an agent finishes the game successfully, the epoch and nine estimated payoffs are stored: three for the actions at the start, three for the streets at the first junction and three for the final choice|[Methods](methods.md#approach-1-variables-being-measured)
-R5.8 |Learning is stopped when the game is mastered, i.e. when the estimated payoffs of both losing actions at the final choice are below 0.01|[Methods](methods.md#approach-1-stopping-rule)
-R5.9 |Alternatively, learning is stopped after 10 days of run-time|[Methods](methods.md#approach-1-stopping-rule)
-R5.10|As a control, the learner prefers the best route into the city, which goes through chapter 306|[Supplementary materials](supplementary_materials.md#getting-into-the-city)
-R5.11|As a control, the correct final choice keeps a payoff of 1.0, where the payoffs of both wrong final choices approach zero|[Methods](methods.md#approach-1-variables-being-measured)
-R5.12|The algorithm of the earlier, informal attempt is fixed or rewritten|[Discussion](discussion.md#knowledge-of-the-data)
+ID|Requirement|Where
+---|---|---
+R5.1|The paper describes each research question as a testable hypothesis|[Hypotheses](hypotheses.md)
+R5.2|The paper describes the reasoning behind each hypothesis|[Hypotheses](hypotheses.md)
+R5.3|The paper describes, per hypothesis, which outcome accepts it and which outcome rejects it|[Methods](methods.md#approach-1-inference)
 
-## R6. Approach 1: inference
+## R6. Methods
 
-ID  |Requirement|Source
-----|-----------|------
-R6.1|The chance to win the game is the estimated payoff of the best action at the initial state|[Methods](methods.md#approach-1-inference)
-R6.2|Per character, the last ten percent of the estimated chances to win the game is used|[Methods](methods.md#approach-1-inference)
-R6.3|`H_1` is tested per potion, by comparing the character with the best dice rolls to each of the 396 characters, using a Kolmogorov-Smirnov test|[Methods](methods.md#approach-1-inference)
-R6.4|The type 1 error level is 0.01, with a Bonferroni correction for multiple testing: (0.01 / 396) / 3 = 0.000008418|[Methods](methods.md#approach-1-inference)
-R6.5|`H_1` is rejected for a potion if at least one test shows a significant difference|[Methods](methods.md#approach-1-inference)
-R6.6|`H_2` is rejected if the chances to win the game differ per initial potion|[Methods](methods.md#approach-1-inference)
-R6.7|`H_3` is accepted if the payoffs of the three streets are equal, else it is rejected|[Methods](methods.md#approach-1-inference)
+ID|Requirement|Where
+---|---|---
+R6.1|The methods are described in enough detail to be reproduced by others|[Methods](methods.md)
+R6.2|The paper describes how the book is converted to a computer game and to a graph|[Methods](methods.md#book-to-digital-conversion)
+R6.3|The paper describes all differences between the book and the computer game|[Discussion](discussion.md#discussions)
+R6.4|The paper describes how the simulated player behaves automatically, i.e. when it eats provisions, drinks potions and uses luck|[Issue #4](https://github.com/richelbilderbeek/article_city_of_thieves/issues/4)
+R6.5|The paper describes why two approaches are used|[Methods](methods.md#approaches)
+R6.6|The paper describes why and how the game is simplified|[Methods](methods.md#how-to-simplify-the-problem)
+R6.7|The paper describes the machine learning algorithm, with a reference|[Methods](methods.md#approach-1-q-learning)
+R6.8|The paper describes the value of each parameter, and the reason for that value|[Methods](methods.md#approach-1-q-learning-parameters)
+R6.9|The paper describes the variables that are measured, and which hypothesis each of these helps answer|[Methods](methods.md#approach-1-variables-being-measured)
+R6.10|The paper describes the sample size, i.e. the number of characters and the number of runs per character|[Methods](methods.md#approach-1-inference)
+R6.11|The paper describes the stopping rule|[Methods](methods.md#approach-1-stopping-rule)
+R6.12|The paper describes the controls, and what is concluded if a control fails|[Methods](methods.md#approach-1-variables-being-measured)
+R6.13|The paper describes how the chance to win the game is calculated mathematically|[Methods](methods.md#approach-2-inference)
+R6.14|The paper describes the software used, with version numbers and references|Not yet
+R6.15|The paper describes the random number generator seeds used|Not yet
 
-## R7. Approach 2: solve mathematically
+## R7. Statistics
 
-ID  |Requirement|Source
-----|-----------|------
-R7.1|The game is manually simplified to a graph with only the fights, the tests of condition, skill and luck, and the rewards|[Methods](methods.md#approach-2-simplify-the-problem-manually-then-solve-mathematically)
-R7.2|The chance to win the game is calculated from the simplified graph, for each character|[Methods](methods.md#approach-2-inference)
-R7.3|`H_1` is accepted for a potion if all chances to win the game are identical, else it is rejected|[Methods](methods.md#approach-2-inference)
-R7.4|`H_2` is accepted if the chances to win the game are identical for each potion, else it is rejected|[Methods](methods.md#approach-2-inference)
-R7.5|To answer `H_3`, the optimal route is determined for each of the three streets. The street with the highest chance to win the game is the best|[Methods](methods.md#approach-2-inference)
+ID|Requirement|Where
+---|---|---
+R7.1|The paper describes one statistical test per hypothesis, or why no test is needed|[Methods](methods.md#approach-1-inference)
+R7.2|The paper describes why each statistical test is suitable, including its assumptions|[Methods](methods.md#approach-1-inference)
+R7.3|The paper describes the significance level, and the reason for that value|[Methods](methods.md#approach-1-inference)
+R7.4|The paper describes how multiple testing is corrected for|[Methods](methods.md#approach-1-inference)
+R7.5|The paper describes which data are excluded, if any, and why|Not yet
+R7.6|The paper describes what is concluded if both approaches disagree|Not yet
 
-## R8. Article
+## R8. Results
 
-ID  |Requirement|Source
-----|-----------|------
-R8.1|The research is preregistered|[Start](README.md)
-R8.2|For both approaches, a figure shows the chance to win the game, per combination of initial statistics and potion|[Results](results.md)
-R8.3|For both approaches, a figure shows the best street at the first junction, per combination of initial statistics and potion|[Results](results.md)
-R8.4|For Approach 1, a table per hypothesis shows the results of the statistical tests|[Results](results.md#results-approach-1)
-R8.5|All results marked with '[Example]' or '[Example reasoning]' are replaced by actual results|[Results](results.md)
-R8.6|The abstract states the main result|[Abstract](README.md#abstract)
-R8.7|The article has conclusions|[Conclusions](discussion.md#conclusions)
+ID|Requirement|Where
+---|---|---
+R8.1|The paper describes the result of each hypothesis, for both approaches|[Results](results.md)
+R8.2|The paper describes the results of the controls|[Results](results.md)
+R8.3|The paper reports the test statistic, sample size, p value and effect size of each statistical test|[Results](results.md)
+R8.4|The paper reports the uncertainty of each estimate|[Results](results.md)
+R8.5|The results are described without interpretation, as this is done in the discussion|[Results](results.md)
+R8.6|The paper separates the preregistered analyses from exploratory analyses|[Results](results.md)
+R8.7|The paper has no example results left|[Results](results.md)
+
+## R9. Figures and tables
+
+ID|Requirement|Where
+---|---|---
+R9.1|Each figure and table is numbered and is referred to in the text|[Results](results.md)
+R9.2|Each figure and table has a caption that can be understood without reading the text|[Results](results.md)
+R9.3|Each figure has labelled axes and a legend|[Results](results.md)
+R9.4|Each figure can be read by the colorblind|[Results](results.md)
+R9.5|A figure shows the chance to win the game, per combination of initial statistics and potion|[Results](results.md)
+R9.6|A figure shows the best street at the first junction, per combination of initial statistics and potion|[Results](results.md)
+
+## R10. Discussion and conclusions
+
+ID|Requirement|Where
+---|---|---
+R10.1|The paper answers each research question|[Conclusions](discussion.md#conclusions)
+R10.2|The conclusions are supported by the results|[Conclusions](discussion.md#conclusions)
+R10.3|The paper compares its results to the claim by the author of the book, and to the literature|[Discussion](discussion.md#discussions)
+R10.4|The paper describes the limitations of the research, and their consequences for the conclusions|[Discussion](discussion.md#discussions)
+R10.5|The paper describes the assumption that the simulated player has enough provisions to last the whole game, and what happens if this is untrue|[Issue #4](https://github.com/richelbilderbeek/article_city_of_thieves/issues/4)
+R10.6|The paper describes possible future research|Not yet
+
+## R11. Open science
+
+ID|Requirement|Where
+---|---|---
+R11.1|The paper links to its preregistration|[Start](README.md)
+R11.2|The paper describes what the authors knew about the data before the preregistration|[Knowledge of the data](discussion.md#knowledge-of-the-data)
+R11.3|The paper describes all deviations from the preregistration|Not yet
+R11.4|The paper describes where the code can be found, at a fixed version|Not yet
+R11.5|The paper describes where the data can be found|Not yet
+R11.6|The code and data have a license that allows reuse|[License](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/LICENSE)
+
+## R12. Statements
+
+ID|Requirement|Where
+---|---|---
+R12.1|The paper describes the contribution of each author|[Acknowledgements](acknowledgements.md)
+R12.2|The paper acknowledges those that helped, but are not an author|[Acknowledgements](acknowledgements.md)
+R12.3|The paper describes the permission by the publisher of the book to convert it to a game|[Acknowledgements](acknowledgements.md)
+R12.4|The paper describes the funding, or that there was none|Not yet
+R12.5|The paper describes the competing interests, or that there are none|Not yet
+R12.6|The paper describes if and how artificial intelligence was used to write it|Not yet
+
+## R13. References
+
+ID|Requirement|Where
+---|---|---
+R13.1|Each claim that is not shown by the paper itself has a reference|[References](references.md)
+R13.2|Each reference is cited in the text, and each citation is in the list of references|[References](references.md)
+R13.3|Each reference has a DOI or URL, when available|[References](references.md)
+R13.4|The paper describes the source of each image made by others|[Images](acknowledgements.md#images)
+
+## R14. Language and form
+
+ID|Requirement|Where
+---|---|---
+R14.1|The paper is written in correct English, without spelling errors|Whole paper
+R14.2|The paper follows the author guidelines of the journal it is submitted to|Whole paper
+R14.3|The supplementary materials contain the details that are not needed to follow the paper, and are referred to in the text|[Supplementary materials](supplementary_materials.md)
