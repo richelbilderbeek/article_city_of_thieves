@@ -1,5 +1,7 @@
 # City of Thieves solved
 
+Richèl J.C. Bilderbeek ([ORCID](https://orcid.org/0000-0003-1107-7049))
+
  * [Preregistration at Open Science Foundation](https://osf.io/7j5fc)
 
 ## Abstract
@@ -11,3 +13,6 @@ yet according to the author the effect of stochasticity is low.
 Here I show the optimal strategy to beat this game
 for different amounts of luck involved.
 [prime result here].
+
+Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy,
+preregistration, text adventure
