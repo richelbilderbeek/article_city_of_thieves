@@ -132,6 +132,7 @@ R11.3|The paper describes all deviations from the preregistration|To do|
 R11.4|The paper describes where the code can be found, at a fixed version|To do|
 R11.5|The paper describes where the data can be found|To do|
 R11.6|The code and data have a license that allows reuse|To do|Missing: the code and data, the repository itself does have a license
+R11.7|The experiment is not run before the paper is fully written. This assures that the author has no idea about the outcome|To do|Missing: the fully written paper. The experiment has not been run yet
 
 ## R12. Statements
 
