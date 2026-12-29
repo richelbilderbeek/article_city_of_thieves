@@ -473,14 +473,15 @@ class TestRequirements(unittest.TestCase):
         )
 
     def test_r11_1(self):
-        """Tests R11.1: The paper links to its preregistration"""
+        """Tests R11.1: The paper is written in a 'lite version' of a preregistration, as it is expected that no serious journal is willing to review the preregistration"""
         self.assert_in(
-            "docs/README.md",
-            "Preregistration at Open Science Foundation",
+            "docs/methods.md",
+            "This paper is written in two phases. In the first phase, the experiment is described without looking at the data.",
+            "When the first phase is finished, the paper is registered at",
         )
 
     def test_r11_2(self):
-        """Tests R11.2: The paper describes what the authors knew about the data before the preregistration"""
+        """Tests R11.2: The paper describes what the authors knew about the data before running the full experiment"""
         self.assert_in(
             "docs/discussion.md",
             "The author is familiar with the book, as he played the book as a kid, and played the game as an adult.",
