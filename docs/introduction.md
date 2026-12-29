@@ -148,7 +148,7 @@ the adventure goes through a forest, followed by the keep of the antagonist.
 The story nearly always goes forwards: no street can be visited twice,
 as the player cannot venture back.
 In the castle of Zanbar Bone, however,
-the 4th and 5th floor ([chapter 65](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/65.txt) and [chapter 197](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/197.txt))
+the 4th and 5th floor ([chapter 65](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/65.txt) and [chapter 197](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/197.txt))
 can be visited multiple times, but doing so is either
 neutral or detrimental.
 Also in the sewers and on the pirate ship,
@@ -158,7 +158,7 @@ the player can return to the entrance or corridor.
 
 Because the player cannot go back and the player needs to acquire some
 essential items, some decisions cause the player to lose the game due to
-this. For example, at the junction in [chapter 100](https://github.com/richelbilderbeek/city_of_thieves/blob/main/Files/100.txt),
+this. For example, at the junction in [chapter 100](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/100.txt),
 the player must go into Stable Street to acquire such a key item.
 When going into Tower Street instead, the player cannot go back to get it,
 although both streets lead to the same location

@@ -15,8 +15,8 @@
 
 set -e
 
-# The version of the computer game that is used by the article
-version=295c864bd8049a6608714f7b2f223da38ffdc0de
+# The version of the computer game that is used by the article, which is version 1.11
+version=eb2cd94bfed867c9e9a3d410e3e232ed8a05c6f9
 
 cd "$(dirname "$0")/.."
 

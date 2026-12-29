@@ -368,9 +368,9 @@ class TestRequirements(unittest.TestCase):
             "docs/methods.md",
             "The calculation is done by a program written in Rust, version 1.100.1.",
             "The figures and tables are created from these files by scripts written in R, version 4.3.3 `[R Core Team, 2024]`, using the package ggplot2, version 3.4.4 `[Wickham, 2016]`.",
-            "The version of the computer game that is used is commit `295c864`",
+            "The version of the computer game that is used is version 1.11 `[Bilderbeek, 2026]`, which is commit `eb2cd94`",
         )
-        self.assert_in("scripts/build_computer_game.sh", "version=295c864")
+        self.assert_in("scripts/build_computer_game.sh", "version=eb2cd94")
 
     def test_r6_15(self):
         """Tests R6.15: The paper describes the random number generator seeds used"""
@@ -597,7 +597,7 @@ class TestRequirements(unittest.TestCase):
             "`[Livingstone, 1983]`",
         )
         self.assert_in("docs/discussion.md", "`[Watkins & Dayan, 1992]`")
-        self.assert_in("docs/methods.md", "`[Bellman, 1957]`", "`[R Core Team, 2024]`", "`[Wickham, 2016]`")
+        self.assert_in("docs/methods.md", "`[Bellman, 1957]`", "`[Bilderbeek, 2026]`", "`[R Core Team, 2024]`", "`[Wickham, 2016]`")
 
     def test_r13_6(self):
         """Tests R13.6: Sources are cited using `[author(s), year]`, i.e. they are in `code case`"""
@@ -611,6 +611,7 @@ class TestRequirements(unittest.TestCase):
         references = read("docs/references.md")
         for reference in [
             "Bellman, 1957",
+            "Bilderbeek, 2026",
             "Fighting Fantazine, 2024",
             "Fine, 1983",
             "Hbtvl, 2022",

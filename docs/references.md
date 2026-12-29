@@ -1,6 +1,7 @@
 # References
 
  * `[Bellman, 1957]` Bellman, Richard. Dynamic Programming. Princeton University Press, 1957. Reprinted in 2010: <https://doi.org/10.1515/9781400835386>
+ * `[Bilderbeek, 2026]` Bilderbeek, Richèl J.C. City of Thieves, version 1.11. Computer game, 2026. <https://doi.org/10.5281/zenodo.25760370>
  * `[Fighting Fantazine, 2024]` Fighting Fantazine. Forum on the Fighting Fantasy series, 2024. The exact page will be added in the second phase, as it shows results that the author must not see before that. <https://fightingfantazine.proboards.com>
  * `[Fine, 1983]` Fine, Gary Alan. Shared Fantasy: Role-Playing Games as Social Worlds. University of Chicago Press, 1983. <https://www.bibliovault.org/BV.book.epl?ISBN=9780226249445>
  * `[Hbtvl, 2022]` Hbtvl. Solving a gamebook: Lone Wolf book 05, Shadow on the Sand mega solution. Blog post, 2022. <https://hbtvl.banquise.net/posts/2022-02-02-GBS-chapter5.html>

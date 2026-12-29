@@ -17,6 +17,7 @@ These are the changes between
   which is tested on four test games
 - Methods: the stopping rule also describes what is done when there is too little memory
 - Methods: the calculation without luck in fights, as used in the stopping rule, is tested
+- Methods: version 1.11 of the computer game is used, which has a DOI
 - Added the DOI
 - References: added the source of Q learning, added links to books
 

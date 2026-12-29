@@ -383,7 +383,8 @@ For the simulation, the Rust program saves the best choice
 for each situation that can happen when making the best choices.
 The console version of the computer game plays the games using these choices.
 If a situation is not in that file, it stops with an error, so that it never guesses.
-The version of the computer game that is used is commit `295c864` of
+The version of the computer game that is used is version 1.11 `[Bilderbeek, 2026]`,
+which is commit `eb2cd94` of
 <https://github.com/richelbilderbeek/city_of_thieves>.
 
 Each rule of the game is tested by itself, such as eating provisions,
