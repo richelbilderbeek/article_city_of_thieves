@@ -30,10 +30,10 @@ some of these only under a condition.
 Questions about what the player has are not choices, hence these are not counted.
 This reduces the number of chapters from 66 to 41.
 Figure T1 shows the viable and useful routes that remain.
-Table T2 shows the reason for 22 of the choices that are ignored.
-The other 20 are shown in Table T3:
+Table T3 shows the reason for 22 of the choices that are ignored.
+The other 20 are shown in Table T4:
 these can only be reached after a choice that is already ignored.
-Table T4 shows the reason for each choice that is kept.
+Table T5 shows the reason for each choice that is kept.
 
 ![Graph of the simplified tower](simplified_tower.png)
 
@@ -46,24 +46,88 @@ Table T4 shows the reason for each choice that is kept.
 ### Strategies
 
 Most of the choices that are kept are the only sensible one at that place.
-The other ones are strategies: ways to go through the tower,
-where it depends on the player and the dice which one is best.
-Table T1 shows these strategies:
+What remains are three strategies, shown in Table T1.
+These are independent of each other: each option of one strategy
+can be combined with each option of the others.
 
-Strategy                    |Condition                              |Why pursue it?
-----------------------------|---------------------------------------|----------------------------
-Get the unicorn shield      |Without skeleton key                   |For 2 condition, the player gets the best shield of the game, which adds 3 skill (instead of the 1 skill of the initial shield) and 1 attack strength
-Skip the unicorn shield     |Without skeleton key                   |The player keeps those 2 condition
-Fight the hawks first       |.                                      |After defeating the two death hawks, the player regains 6 condition, which can be used in the fight with the mummy
-Fight the hawks later       |.                                      |As above, but regaining 6 condition is more useful after having lost condition in the fight with the mummy
-Skip the hawks              |.                                      |The player avoids a fight that can cost more than the 6 condition that is regained
-Fight the zombies           |With silver scorpion brooch            |That brooch restores 1 condition after each battle
-Fight the mummy             |With silver scorpion brooch and lantern, without ring of fire|As above. Without that brooch, throwing the lantern is always better
+Strategy                          |Options                                                                              |Number of options
+----------------------------------|-------------------------------------------------------------------------------------|-----------------
+[Shield strategy](#shield-strategy)|Get the unicorn shield, skip the unicorn shield                                     |2, or 1 with a skeleton key
+[Hawk strategy](#hawk-strategy)   |Fight the hawks first, fight the hawks later, skip the hawks                         |3, or 8 with a silver scorpion brooch
+[Mummy strategy](#mummy-strategy) |Throw the lantern, fight the mummy                                                   |1, or 2 with a silver scorpion brooch and a lantern, without a ring of fire
 
-> Table T1: the strategies in the tower.
-> The condition is what is needed to have that choice, or for it to be useful
+> Table T1: the independent strategies in the tower
 
-With a skeleton key, the player gets the unicorn shield for free.
+Hence, the number of combinations depends on what the player has, as shown in Table T2:
+
+Silver scorpion brooch|Lantern, without ring of fire|Skeleton key|Shield|Hawk|Mummy|Combinations
+----------------------|-----------------------------|------------|------|----|-----|------------
+No                    |Yes or no                    |Yes         |1     |3   |1    |3
+No                    |Yes or no                    |No          |2     |3   |1    |6
+Yes                   |No                           |Yes         |1     |8   |1    |8
+Yes                   |No                           |No          |2     |8   |1    |16
+Yes                   |Yes                          |Yes         |1     |8   |2    |16
+Yes                   |Yes                          |No          |2     |8   |2    |32
+
+> Table T2: the number of combinations of strategies.
+> The columns 'Shield', 'Hawk' and 'Mummy' show the number of options per strategy
+
+This is the number of routes, without counting when the player
+uses luck, eats provisions or drinks the potion.
+The player does not need to pick a combination beforehand:
+for example, the player can decide to skip the hawks after having fought the mummy.
+
+#### Shield strategy
+
+Before entering the tower, the player meets a servant.
+This strategy is only needed without a skeleton key:
+with that key, the player gets the unicorn shield for free.
+
+- **Get the unicorn shield**: attack the servant, which costs 2 condition.
+  The unicorn shield is the best shield in the game. It adds 3 skill,
+  instead of the 1 skill of the initial shield, and 1 attack strength
+- **Skip the unicorn shield**: lie to the servant,
+  so that the player keeps those 2 condition
+
+#### Hawk strategy
+
+On the sixth floor, there are two death hawks.
+After defeating these, the player regains 6 condition.
+The player must also go to the mummy, to get the ring of the golden eye.
+Here, 'first' means before going to the mummy and 'later' means after it.
+
+- **Fight the hawks first**: the player has more condition when going to the mummy
+- **Fight the hawks later**: no condition is wasted.
+  When fighting the hawks first, the player may have lost less than 6 condition,
+  where the condition cannot become higher than its initial value
+- **Skip the hawks**: the player avoids a fight that can cost more than the 6 condition
+  that is regained
+
+With a silver scorpion brooch, the player regains 1 condition after each battle.
+Only then, it can be useful to fight the two zombies on the fifth floor.
+This is not an independent strategy: after fighting the zombies,
+the player must go on to the hawks if these are not defeated yet.
+Hence, this adds five options to the hawk strategy:
+
+- **Fight the zombies first, then the hawks, then go to the mummy**
+- **Fight the hawks first, then the zombies, then go to the mummy**
+- **Fight the hawks first, go to the mummy, then fight the zombies**
+- **Go to the mummy, then fight the zombies, then the hawks**
+- **Go to the mummy, then fight the hawks, then the zombies**
+
+#### Mummy strategy
+
+All players need the ring of the golden eye, which is guarded by a mummy.
+Usually, there is only one sensible option: a ring of fire kills the mummy,
+else a lantern does, else the player must fight.
+Only with a silver scorpion brooch and a lantern, and without a ring of fire,
+there are two options:
+
+- **Throw the lantern**: the mummy is defeated without a fight
+- **Fight the mummy**: the player regains 1 condition after the fight.
+  Without the brooch, throwing the lantern is always better
+
+### Conditions
 
 A choice is ignored for all players, or kept when a condition is met.
 The condition only depends on what the player has and has done, not on the dice.
@@ -95,7 +159,7 @@ Chapter|To|Effect|Reason
 319: See sarcophagus|231: Outside landing fourth floor|No effect|The player walks back without having done anything
 339: First floor|288: Killed in your sleep|Leads to losing|Everybody that sleeps in the tower dies (288)
 
-> Table T2: the choices in the tower that are ignored
+> Table T3: the choices in the tower that are ignored
 
 Chapter|To|Effect|Reason
 ---|---|---|---
@@ -120,7 +184,7 @@ Chapter|To|Effect|Reason
 435: Ring of ice was useless too|189: Defeated stalker|No effect|Can only be reached by a choice that is ignored (35)
 436: Stalker is still unaffected|189: Defeated stalker|Always worse|Can only be reached by a choice that is ignored (35)
 
-> Table T3: the choices that can only be reached after a choice of Table T2,
+> Table T4: the choices that can only be reached after a choice of Table T3,
 > hence these are ignored too
 
 ### Choices that are kept
@@ -135,7 +199,7 @@ Chapter|To|Condition|Effect|Reason
 65: Fourth floor|197: Fifth floor|Hawks not fought|Both positive and negative effects|Costs a fight with two death hawks, after which 6 condition can be gained
 65: Fourth floor|319: See sarcophagus|Mummy not seen|Needed to win|The ring of the golden eye is in this room
 77: Second floor|310: Third floor||Needed to win|The only other choice is the vampire
-96: Room behind black door|197: Fifth floor|With silver brooch, hawks fought, zombies not fought|Both positive and negative effects|Only to fight the zombies. Before fighting the hawks, the player can take the stairs at an earlier chapter
+96: Room behind black door|197: Fifth floor|With silver brooch, hawks fought, zombies not fought|Both positive and negative effects|Only to fight the zombies. Before fighting the hawks, the player can take the stairs at an earlier chapter (65 or 231)
 96: Room behind black door|257: May use Ring of the Golden Eye|With ring of the golden eye|Needed to win|Without that ring, the player loses (70)
 96: Room behind black door|319: See sarcophagus|Mummy not seen|Needed to win|The ring of the golden eye is in this room
 106: Mummy is dead|163: Got Ring of the Golden Eye||Needed to win|The ring of the golden eye is in the sarcophagus
@@ -145,7 +209,7 @@ Chapter|To|Condition|Effect|Reason
 197: Fifth floor|207: Fight two death hawks|Hawks not fought|Both positive and negative effects|Costs a fight with two death hawks, after which 6 condition can be gained
 228: Beautiful hallway|374: Get shield with unicorn crest||Always better|The shield with the unicorn crest is the best shield in the game
 231: Outside landing fourth floor|96: Room behind black door||Needed to win|The chest with the golden skull is in this room
-231: Outside landing fourth floor|197: Fifth floor|Hawks not fought, or with silver brooch and zombies not fought|Both positive and negative effects|To fight the hawks, after which 6 condition can be gained, or to fight the zombies
+231: Outside landing fourth floor|197: Fifth floor|Hawks not fought|Both positive and negative effects|To fight the hawks, after which 6 condition can be gained. After having fought the hawks, the player can take the stairs at a later chapter (96)
 244: Choose compound|337: The right choice||Needed to win|The right compound
 259: Outside tower|4: Servant|Without skeleton key|Needed to win|With the skeleton key, this is always worse than using that key
 259: Outside tower|228: Beautiful hallway|With skeleton key|Always better|Leads to the shields without losing condition
@@ -156,7 +220,7 @@ Chapter|To|Condition|Effect|Reason
 352: Encounter mummy and may use lantern|106: Mummy is dead|With lantern, without ring of fire|Needed to win|Kills the mummy without a fight. With the ring of fire, the result is the same
 352: Encounter mummy and may use lantern|193: May use ring of fire|Without lantern, or with ring of fire, or with silver brooch|Needed to win|The ring of fire kills the mummy without a fight. Else, there is a fight, after which the silver brooch restores 1 condition
 
-> Table T4: the choices in the tower that are kept.
+> Table T5: the choices in the tower that are kept.
 > The condition is what is needed to keep that choice
 
 ## Checks
@@ -171,8 +235,9 @@ It only follows routes, without any dice. It has found that:
 - After each choice that is ignored because it leads to losing, the game cannot be won
 - There is always at least one choice left
 - The player cannot walk in circles anymore
+- The number of routes is the number of combinations of Table T2, and each route is unique
 
 The script cannot check if a choice is truly useless.
-This is checked by the author, using Table T2.
+This is checked by the author, using Table T3.
 
 Status of the check by the author: not done yet

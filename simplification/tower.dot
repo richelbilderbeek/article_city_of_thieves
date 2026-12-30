@@ -71,7 +71,7 @@ digraph tower {
   217 -> 259;
   228 -> 374;
   231 -> 96;
-  231 -> 197 [label="hawks not fought,\nor with silver brooch\nand zombies not fought"];
+  231 -> 197 [label="hawks not fought"];
   234 -> 96;
   244 -> 337;
   257 -> 385;

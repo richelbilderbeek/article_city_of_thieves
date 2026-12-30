@@ -29,6 +29,10 @@ ITEMS = ["skeleton_key", "lantern", "ring_of_fire", "silver_scorpion_brooch",
 TITLES = {214: "Take the battle axe", 391: "Enter the dark room", 203: "Shoot the silver arrow", 207: "Fight two death hawks", 217: "Fight two moon dogs",
           361: "Fight two zombies", 385: "Fight three skeletons", 425: "Fight the mummy",
           431: "Fight a random monster"}
+# After this chapter, no items are found by chance anymore
+CHAPTER_AFTER_RANDOM_FIGHT = 217
+EVENTS = {35: "Get the shield", 339: "Skip the shield", 228: "Shield for free", 207: "Hawks", 361: "Zombies",
+          425: "Fight the mummy", 106: "Throw the lantern", 286: "Use the ring of fire"}
 MONSTERS = ["first_zombie", "first_death_hawk", "ape_man"]
 
 
@@ -148,6 +152,27 @@ def get_winning(steps):
     return winning
 
 
+def get_routes(node, steps, events=()):
+    """Get the routes to the last chapter, as the order of the events that matter"""
+    chapter = node[0]
+    if chapter in EVENTS:
+        events += (EVENTS[chapter],)
+    if chapter == LAST_CHAPTER:
+        yield events
+    for step in steps.get(node, []):
+        yield from get_routes(step, steps, events)
+
+
+def count_combinations(items):
+    """The number of combinations of the independent strategies"""
+    has_brooch = "silver_scorpion_brooch" in items
+    can_throw_lantern = "lantern" in items and "ring_of_fire" not in items
+    n_shield = 1 if "skeleton_key" in items else 2
+    n_hawk = 8 if has_brooch else 3
+    n_mummy = 2 if has_brooch and can_throw_lantern else 1
+    return n_shield * n_hawk * n_mummy
+
+
 def check(verdicts):
     starts = [
         (FIRST_CHAPTER, frozenset(item for item, has in zip(ITEMS, has_items) if has))
@@ -197,6 +222,10 @@ def check(verdicts):
 
     for start in starts:
         visit(start)
+
+    for _, items in starts:
+        routes = list(get_routes((CHAPTER_AFTER_RANDOM_FIGHT, items), simplified))
+        assert len(routes) == len(set(routes)) == count_combinations(items), (items, len(routes))
     return everything, simplified
 
 

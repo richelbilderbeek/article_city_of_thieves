@@ -13,7 +13,7 @@ chapter,next_chapter,verdict,condition,effect,reason
 77,310,Keep,,Needed to win,The only other choice is the vampire
 96,257,Keep,with ring of the golden eye,Needed to win,"Without that ring, the player loses (70)"
 96,319,Keep,mummy not seen,Needed to win,The ring of the golden eye is in this room
-96,197,Keep,"with silver brooch, hawks fought, zombies not fought",Both positive and negative effects,"Only to fight the zombies. Before fighting the hawks, the player can take the stairs at an earlier chapter"
+96,197,Keep,"with silver brooch, hawks fought, zombies not fought",Both positive and negative effects,"Only to fight the zombies. Before fighting the hawks, the player can take the stairs at an earlier chapter (65 or 231)"
 106,163,Keep,,Needed to win,The ring of the golden eye is in the sarcophagus
 106,231,Ignore,,Leads to losing,The player cannot return for the ring of the golden eye
 122,277,Ignore,,No effect,The player leaves without having fought the zombies
@@ -35,7 +35,7 @@ chapter,next_chapter,verdict,condition,effect,reason
 228,374,Keep,,Always better,The shield with the unicorn crest is the best shield in the game
 228,21,Ignore,,Always worse,"The same route, without the shield with the unicorn crest"
 231,96,Keep,,Needed to win,The chest with the golden skull is in this room
-231,197,Keep,"hawks not fought, or with silver brooch and zombies not fought",Both positive and negative effects,"To fight the hawks, after which 6 condition can be gained, or to fight the zombies"
+231,197,Keep,hawks not fought,Both positive and negative effects,"To fight the hawks, after which 6 condition can be gained. After having fought the hawks, the player can take the stairs at a later chapter (96)"
 244,9,Ignore,,Leads to losing,The wrong compound
 244,129,Ignore,,Leads to losing,The wrong compound
 244,337,Keep,,Needed to win,The right compound
