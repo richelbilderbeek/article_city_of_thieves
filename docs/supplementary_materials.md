@@ -18,6 +18,8 @@ AI agents are used:
   and the scripts that create the figures and tables, upon request of the author
 - To rewrite the methods, results, discussion and supplementary materials to this calculation,
   upon request of the author
+- To reason which choices in the game can be ignored, as described in
+  [the methods](methods.md#simplifying-the-problem), which is checked by the author
 
 ## First junction
 

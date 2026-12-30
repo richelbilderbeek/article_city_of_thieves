@@ -84,7 +84,8 @@ These are choices like any other,
 hence no assumptions are needed about when a player does so.
 
 Choices that make it impossible to win, such as skipping an essential item,
-get a chance to win of 0.0. Hence, these do not need to be removed by hand.
+get a chance to win of 0.0. Hence, the results are the same when these are
+[ignored beforehand](#simplifying-the-problem).
 
 ### Fights
 
@@ -255,7 +256,7 @@ The number of routes in the game can be reduced in these two ways:
 The game already has a published [solution](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/)
 that is used to test its code, which has around 100 steps.
 Additionally, the game has published
-[the importantance of its items](https://richelbilderbeek.github.io/city_of_thieves/misc/items/),
+[the importance of its items](https://richelbilderbeek.github.io/city_of_thieves/misc/items/),
 which states that there are 6 essential items.
 
 From that, an AI can be used to reason which useful viable routes are
@@ -270,10 +271,33 @@ in the tower.
 
 THE AI IS NOT YET ASKED TO DO SO FOR THE FULL GAME.
 
+These are the rules for ignoring a choice:
 
+- A choice without any effect is ignored too,
+  as is a choice that is always worse than another choice at the same place
+- A choice with both positive and negative effects is kept,
+  for example, a fight after which a useful item is found.
+  This is also the case when it is only useful for some characters,
+  or only with certain items
+- When in doubt, a choice is kept
+- The choices of when to eat provisions, when to drink the potion
+  and when to use luck are always kept
 
+Due to these rules, the simplification does not change the chance to win the game.
+The chance to win is calculated in the same way as
+[described above](#calculating-the-chance-to-win), on the simplified graph.
 
+An AI can make mistakes. Therefore, it gives a reason for each choice
+that is ignored, and the author checks each of these reasons.
+Additionally, the example games and test games are simplified in the same way:
+their chances to win must be the same with and without the simplification.
 
+An AI can give a different answer each time.
+Hence, the name and version of the AI, the exact question and the full answer
+are published. The calculation uses the simplified graph from that answer.
+
+The last part of the game is simplified before the first phase of this paper is finished.
+This calculates no chance to win.
 
 ## Measurements
 
