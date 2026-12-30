@@ -238,6 +238,10 @@ As shown in [Table E4](example_games_results.md#test-games),
 the fraction of games won matches the calculated chance to win
 for each of these characters.
 
+## Simplifying the problem
+
+[To be written by the author]
+
 ## Measurements
 
 The calculation is done for each possible character,
