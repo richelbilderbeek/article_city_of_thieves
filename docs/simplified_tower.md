@@ -47,85 +47,92 @@ Table T5 shows the reason for each choice that is kept.
 
 Most of the choices that are kept are the only sensible one at that place.
 What remains are three strategies, shown in Table T1.
-These are independent of each other: each option of one strategy
+The player can decide on each of these before the game starts.
+The strategies are independent of each other: each option of one strategy
 can be combined with each option of the others.
 
-Strategy                          |Options                                                                              |Number of options
-----------------------------------|-------------------------------------------------------------------------------------|-----------------
-[Shield strategy](#shield-strategy)|Get the unicorn shield, skip the unicorn shield                                     |2, or 1 with a skeleton key
-[Hawk strategy](#hawk-strategy)   |Fight the hawks first, fight the hawks later, skip the hawks                         |3, or 8 with a silver scorpion brooch
-[Mummy strategy](#mummy-strategy) |Throw the lantern, fight the mummy                                                   |1, or 2 with a silver scorpion brooch and a lantern, without a ring of fire
+Strategy                           |Options                                                          |Number of options
+-----------------------------------|-----------------------------------------------------------------|-----------------
+[Shield strategy](#shield-strategy)|Get the skeleton key, attack the servant, skip the unicorn shield|3
+[Hawk strategy](#hawk-strategy)    |Three ways without the zombies, five ways with the zombies       |8
+[Mummy strategy](#mummy-strategy)  |Use fire, fight the mummy                                        |2
 
 > Table T1: the independent strategies in the tower
 
-Hence, the number of combinations depends on what the player has, as shown in Table T2:
+Hence, there are 3 * 8 * 2 = 48 combinations of strategies.
 
-Silver scorpion brooch|Lantern, without ring of fire|Skeleton key|Shield|Hawk|Mummy|Combinations
-----------------------|-----------------------------|------------|------|----|-----|------------
-No                    |Yes or no                    |Yes         |1     |3   |1    |3
-No                    |Yes or no                    |No          |2     |3   |1    |6
-Yes                   |No                           |Yes         |1     |8   |1    |8
-Yes                   |No                           |No          |2     |8   |1    |16
-Yes                   |Yes                          |Yes         |1     |8   |2    |16
-Yes                   |Yes                          |No          |2     |8   |2    |32
+Some options need an item that can only be found in Key Street,
+which is one of the three streets at the first junction:
+the skeleton key and the silver scorpion brooch, that is needed for the zombies.
+A player can get both. Table T2 shows the number of combinations per street:
 
-> Table T2: the number of combinations of strategies.
+First street              |Shield|Hawk|Mummy|Combinations
+--------------------------|------|----|-----|------------
+Key Street                |3     |8   |2    |48
+Market Street             |2     |3   |2    |12
+Clock Street              |2     |3   |2    |12
+
+> Table T2: the number of combinations of strategies per first street.
 > The columns 'Shield', 'Hawk' and 'Mummy' show the number of options per strategy
 
-This is the number of routes, without counting when the player
-uses luck, eats provisions or drinks the potion.
-The player does not need to pick a combination beforehand:
-for example, the player can decide to skip the hawks after having fought the mummy.
+This does not count when the player uses luck, eats provisions or drinks the potion.
+A plan can fail, for example when an item is stolen in the city.
+Then, the player can still pick one of the options that do not need that item.
 
 #### Shield strategy
 
-Before entering the tower, the player meets a servant.
-This strategy is only needed without a skeleton key:
-with that key, the player gets the unicorn shield for free.
+The unicorn shield is the best shield in the game. It adds 3 skill,
+instead of the 1 skill of the initial shield, and 1 attack strength.
+It is behind the door of the tower.
 
-- **Get the unicorn shield**: attack the servant, which costs 2 condition.
-  The unicorn shield is the best shield in the game. It adds 3 skill,
-  instead of the 1 skill of the initial shield, and 1 attack strength
+- **Get the skeleton key**: get this key in Key Street.
+  It opens the door of the tower, so that the player gets the unicorn shield
+  without losing condition
+- **Attack the servant**: the player gets the unicorn shield, but loses 2 condition
 - **Skip the unicorn shield**: lie to the servant,
-  so that the player keeps those 2 condition
+  so that the player does not lose condition, but does not get that shield either
 
 #### Hawk strategy
 
 On the sixth floor, there are two death hawks.
 After defeating these, the player regains 6 condition.
 The player must also go to the mummy, to get the ring of the golden eye.
-Here, 'first' means before going to the mummy and 'later' means after it.
+On the fifth floor, there are two zombies, that have nothing useful.
 
-- **Fight the hawks first**: the player has more condition when going to the mummy
-- **Fight the hawks later**: no condition is wasted.
+There are three options without fighting the zombies:
+
+- **Hawks, mummy**: the player has more condition when going to the mummy
+- **Mummy, hawks**: no condition is wasted.
   When fighting the hawks first, the player may have lost less than 6 condition,
   where the condition cannot become higher than its initial value
-- **Skip the hawks**: the player avoids a fight that can cost more than the 6 condition
-  that is regained
+- **Mummy**: the player skips the hawks, which avoids a fight that can cost
+  more than the 6 condition that is regained
 
-With a silver scorpion brooch, the player regains 1 condition after each battle.
-Only then, it can be useful to fight the two zombies on the fifth floor.
-This is not an independent strategy: after fighting the zombies,
+There are five options in which the player fights the zombies too.
+For this, the player gets the silver scorpion brooch in Key Street,
+which restores 1 condition after each battle.
+Without that brooch, fighting the zombies is always worse.
+These options differ in when the player regains condition:
+
+- **Zombies, hawks, mummy**
+- **Hawks, zombies, mummy**
+- **Hawks, mummy, zombies**
+- **Mummy, zombies, hawks**
+- **Mummy, hawks, zombies**
+
+There is no option to fight the zombies and skip the hawks: after fighting the zombies,
 the player must go on to the hawks if these are not defeated yet.
-Hence, this adds five options to the hawk strategy:
-
-- **Fight the zombies first, then the hawks, then go to the mummy**
-- **Fight the hawks first, then the zombies, then go to the mummy**
-- **Fight the hawks first, go to the mummy, then fight the zombies**
-- **Go to the mummy, then fight the zombies, then the hawks**
-- **Go to the mummy, then fight the hawks, then the zombies**
+This is why the zombies are not a separate strategy.
 
 #### Mummy strategy
 
-All players need the ring of the golden eye, which is guarded by a mummy.
-Usually, there is only one sensible option: a ring of fire kills the mummy,
-else a lantern does, else the player must fight.
-Only with a silver scorpion brooch and a lantern, and without a ring of fire,
-there are two options:
+All players must go to the mummy, to get the ring of the golden eye.
 
-- **Throw the lantern**: the mummy is defeated without a fight
-- **Fight the mummy**: the player regains 1 condition after the fight.
-  Without the brooch, throwing the lantern is always better
+- **Use fire**: buy a lantern for 3 gold at the market, which each player passes,
+  and throw it at the mummy. This defeats the mummy without a fight.
+  A ring of fire, which can only be found in Clock Street, does the same
+- **Fight the mummy**: the player keeps that gold.
+  With a silver scorpion brooch, the player also regains 1 condition after the fight
 
 ### Conditions
 
@@ -235,7 +242,8 @@ It only follows routes, without any dice. It has found that:
 - After each choice that is ignored because it leads to losing, the game cannot be won
 - There is always at least one choice left
 - The player cannot walk in circles anymore
-- The number of routes is the number of combinations of Table T2, and each route is unique
+- The strategies are independent: all 48 combinations of Table T1 are possible,
+  and there are no other routes. The same is true for each street of Table T2
 
 The script cannot check if a choice is truly useless.
 This is checked by the author, using Table T3.

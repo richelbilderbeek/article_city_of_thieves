@@ -33,6 +33,8 @@ TITLES = {214: "Take the battle axe", 391: "Enter the dark room", 203: "Shoot th
 CHAPTER_AFTER_RANDOM_FIGHT = 217
 EVENTS = {35: "Get the shield", 339: "Skip the shield", 228: "Shield for free", 207: "Hawks", 361: "Zombies",
           425: "Fight the mummy", 106: "Throw the lantern", 286: "Use the ring of fire"}
+MUMMY = {event: "Mummy" for event in ["Fight the mummy", "Throw the lantern", "Use the ring of fire"]}
+ITEMS_FROM_KEY_STREET = {"skeleton_key", "silver_scorpion_brooch"}
 MONSTERS = ["first_zombie", "first_death_hawk", "ape_man"]
 
 
@@ -163,14 +165,29 @@ def get_routes(node, steps, events=()):
         yield from get_routes(step, steps, events)
 
 
-def count_combinations(items):
-    """The number of combinations of the independent strategies"""
-    has_brooch = "silver_scorpion_brooch" in items
-    can_throw_lantern = "lantern" in items and "ring_of_fire" not in items
-    n_shield = 1 if "skeleton_key" in items else 2
-    n_hawk = 8 if has_brooch else 3
-    n_mummy = 2 if has_brooch and can_throw_lantern else 1
-    return n_shield * n_hawk * n_mummy
+def get_plan(route):
+    """Get the option per strategy from a route"""
+    shield = next(event for event in route if "shield" in event.lower())
+    mummy = "Fight" if "Fight the mummy" in route else "Use fire"
+    order = tuple(MUMMY.get(event, event) for event in route if event != shield)
+    return shield, order, mummy
+
+
+def check_strategies(simplified, starts):
+    """Check that each option of a strategy can be combined with each option of the others"""
+    plans = {}
+    for _, items in starts:
+        routes = list(get_routes((CHAPTER_AFTER_RANDOM_FIGHT, items), simplified))
+        assert routes and len(routes) == len(set(routes)), f"a double route with {set(items)}"
+        plans[items] = {get_plan(route) for route in routes}
+    from_key_street = set().union(*plans.values())
+    from_other_streets = set().union(
+        *(p for items, p in plans.items() if not items & ITEMS_FROM_KEY_STREET)
+    )
+    for combinations, n_options in [(from_key_street, [3, 8, 2]), (from_other_streets, [2, 3, 2])]:
+        options = [set(option) for option in zip(*combinations)]
+        assert [len(option) for option in options] == n_options, options
+        assert combinations == set(product(*options)), "the strategies are not independent"
 
 
 def check(verdicts):
@@ -223,9 +240,7 @@ def check(verdicts):
     for start in starts:
         visit(start)
 
-    for _, items in starts:
-        routes = list(get_routes((CHAPTER_AFTER_RANDOM_FIGHT, items), simplified))
-        assert len(routes) == len(set(routes)) == count_combinations(items), (items, len(routes))
+    check_strategies(simplified, starts)
     return everything, simplified
 
 
