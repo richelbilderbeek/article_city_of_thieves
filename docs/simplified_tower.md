@@ -9,7 +9,7 @@ No chance to win is calculated here.
 ## Question
 
 The question was asked in a chat, after the author and the AI agent had agreed upon
-[the rules in the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/597f12f/docs/methods.md#simplifying-the-problem):
+[the rules in the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/597f12fafe760a4f725d64b6626ba0aec443fe23/docs/methods.md#simplifying-the-problem):
 
 - AI agent: 'Want me to simplify the tower now, in this chat, and publish the question,
   the answer and the graph in the paper's repository?'
@@ -30,8 +30,10 @@ some of these only under a condition.
 Questions about what the player has are not choices, hence these are not counted.
 This reduces the number of chapters from 66 to 41.
 Figure T1 shows the viable and useful routes that remain.
-Table T1 shows the reason for each choice that is ignored
-and Table T2 shows this for each choice that is kept.
+Table T1 shows the reason for 22 of the choices that are ignored.
+The other 20 are shown in Table T2:
+these can only be reached after a choice that is already ignored.
+Table T3 shows the reason for each choice that is kept.
 
 ![Graph of the simplified tower](simplified_tower.png)
 
@@ -65,12 +67,6 @@ Chapter|To|Effect|Reason
 77: Second floor|292: May use garlic|Only negative effects|The vampire kills the player (210), or does nothing when the player has garlic (254)
 106: Mummy is dead|231: Outside landing fourth floor|Leads to losing|The player cannot return for the ring of the golden eye
 122: Two men with sticks|277: Run away|No effect|The player leaves without having fought the zombies
-158: Escape the armour|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (301)
-158: Escape the armour|122: Two men with sticks|No effect|Can only be reached by a choice that is ignored (301)
-158: Escape the armour|207: Fight two death hawks|No effect|Can only be reached by a choice that is ignored (301)
-185: Armour is harmless|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (301)
-185: Armour is harmless|122: Two men with sticks|No effect|Can only be reached by a choice that is ignored (301)
-185: Armour is harmless|207: Fight two death hawks|No effect|Can only be reached by a choice that is ignored (301)
 189: Defeated stalker|21: In bedroom|Always worse|The same route, without the shield with the unicorn crest
 189: Defeated stalker|125: The shield is cursed|Always worse|The shield with the tower crest is cursed
 197: Fifth floor|65: Fourth floor|No effect|The player walks back without having done anything
@@ -80,18 +76,29 @@ Chapter|To|Effect|Reason
 244: Choose compound|9: Game over|Leads to losing|The wrong compound
 244: Choose compound|129: Wrong choice|Leads to losing|The wrong compound
 259: Outside tower|365: Meet servant|Always worse|Leads to the same choices as pulling the cord, but costs 1 skill
-277: Run away|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (122)
-277: Run away|207: Fight two death hawks|No effect|Can only be reached by a choice that is ignored (122)
-281: Before dark room|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (310)
-281: Before dark room|391: |Only negative effects|Costs a test of luck, without which the player dies (142). There is nothing in this room
+281: Before dark room|391: Enter the dark room|Only negative effects|Costs a test of luck, without which the player dies (142). There is nothing in this room
 301: Find battle axe in armour|185: Armour is harmless|No effect|The suit of armour breaks and nothing is found
-301: Find battle axe in armour|214: |Only negative effects|Costs a test of luck and possibly 2 condition
-305: Stalker is unaffected|189: Defeated stalker|Always worse|Can only be reached by a choice that is ignored (35)
-305: Stalker is unaffected|435: Ring of ice was useless too|No effect|Can only be reached by a choice that is ignored (35)
+301: Find battle axe in armour|214: Take the battle axe|Only negative effects|Costs a test of luck and possibly 2 condition
 310: Third floor|263: May use Golden Owl|Only negative effects|There is nothing in this dark room, except for a trap
 314: Free little man|234: Advice and find Zanbar Bone|Always worse|The player gets this answer too when asking to be healed
 319: See sarcophagus|231: Outside landing fourth floor|No effect|The player walks back without having done anything
 339: First floor|288: Killed in your sleep|Leads to losing|Everybody that sleeps in the tower dies (288)
+
+> Table T1: the choices in the tower that are ignored
+
+Chapter|To|Effect|Reason
+---|---|---|---
+158: Escape the armour|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (301)
+158: Escape the armour|122: Two men with sticks|No effect|Can only be reached by a choice that is ignored (301)
+158: Escape the armour|207: Fight two death hawks|No effect|Can only be reached by a choice that is ignored (301)
+185: Armour is harmless|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (301)
+185: Armour is harmless|122: Two men with sticks|No effect|Can only be reached by a choice that is ignored (301)
+185: Armour is harmless|207: Fight two death hawks|No effect|Can only be reached by a choice that is ignored (301)
+277: Run away|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (122)
+277: Run away|207: Fight two death hawks|No effect|Can only be reached by a choice that is ignored (122)
+281: Before dark room|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (310)
+305: Stalker is unaffected|189: Defeated stalker|Always worse|Can only be reached by a choice that is ignored (35)
+305: Stalker is unaffected|435: Ring of ice was useless too|No effect|Can only be reached by a choice that is ignored (35)
 365: Meet servant|35: Deal with spirit stalker|Always worse|Can only be reached by a choice that is ignored (259)
 365: Meet servant|339: First floor|Always worse|Can only be reached by a choice that is ignored (259)
 379: Hurt and armour approaching|65: Fourth floor|No effect|Can only be reached by a choice that is ignored (301)
@@ -102,7 +109,8 @@ Chapter|To|Effect|Reason
 435: Ring of ice was useless too|189: Defeated stalker|No effect|Can only be reached by a choice that is ignored (35)
 436: Stalker is still unaffected|189: Defeated stalker|Always worse|Can only be reached by a choice that is ignored (35)
 
-> Table T1: the choices in the tower that are ignored
+> Table T2: the choices that can only be reached after a choice of Table T1,
+> hence these are ignored too
 
 ### Choices that are kept
 
@@ -137,7 +145,7 @@ Chapter|To|Condition|Effect|Reason
 352: Encounter mummy and may use lantern|106: Mummy is dead|With lantern, without ring of fire|Needed to win|Kills the mummy without a fight. With the ring of fire, the result is the same
 352: Encounter mummy and may use lantern|193: May use ring of fire|Without lantern, or with ring of fire, or with silver brooch|Needed to win|The ring of fire kills the mummy without a fight. Else, there is a fight, after which the silver brooch restores 1 condition
 
-> Table T2: the choices in the tower that are kept.
+> Table T3: the choices in the tower that are kept.
 > The condition is what is needed to keep that choice
 
 ## Checks

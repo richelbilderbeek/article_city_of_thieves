@@ -9,7 +9,7 @@ No chance to win is calculated here.
 ## Question
 
 The question was asked in a chat, after the author and the AI agent had agreed upon
-[the rules in the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/597f12f/docs/methods.md#simplifying-the-problem):
+[the rules in the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/597f12fafe760a4f725d64b6626ba0aec443fe23/docs/methods.md#simplifying-the-problem):
 
 - AI agent: 'Want me to simplify the tower now, in this chat, and publish the question,
   the answer and the graph in the paper's repository?'
@@ -30,8 +30,10 @@ some of these only under a condition.
 Questions about what the player has are not choices, hence these are not counted.
 This reduces the number of chapters from {n_chapters_before} to {n_chapters_after}.
 Figure T1 shows the viable and useful routes that remain.
-Table T1 shows the reason for each choice that is ignored
-and Table T2 shows this for each choice that is kept.
+Table T1 shows the reason for {n_to_check} of the choices that are ignored.
+The other {n_unreachable} are shown in Table T2:
+these can only be reached after a choice that is already ignored.
+Table T3 shows the reason for each choice that is kept.
 
 ![Graph of the simplified tower](simplified_tower.png)
 
@@ -61,11 +63,16 @@ The condition only depends on what the player has and has done, not on the dice.
 
 > Table T1: the choices in the tower that are ignored
 
+{unreachable_table}
+
+> Table T2: the choices that can only be reached after a choice of Table T1,
+> hence these are ignored too
+
 ### Choices that are kept
 
 {kept_table}
 
-> Table T2: the choices in the tower that are kept.
+> Table T3: the choices in the tower that are kept.
 > The condition is what is needed to keep that choice
 
 ## Checks

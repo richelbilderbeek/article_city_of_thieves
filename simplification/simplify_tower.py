@@ -26,7 +26,7 @@ QUESTIONS = {138, 193, 257, 263, 292, 297}
 ITEMS = ["skeleton_key", "lantern", "ring_of_fire", "silver_scorpion_brooch",
          "garlic", "golden_owl", "mirror", "ring_of_ice"]
 # The computer game has no titles for these chapters
-TITLES = {203: "Shoot the silver arrow", 207: "Fight two death hawks", 217: "Fight two moon dogs",
+TITLES = {214: "Take the battle axe", 391: "Enter the dark room", 203: "Shoot the silver arrow", 207: "Fight two death hawks", 217: "Fight two moon dogs",
           361: "Fight two zombies", 385: "Fight three skeletons", 425: "Fight the mummy",
           431: "Fight a random monster"}
 MONSTERS = ["first_zombie", "first_death_hawk", "ape_man"]
@@ -229,12 +229,13 @@ def create_graph(simplified, verdicts):
     return chapters, edges
 
 
-def create_table(verdicts, verdict):
+def create_table(verdicts, verdict, unreachable=False):
     lines = ["Chapter|To|Condition|Effect|Reason", "---|---|---|---|---"]
     if verdict == "Ignore":
         lines = ["Chapter|To|Effect|Reason", "---|---|---|---"]
     for (chapter, goto), row in sorted(verdicts.items()):
-        if row["verdict"] != verdict:
+        is_unreachable = row["reason"].startswith("Can only be reached")
+        if row["verdict"] != verdict or is_unreachable != unreachable:
             continue
         cells = [f"{chapter}: {get_title(chapter)}", f"{goto}: {get_title(goto)}"]
         if verdict == "Keep":
@@ -245,10 +246,13 @@ def create_table(verdicts, verdict):
 
 def create_page(verdicts, n_chapters_before, n_chapters_after):
     count = Counter(row["verdict"] for row in verdicts.values())
-    template = Path("simplification/simplified_tower_template.md").read_text()
-    values = {"n_choices": len(verdicts), "n_ignored": count["Ignore"], "n_kept": count["Keep"],
+    template = Path("simplification/simplified_tower_template.txt").read_text()
+    n_unreachable = len([r for r in verdicts.values() if r["reason"].startswith("Can only be reached")])
+    values = {"n_choices": len(verdicts), "n_unreachable": n_unreachable,
+              "n_to_check": count["Ignore"] - n_unreachable, "n_ignored": count["Ignore"], "n_kept": count["Keep"],
               "n_chapters_before": n_chapters_before, "n_chapters_after": n_chapters_after,
               "ignored_table": create_table(verdicts, "Ignore"),
+              "unreachable_table": create_table(verdicts, "Ignore", unreachable=True),
               "kept_table": create_table(verdicts, "Keep")}
     for name, value in values.items():
         template = template.replace("{" + name + "}", str(value))
