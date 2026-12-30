@@ -438,7 +438,7 @@ class TestRequirements(unittest.TestCase):
         """Tests R9.1: Each figure and table is numbered and is referred to in the text"""
         names = ["README", "introduction", "hypotheses", "methods", "results", "discussion"]
         names += ["references", "supplementary_materials", "example_games_results", "solution"]
-        names += ["acknowledgements"]
+        names += ["acknowledgements", "simplified_tower"]
         captions, words = [], ""
         for name in names:
             lines = read(f"docs/{name}.md").splitlines()

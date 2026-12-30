@@ -25,6 +25,7 @@ nav = [
   "references.md",
   "supplementary_materials.md",
   "example_games_results.md",
+  "simplified_tower.md",
   "solution.md",
   # Less important pages, in alphabetic order
   { "Misc" = [

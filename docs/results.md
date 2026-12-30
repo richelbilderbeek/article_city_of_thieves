@@ -7,6 +7,9 @@
 
 [To be written by the author]
 
+The last part of the game has been [simplified](simplified_tower.md),
+as shown in Figure T1.
+
 ## Controls
 
 Control              |Expected                                      |Verdict

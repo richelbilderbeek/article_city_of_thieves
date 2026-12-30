@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Check the simplified tower and create its page and graph.
+
+This only follows routes: it rolls no dice and calculates no chance to win.
+
+Usage, from the root of this repository, after having run scripts/build_computer_game.sh:
+
+  ./simplification/simplify_tower.py
+"""
+
+import csv
+import re
+import subprocess
+from collections import Counter
+from functools import cache
+from itertools import product
+from pathlib import Path
+
+CHAPTERS_FOLDER = Path("computer_game/Files")
+FIRST_CHAPTER = 201
+LAST_CHAPTER = 400
+RING = "ring_of_the_golden_eye"
+# These choices are yes/no questions about what the player has: there is nothing to choose
+QUESTIONS = {138, 193, 257, 263, 292, 297}
+# The items to enter the tower with, that change which choices there are or are useful
+ITEMS = ["skeleton_key", "lantern", "ring_of_fire", "silver_scorpion_brooch",
+         "garlic", "golden_owl", "mirror", "ring_of_ice"]
+# The computer game has no titles for these chapters
+TITLES = {203: "Shoot the silver arrow", 207: "Fight two death hawks", 217: "Fight two moon dogs",
+          361: "Fight two zombies", 385: "Fight three skeletons", 425: "Fight the mummy",
+          431: "Fight a random monster"}
+MONSTERS = ["first_zombie", "first_death_hawk", "ape_man"]
+
+
+@cache
+def read_mechanics(chapter):
+    text = (CHAPTERS_FOLDER / f"{chapter}.txt").read_text(encoding="latin-1")
+    return re.sub(r"\s+", " ", text.split("@", 1)[1])
+
+
+@cache
+def read_choices(chapter):
+    """Get the choices of a chapter as (text, condition, next chapter)"""
+    pattern = r"option (.*?)\s*@\s*(?:(if(?:not)? .*?) )?goto (\d+)"
+    choices = re.findall(pattern, read_mechanics(chapter), re.I)
+    return [(text, condition, int(goto)) for text, condition, goto in choices]
+
+
+@cache
+def read_next_chapters(chapter):
+    return [int(c) for c in re.findall(r"goto (\d+)", read_mechanics(chapter), re.I)]
+
+
+def is_true(condition, state):
+    """Check a condition of the computer game, such as 'if has_not seen_mummy'"""
+    if not condition:
+        return True
+    words = condition.lower().split()
+    is_negated = words[0] == "ifnot"
+    kind = words[1] if len(words) == 3 else "has"
+    what = words[-1]
+    known = ITEMS + MONSTERS + ["seen_mummy", RING, "has_inspected_suit_of_armor"]
+    assert what in known, condition
+    assert kind in ("has", "has_not", "has_fought", "has_not_fought", "fought", "not_fought"), kind
+    return (what in state) != (is_negated or "not" in kind)
+
+
+def is_allowed(condition, state):
+    """Check a condition of the simplification, such as 'with lantern, hawks not fought'"""
+    meanings = {
+        "with skeleton key": "skeleton_key" in state,
+        "without skeleton key": "skeleton_key" not in state,
+        "with lantern": "lantern" in state,
+        "without lantern": "lantern" not in state,
+        "with ring of fire": "ring_of_fire" in state,
+        "without ring of fire": "ring_of_fire" not in state,
+        "with silver brooch": "silver_scorpion_brooch" in state,
+        "with ring of the golden eye": RING in state,
+        "mummy not seen": "seen_mummy" not in state,
+        "hawks fought": "first_death_hawk" in state,
+        "hawks not fought": "first_death_hawk" not in state,
+        "zombies not fought": "first_zombie" not in state,
+    }
+    if not condition:
+        return True
+    return any(
+        all(meanings[part] for part in re.split(r", (?!or )| and ", alternative))
+        for alternative in condition.split(", or ")
+    )
+
+
+def enter(chapter, state):
+    """What the player has after a chapter"""
+    mechanics = read_mechanics(chapter).lower()
+    state = set(state)
+    state.update(re.findall(r"change add (\w+)", mechanics))
+    state.difference_update(re.findall(r"change remove (\w+)", mechanics))
+    if chapter != 431:  # A random monster: this is an ape man or not
+        state.update(set(re.findall(r"monster (\w+)", mechanics)) & set(MONSTERS))
+    return frozenset(state)
+
+
+def get_steps(node, verdicts=None):
+    """The situations that can follow, using all choices or only those of the simplification"""
+    chapter, state = node
+    choices = read_choices(chapter)
+    state = enter(chapter, state)
+    if chapter == 431:
+        return [(138, state), (138, state | {"ape_man"})]
+    if not choices:
+        return [(c, state) for c in read_next_chapters(chapter)]
+    steps = []
+    for _, condition, goto in choices:
+        if not is_true(condition, state):
+            continue
+        if verdicts is not None and chapter not in QUESTIONS:
+            verdict = verdicts[(chapter, goto)]
+            if verdict["verdict"] == "Ignore" or not is_allowed(verdict["condition"], state):
+                continue
+        steps.append((goto, state))
+    return steps
+
+
+def explore(starts, verdicts=None):
+    steps = {}
+    to_do = list(starts)
+    while to_do:
+        node = to_do.pop()
+        if node not in steps:
+            steps[node] = get_steps(node, verdicts)
+            to_do += steps[node]
+    return steps
+
+
+def get_winning(steps):
+    """The situations from which the last chapter can still be reached"""
+    previous = {node: [] for node in steps}
+    for node, nexts in steps.items():
+        for step in nexts:
+            previous[step].append(node)
+    winning = set()
+    to_do = [node for node in steps if node[0] == LAST_CHAPTER]
+    while to_do:
+        node = to_do.pop()
+        if node not in winning:
+            winning.add(node)
+            to_do += previous[node]
+    return winning
+
+
+def check(verdicts):
+    starts = [
+        (FIRST_CHAPTER, frozenset(item for item, has in zip(ITEMS, has_items) if has))
+        for has_items in product([False, True], repeat=len(ITEMS))
+    ]
+    everything = explore(starts)
+    simplified = explore(starts, verdicts)
+
+    choices = {
+        (chapter, goto)
+        for chapter in {node[0] for node in everything} - QUESTIONS
+        for _, _, goto in read_choices(chapter)
+    }
+    assert choices == set(verdicts), choices ^ set(verdicts)
+
+    can_win = get_winning(everything)
+    for (chapter, state), nexts in simplified.items():
+        if chapter == LAST_CHAPTER:
+            continue
+        # Each choice that is kept can still win. A test of luck can always be lost
+        assert nexts or chapter == 411, f"no choices left at {chapter} with {set(state)}"
+        if read_choices(chapter):
+            for step in nexts:
+                assert step in can_win, f"{chapter} to {step[0]} cannot win with {set(state)}"
+    winning = get_winning(simplified)
+    assert all(start in winning for start in starts)
+
+    # After a choice that is called losing, the game can never be won
+    winning_choices = {
+        (node[0], step[0]) for node, nexts in everything.items() for step in nexts if step in can_win
+    }
+    losing = {choice for choice, v in verdicts.items() if v["effect"] == "Leads to losing"}
+    assert not losing & winning_choices, losing & winning_choices
+
+    # The player never walks in circles in the simplified tower
+    done, active = set(), set()
+
+    def visit(node):
+        assert node not in active, f"a loop at {node[0]}"
+        if node in done:
+            return
+        active.add(node)
+        for step in simplified[node]:
+            visit(step)
+        active.remove(node)
+        done.add(node)
+
+    for start in starts:
+        visit(start)
+    return everything, simplified
+
+
+def get_title(chapter):
+    if chapter in TITLES:
+        return TITLES[chapter]
+    text = (CHAPTERS_FOLDER.parent / "Classes/chapter.cpp").read_text(encoding="latin-1")
+    match = re.search(rf'case\s+{chapter}\s*: return "(.*?)";', text)
+    return match.group(1) if match else ""
+
+
+def create_graph(simplified, verdicts):
+    edges = sorted({(node[0], step[0]) for node, steps in simplified.items() for step in steps})
+    chapters = sorted({c for edge in edges for c in edge})
+    lines = ["digraph tower {", '  node [shape=box, style="rounded,filled", fillcolor=white, fontname="sans-serif"];',
+             '  edge [fontname="sans-serif", fontsize=10];']
+    lost = {c for c in chapters if "game_lost" in read_mechanics(c)}
+    for c in chapters:
+        color = {LAST_CHAPTER: "#009E73"}.get(c, "#D55E00" if c in lost else
+                 "#F0E442" if "monster " in read_mechanics(c).lower() else "white")
+        lines.append(f'  {c} [label="{c}\\n{get_title(c)}", fillcolor="{color}"];')
+    for a, b in edges:
+        condition = verdicts.get((a, b), {}).get("condition", "")
+        label = condition.replace(", ", ",\\n").replace(" and ", "\\nand ")
+        lines.append(f'  {a} -> {b}' + (f' [label="{label}"]' if label else "") + ";")
+    lines.append("}")
+    dot = "\n".join(lines) + "\n"
+    Path("simplification/tower.dot").write_text(dot)
+    subprocess.run(["dot", "-Tpng", "-Gdpi=100", "simplification/tower.dot", "-o", "docs/simplified_tower.png"], check=True)
+    return chapters, edges
+
+
+def create_table(verdicts, verdict):
+    lines = ["Chapter|To|Condition|Effect|Reason", "---|---|---|---|---"]
+    if verdict == "Ignore":
+        lines = ["Chapter|To|Effect|Reason", "---|---|---|---"]
+    for (chapter, goto), row in sorted(verdicts.items()):
+        if row["verdict"] != verdict:
+            continue
+        cells = [f"{chapter}: {get_title(chapter)}", f"{goto}: {get_title(goto)}"]
+        if verdict == "Keep":
+            cells.append(row["condition"].capitalize())
+        lines.append("|".join(cells + [row["effect"], row["reason"]]))
+    return "\n".join(lines)
+
+
+def create_page(verdicts, n_chapters_before, n_chapters_after):
+    count = Counter(row["verdict"] for row in verdicts.values())
+    template = Path("simplification/simplified_tower_template.md").read_text()
+    values = {"n_choices": len(verdicts), "n_ignored": count["Ignore"], "n_kept": count["Keep"],
+              "n_chapters_before": n_chapters_before, "n_chapters_after": n_chapters_after,
+              "ignored_table": create_table(verdicts, "Ignore"),
+              "kept_table": create_table(verdicts, "Keep")}
+    for name, value in values.items():
+        template = template.replace("{" + name + "}", str(value))
+    Path("docs/simplified_tower.md").write_text(template)
+
+
+def main():
+    with open("simplification/tower_choices.csv", newline="") as file:
+        verdicts = {(int(r["chapter"]), int(r["next_chapter"])): r for r in csv.DictReader(file)}
+    everything, simplified = check(verdicts)
+    chapters, edges = create_graph(simplified, verdicts)
+    n_all = len({node[0] for node in everything})
+    create_page(verdicts, n_all, len(chapters))
+    print(f"All checks passed: from {n_all} to {len(chapters)} chapters, with {len(edges)} steps")
+
+
+if __name__ == "__main__":
+    main()

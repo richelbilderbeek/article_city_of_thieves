@@ -1,0 +1,71 @@
+chapter,next_chapter,verdict,condition,effect,reason
+4,339,Keep,,Both positive and negative effects,"Costs nothing, but the player does not get to the shields"
+4,35,Keep,,Both positive and negative effects,"Costs 2 condition, after which the player can take the shield with the unicorn crest"
+21,288,Ignore,,Leads to losing,Everybody that sleeps in the tower dies (288)
+21,77,Keep,,Needed to win,The only other choice is to sleep
+35,189,Keep,,Needed to win,The silver arrow defeats the spirit stalker and is retrieved
+35,305,Ignore,,Always worse,"The mirror costs 2 extra condition, after which the arrow is still needed"
+35,382,Ignore,,No effect,"The ring of ice does not help, after which the arrow is still needed"
+65,319,Keep,mummy not seen,Needed to win,The ring of the golden eye is in this room
+65,96,Keep,with ring of the golden eye,Needed to win,"Without that ring, the player can only walk back or lose (70)"
+65,197,Keep,hawks not fought,Both positive and negative effects,"Costs a fight with two death hawks, after which 6 condition can be gained"
+77,292,Ignore,,Only negative effects,"The vampire kills the player (210), or does nothing when the player has garlic (254)"
+77,310,Keep,,Needed to win,The only other choice is the vampire
+96,257,Keep,with ring of the golden eye,Needed to win,"Without that ring, the player loses (70)"
+96,319,Keep,mummy not seen,Needed to win,The ring of the golden eye is in this room
+96,197,Keep,"with silver brooch, hawks fought, zombies not fought",Both positive and negative effects,"Only to fight the zombies. Before fighting the hawks, the player can take the stairs at an earlier chapter"
+106,163,Keep,,Needed to win,The ring of the golden eye is in the sarcophagus
+106,231,Ignore,,Leads to losing,The player cannot return for the ring of the golden eye
+122,277,Ignore,,No effect,The player leaves without having fought the zombies
+122,361,Keep,,Both positive and negative effects,"The zombies have nothing useful, but each battle won restores 1 condition"
+158,122,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+158,207,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+158,65,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+185,122,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+185,207,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+185,65,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+189,125,Ignore,,Always worse,The shield with the tower crest is cursed
+189,374,Keep,,Always better,The shield with the unicorn crest is the best shield in the game
+189,21,Ignore,,Always worse,"The same route, without the shield with the unicorn crest"
+197,301,Ignore,,Only negative effects,Pushing the suit of armour does nothing (185). Taking its axe costs a test of luck and possibly 2 condition (214)
+197,122,Keep,"with silver brooch, zombies not fought",Both positive and negative effects,"The zombies have nothing useful, but each battle won restores 1 condition"
+197,207,Keep,hawks not fought,Both positive and negative effects,"Costs a fight with two death hawks, after which 6 condition can be gained"
+197,65,Ignore,,No effect,The player walks back without having done anything
+228,125,Ignore,,Always worse,The shield with the tower crest is cursed
+228,374,Keep,,Always better,The shield with the unicorn crest is the best shield in the game
+228,21,Ignore,,Always worse,"The same route, without the shield with the unicorn crest"
+231,96,Keep,,Needed to win,The chest with the golden skull is in this room
+231,197,Keep,"hawks not fought, or with silver brooch and zombies not fought",Both positive and negative effects,"To fight the hawks, after which 6 condition can be gained, or to fight the zombies"
+244,9,Ignore,,Leads to losing,The wrong compound
+244,129,Ignore,,Leads to losing,The wrong compound
+244,337,Keep,,Needed to win,The right compound
+259,228,Keep,with skeleton key,Always better,Leads to the shields without losing condition
+259,4,Keep,without skeleton key,Needed to win,"With the skeleton key, this is always worse than using that key"
+259,365,Ignore,,Always worse,"Leads to the same choices as pulling the cord, but costs 1 skill"
+277,207,Ignore,,No effect,Can only be reached by a choice that is ignored (122)
+277,65,Ignore,,No effect,Can only be reached by a choice that is ignored (122)
+281,391,Ignore,,Only negative effects,"Costs a test of luck, without which the player dies (142). There is nothing in this room"
+281,65,Ignore,,No effect,Can only be reached by a choice that is ignored (310)
+301,214,Ignore,,Only negative effects,Costs a test of luck and possibly 2 condition
+301,185,Ignore,,No effect,The suit of armour breaks and nothing is found
+305,189,Ignore,,Always worse,Can only be reached by a choice that is ignored (35)
+305,435,Ignore,,No effect,Can only be reached by a choice that is ignored (35)
+310,263,Ignore,,Only negative effects,"There is nothing in this dark room, except for a trap"
+310,65,Keep,,Needed to win,The only other choice is the dark room
+314,234,Ignore,,Always worse,The player gets this answer too when asking to be healed
+314,94,Keep,,Always better,Gives 6 condition and the same answer
+319,352,Keep,,Needed to win,The ring of the golden eye is in the sarcophagus
+319,231,Ignore,,No effect,The player walks back without having done anything
+339,288,Ignore,,Leads to losing,Everybody that sleeps in the tower dies (288)
+339,77,Keep,,Needed to win,The only other choice is to sleep
+352,193,Keep,"without lantern, or with ring of fire, or with silver brooch",Needed to win,"The ring of fire kills the mummy without a fight. Else, there is a fight, after which the silver brooch restores 1 condition"
+352,106,Keep,"with lantern, without ring of fire",Needed to win,"Kills the mummy without a fight. With the ring of fire, the result is the same"
+365,339,Ignore,,Always worse,Can only be reached by a choice that is ignored (259)
+365,35,Ignore,,Always worse,Can only be reached by a choice that is ignored (259)
+379,122,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+379,207,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+379,65,Ignore,,No effect,Can only be reached by a choice that is ignored (301)
+382,189,Ignore,,No effect,Can only be reached by a choice that is ignored (35)
+382,436,Ignore,,Always worse,Can only be reached by a choice that is ignored (35)
+435,189,Ignore,,No effect,Can only be reached by a choice that is ignored (35)
+436,189,Ignore,,Always worse,Can only be reached by a choice that is ignored (35)

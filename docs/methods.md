@@ -241,63 +241,63 @@ for each of these characters.
 
 ## Simplifying the problem
 
-Instead of analysing all options in the game,
-the problem can be simplified,
-by reducing the routes taken in the game.
+The game has many routes that no sensible player would take.
+Before the chance to win is calculated, these routes are removed,
+so that a simpler problem remains.
 
-The number of routes in the game can be reduced in these two ways:
+A route is removed by ignoring a choice, in two cases:
 
-- Only allow viable routes: if a choice misses the opportunity to acquire
-  an essential item, ignore that choice
-- Only allow useful alternative routes:
-  if a certain choice only has negative effects,
-  ignore that choice
+- **The choice is not viable**: after it, the player cannot get
+  an essential item anymore, hence the game cannot be won
+- **The choice is not useful**: it only has negative effects
 
-The game already has a published [solution](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/)
-that is used to test its code, which has around 100 steps.
-Additionally, the game has published
-[the importance of its items](https://richelbilderbeek.github.io/city_of_thieves/misc/items/),
-which states that there are 6 essential items.
+To decide which choices these are, two published sources are used:
 
-From that, an AI can be used to reason which useful viable routes are
-under consideration.
+- [A solution of the game](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/),
+  which is a route of around 100 steps. It is also used to test the code of the game
+- [The importance of each item](https://richelbilderbeek.github.io/city_of_thieves/misc/items/),
+  which shows that there are six essential items
 
-To do so, an AI is asked to simply do so. To make sure the AI has
-gotten the correct requirements, it is first asked to do so
-at the last part of the game, starting at chapter 201.
+### Rules
 
-The results will be a graph that shows all the viable alternative routes
-in the tower.
+In less clear cases, these rules decide if a choice is ignored:
 
-THE AI IS NOT YET ASKED TO DO SO FOR THE FULL GAME.
-
-These are the rules for ignoring a choice:
-
-- A choice without any effect is ignored too,
-  as is a choice that is always worse than another choice at the same place
+- A choice without any effect is ignored
+- A choice that is always worse than another choice at the same place is ignored
 - A choice with both positive and negative effects is kept,
   for example, a fight after which a useful item is found.
-  This is also the case when it is only useful for some characters,
+  It is also kept when it is only useful for some characters,
   or only with certain items
 - When in doubt, a choice is kept
 - The choices of when to eat provisions, when to drink the potion
   and when to use luck are always kept
 
 Due to these rules, the simplification does not change the chance to win the game.
-The chance to win is calculated in the same way as
-[described above](#calculating-the-chance-to-win), on the simplified graph.
+This chance is calculated in the same way as
+[described above](#calculating-the-chance-to-win), using only the choices that are kept.
 
-An AI can make mistakes. Therefore, it gives a reason for each choice
-that is ignored, and the author checks each of these reasons.
-Additionally, the example games and test games are simplified in the same way:
-their chances to win must be the same with and without the simplification.
+### Use of an AI
 
-An AI can give a different answer each time.
-Hence, the name and version of the AI, the exact question and the full answer
-are published. The calculation uses the simplified graph from that answer.
+An AI is asked which choices can be ignored according to these rules.
+Its answer is a graph with all routes that remain.
 
-The last part of the game is simplified before the first phase of this paper is finished.
-This calculates no chance to win.
+To test if the AI understands the rules, it is first asked to do so for
+the last part of the game only: the tower, which starts at chapter 201.
+This is done before the first phase of this paper is finished,
+as it calculates no chance to win.
+The result is [the simplified tower](simplified_tower.md).
+The AI has not been asked to simplify the full game yet.
+
+An AI can make mistakes. Therefore, there are two checks:
+
+- The AI gives a reason for each choice that is ignored,
+  and the author checks each of these reasons
+- The example games and test games are simplified in the same way.
+  Their chances to win must be the same with and without the simplification
+
+An AI can also give a different answer each time.
+Therefore, the name and version of the AI, the exact question and the full answer
+are published, and the calculation uses the graph of that answer.
 
 ## Measurements
 

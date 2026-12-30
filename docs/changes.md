@@ -14,6 +14,7 @@ These are the changes between
 - Discussion: correct which equipment adds skill, remove a deviation from the book that is solved
 - Discussion: describe that the author already knows a solution
 - Methods: describe how the problem is simplified
+- Results: the last part of the game is simplified
 - Methods: the computer game has played the example games, as a control
 - Methods: the calculation supports all rules of the actual game,
   which is tested on four test games
