@@ -733,7 +733,7 @@ class TestRequirements(unittest.TestCase):
     def test_r19_2(self):
         """Tests R19.2: Changes between releases are written down and readable from the Zensical website"""
         self.assertIn('"changes.md"', read("zensical.toml"))
-        for version in git("tag").splitlines():
+        for version in git("tag", "--list", "v*").splitlines():
             self.assertIn(f"## {version}", read("docs/changes.md").splitlines())
 
 
