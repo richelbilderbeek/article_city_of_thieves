@@ -46,38 +46,55 @@ Table T5 shows the reason for each choice that is kept.
 ### Strategies
 
 Most of the choices that are kept are the only sensible one at that place.
-What remains are three strategies, shown in Table T1.
-The player can decide on each of these before the game starts.
-The strategies are independent of each other: each option of one strategy
+What remains are the options of three parts of the tower, shown in Table T1.
+A [strategy](methods.md#strategies) has one option for each part.
+The player can decide on these before the game starts.
+The parts are independent of each other: each option of one part
 can be combined with each option of the others.
 
-Strategy                           |Options                                                          |Number of options
+Part of the strategy               |Options                                                          |Number of options
 -----------------------------------|-----------------------------------------------------------------|-----------------
 [Shield strategy](#shield-strategy)|Get the skeleton key, attack the servant, skip the unicorn shield|3
 [Hawk strategy](#hawk-strategy)    |Three ways without the zombies, five ways with the zombies       |8
 [Mummy strategy](#mummy-strategy)  |Use fire, fight the mummy                                        |2
 
-> Table T1: the independent strategies in the tower
+> Table T1: the independent parts of a strategy for the tower
 
-Hence, there are 3 * 8 * 2 = 48 combinations of strategies.
+Hence, there are 3 * 8 * 2 = 48 strategies, that are mutually exclusive.
 
 Some options need an item that can only be found in Key Street,
 which is one of the three streets at the first junction:
 the skeleton key and the silver scorpion brooch, that is needed for the zombies.
-A player can get both. Table T2 shows the number of combinations per street:
+A player can get both. Table T2 shows the number of strategies per street:
 
-First street              |Shield|Hawk|Mummy|Combinations
+First street              |Shield|Hawk|Mummy|Strategies
 --------------------------|------|----|-----|------------
 Key Street                |3     |8   |2    |48
 Market Street             |2     |3   |2    |12
 Clock Street              |2     |3   |2    |12
 
-> Table T2: the number of combinations of strategies per first street.
-> The columns 'Shield', 'Hawk' and 'Mummy' show the number of options per strategy
+> Table T2: the number of strategies per first street.
+> The columns 'Shield', 'Hawk' and 'Mummy' show the number of options per part
 
 This does not count when the player uses luck, eats provisions or drinks the potion.
-A plan can fail, for example when an item is stolen in the city.
-Then, the player can still pick one of the options that do not need that item.
+
+#### Backup strategies
+
+After having visited the first street, an item can be stolen from the player in chapter 148.
+[Each strategy has a backup strategy](methods.md#strategies) for this,
+which is one of the 48 strategies too:
+
+- **The skeleton key is stolen**: this affects the 16 strategies with that key.
+  The backup is to attack the servant or to skip the unicorn shield.
+  The other parts can stay the same, or change.
+  There are 2 * 8 * 2 = 32 backup strategies to pick from
+- **The silver scorpion brooch is stolen**: this affects the 30 strategies with the zombies.
+  The backup is one of the three options without the zombies.
+  The other parts can stay the same, or change.
+  There are 3 * 3 * 2 = 18 backup strategies to pick from
+- **Another item is stolen**: all strategies can still be followed.
+  When the ring of fire is stolen, the player can still buy a lantern after chapter 148.
+  Another strategy may have become better, for example, after having lost a sword
 
 #### Shield strategy
 
@@ -122,7 +139,7 @@ These options differ in when the player regains condition:
 
 There is no option to fight the zombies and skip the hawks: after fighting the zombies,
 the player must go on to the hawks if these are not defeated yet.
-This is why the zombies are not a separate strategy.
+This is why the zombies are not a separate part.
 
 #### Mummy strategy
 
@@ -242,8 +259,10 @@ It only follows routes, without any dice. It has found that:
 - After each choice that is ignored because it leads to losing, the game cannot be won
 - There is always at least one choice left
 - The player cannot walk in circles anymore
-- The strategies are independent: all 48 combinations of Table T1 are possible,
+- The parts of a strategy are independent: all 48 combinations of Table T1 are possible,
   and there are no other routes. The same is true for each street of Table T2
+- When the skeleton key or the silver scorpion brooch is stolen,
+  there are 32 and 18 backup strategies, respectively
 
 The script cannot check if a choice is truly useless.
 This is checked by the author, using Table T3.

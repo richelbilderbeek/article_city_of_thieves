@@ -410,6 +410,29 @@ class TestRequirements(unittest.TestCase):
             "The results of the example games are shown in the same way as those of the actual game, i.e. with the same figures, tables and verdicts. Tables E1 and E2 show what these look like:",
         )
 
+    def test_r6_20(self):
+        """Tests R6.20: A strategy is a set of choices that are decided at the start of the game that can always be acted upon (i.e. a strategy will avoid places where items can be lost randomly)"""
+        self.assert_in(
+            "docs/methods.md",
+            "A strategy is a set of choices that a player can decide on at the start of the game and that can always be followed.",
+            "To be able to always follow a strategy, a strategy avoids the places where items can be lost randomly:",
+        )
+
+    def test_r6_21(self):
+        """Tests R6.21: Strategies are mutually exclusive"""
+        self.assert_in(
+            "docs/methods.md",
+            "Strategies are mutually exclusive: a player follows exactly one of these.",
+        )
+
+    def test_r6_22(self):
+        """Tests R6.22: Due to an unavoidable random event at chapter 148, each strategy has a backup strategy, which can be decided upon at the start too, yet based on which item is stolen"""
+        self.assert_in(
+            "docs/methods.md",
+            "Therefore, each strategy has a backup strategy for when an item is stolen that it needs. This backup strategy can be decided on at the start of the game too: it is one of the strategies that does not need the stolen item.",
+        )
+        self.assert_in("docs/simplified_tower.md", "**The skeleton key is stolen**", "**The silver scorpion brooch is stolen**")
+
     def test_r7_1(self):
         """Tests R7.1: The paper describes one statistical test per hypothesis, or why no test is needed"""
         self.assert_in(

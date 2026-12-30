@@ -276,6 +276,39 @@ Due to these rules, the simplification does not change the chance to win the gam
 This chance is calculated in the same way as
 [described above](#calculating-the-chance-to-win), using only the choices that are kept.
 
+### Strategies
+
+The choices that are kept are summarized as strategies.
+A strategy is a set of choices that a player can decide on at the start of the game
+and that can always be followed.
+Strategies are mutually exclusive: a player follows exactly one of these.
+
+A strategy consists of parts, such as how to deal with a certain monster.
+These parts are independent: each option of one part
+can be combined with each option of the other parts.
+Hence, the number of strategies is the product of the number of options per part.
+
+To be able to always follow a strategy, a strategy avoids the places
+where items can be lost randomly:
+
+- Looking at the magic candles in [chapter 63](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/63.txt).
+  This only has negative effects
+- The ball game in [chapter 168](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/168.txt), where a player that loses the game
+  loses two items. A player that wins it gets gold, condition and items
+- Attacking the silversmith in [chapter 229](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/229.txt),
+  where an unlucky player loses all silver items.
+  A lucky player can rob the shop
+
+Avoiding the last two places can lower the chance to win the game,
+as a player can also gain something there.
+
+One such place cannot be avoided: in [chapter 148](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/148.txt),
+each player loses either 1 gold or one random item.
+Therefore, each strategy has a backup strategy for when an item is stolen that it needs.
+This backup strategy can be decided on at the start of the game too:
+it is one of the strategies that does not need the stolen item.
+As at most one item is stolen, one backup strategy per item is enough.
+
 ### Use of an AI
 
 An AI is asked which choices can be ignored according to these rules.

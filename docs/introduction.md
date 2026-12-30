@@ -32,6 +32,7 @@ Essential item   |An item without which the game cannot be won                  
 Zanbar Bone      |The antagonist, who must be defeated to win the game                       |.
 Tower            |The place where Zanbar Bone lives, which is the last part of the game      |Castle, keep
 Situation        |All that determines what can still happen in the game (see 'Methods')       |.
+Strategy         |A set of choices that a player can decide on at the start (see 'Methods')   |.
 Optimal strategy |Always making the choice with the highest chance to win                     |Best choices
 
 > Table I1: the terms that are used in this paper

@@ -180,11 +180,16 @@ def check_strategies(simplified, starts):
         routes = list(get_routes((CHAPTER_AFTER_RANDOM_FIGHT, items), simplified))
         assert routes and len(routes) == len(set(routes)), f"a double route with {set(items)}"
         plans[items] = {get_plan(route) for route in routes}
-    from_key_street = set().union(*plans.values())
-    from_other_streets = set().union(
-        *(p for items, p in plans.items() if not items & ITEMS_FROM_KEY_STREET)
-    )
-    for combinations, n_options in [(from_key_street, [3, 8, 2]), (from_other_streets, [2, 3, 2])]:
+
+    def get_plans_without(stolen):
+        return set().union(*(p for items, p in plans.items() if not items & stolen))
+
+    for combinations, n_options in [
+        (get_plans_without(set()), [3, 8, 2]),
+        (get_plans_without(ITEMS_FROM_KEY_STREET), [2, 3, 2]),
+        (get_plans_without({"skeleton_key"}), [2, 8, 2]),
+        (get_plans_without({"silver_scorpion_brooch"}), [3, 3, 2]),
+    ]:
         options = [set(option) for option in zip(*combinations)]
         assert [len(option) for option in options] == n_options, options
         assert combinations == set(product(*options)), "the strategies are not independent"
