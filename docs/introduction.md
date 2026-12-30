@@ -7,6 +7,35 @@
 > Ian Livingstone, in the 'Hints' section (page 16) of 'City of Thieves'
 > `[Livingstone, 1983]`
 
+## Terms
+
+Table I1 shows the terms that are used in this paper.
+
+Term             |Meaning                                                                    |Also called
+-----------------|---------------------------------------------------------------------------|-----------
+Adventure book   |A book in which the reader decides how the story continues                  |Gamebook, text adventure
+Game             |The adventure of the book 'City of Thieves', also when played on a computer |.
+Player           |The one that plays the game and makes the choices                           |Reader
+Chapter          |A numbered piece of the story, after which another chapter follows          |.
+Choice           |One of the options that the player can pick from                            |Action
+Condition        |How much damage a character can still take                                  |Health
+Skill            |How good a character is in fighting and in difficult actions                |.
+Luck             |How likely a character is to be lucky                                       |.
+Statistic        |Condition, skill or luck                                                   |Characteristic
+Character        |The person that is played, defined by its initial statistics and potion     |.
+Provision        |A meal that restores condition                                             |Food
+Monster          |Anyone the player fights, including humans                                 |Opponent
+Fight            |One or more rounds in which the player and a monster try to hit each other |Combat, battle
+Junction         |A chapter in which the player picks a street                               |.
+Route            |A sequence of chapters                                                     |Path
+Essential item   |An item without which the game cannot be won                               |Key item
+Zanbar Bone      |The antagonist, who must be defeated to win the game                       |.
+Tower            |The place where Zanbar Bone lives, which is the last part of the game      |Castle, keep
+Situation        |All that determines what can still happen in the game (see 'Methods')       |.
+Optimal strategy |Always making the choice with the highest chance to win                     |Best choices
+
+> Table I1: the terms that are used in this paper
+
 ## Adventure books
 
 In the 1980s, adventure books, such as 'City of Thieves' `[Livingstone, 1983]`,
@@ -99,7 +128,16 @@ the chosen potion), 30 gold coins and 10 provisions.
 These items may be lost or sold. 
 The gold coins are used as a currency, to buy items or in other situations,
 such as bribing a guard.
-The provisions allow a player to increase his/her health.
+The provisions allow a player to increase his/her health:
+each provision that is eaten restores 4 points.
+Provisions can be eaten at the start of a chapter, but not during a fight.
+
+### Limits
+
+The three statistics cannot become higher than their initial values,
+except when drinking the potion of luck.
+Equipment is an exception too: for example, a better sword adds
+to the skill of the player for as long as he/she has that sword.
 
 ## Types of chapters
 
@@ -112,15 +150,42 @@ are fighting chapters, logical chapters, luck chapters and skill chapters.
 
 ### Fighting chapter
 
-In a fighting chapter, the player fights one, two or three opponents.
-All opponents have known values for their health and skill, that
-are similar to those of the player. The goal of the player is to 
-succeed in combat, by bringing down the health of opponents to zero.
-Likewise, when an opponent hits the player, its health goes down,
-where a health of zero ends the game. 
-A player can use luck to increase the damage dealt to the enemy,
-or to decrease the damage dealt by that enemy. Using luck decreases its
-value, decreasing the chance of a positive event in successive usages. 
+In a fighting chapter, the player fights one, two or three monsters.
+All monsters have known values for their condition and skill,
+that are similar to those of the player.
+The goal of the player is to bring down the condition of the monsters to zero.
+Likewise, a condition of zero ends the game for the player.
+When there are multiple monsters, these are usually fought one by one.
+
+A fight consists of rounds. In each round:
+
+ 1. Both the player and the monster roll two dice and add their skill.
+    This sum is called the attack strength
+ 2. The one with the highest attack strength hits the other.
+    If these are equal, nothing happens
+ 3. A monster that is hit loses 2 condition. A player that is hit
+    usually loses 2 condition too, where some monsters do more damage
+ 4. The player may test his/her luck (see below) to change this damage,
+    as shown in Table I2
+
+What happens        |No luck used|Lucky|Unlucky
+--------------------|------------|-----|-------
+The monster is hit  |2           |4    |1
+The player is hit   |2           |1    |3
+The player escapes  |2           |1    |3
+
+> Table I2: the condition that is lost by the one that is hit,
+> for a monster that does the usual amount of damage
+
+For example, when the player and the monster have the same skill,
+each has a chance of 44.4% to hit the other in a round.
+When the skill of the player is 3 points higher,
+the player has a chance of 76.1% to hit and of 15.9% to be hit.
+
+In some fights, the player can escape after a certain number of rounds.
+The monster then wounds the player, who can use luck here too.
+Some fights have additional rules, such as two monsters
+that attack at the same time, or a monster that must be defeated in time.
 
 ### Logical chapter
 
@@ -133,11 +198,18 @@ else the game is over.
 
 Luck and skill chapters are similar: a player needs to roll the dice
 to test his/her skill or luck, after which a different chapter follows
-depending on the success of this. 
-An example of a skill chapter is a game where the player plays a game 
+depending on the success of this.
+In both tests, the player rolls two dice.
+The test succeeds if the sum of the dice is equal to or lower than
+the luck or skill of the player.
+For example, with a luck of 7, the chance to be lucky is 58.3%.
+
+An example of a skill chapter is a game where the player plays a game
 of pricking a dagger between his/her fingers as quickly as possible.
-An example of a luck chapter is when a snake tries to bite the player. 
-The only additional difference is that using luck decreases that statistic.
+An example of a luck chapter is when a snake tries to bite the player.
+The only difference is that each test of luck decreases luck by 1,
+both when lucky and unlucky, where a test of skill does not change skill.
+Hence, each use of luck decreases the chance to be lucky the next time.
 
 ## Progression
 
@@ -164,7 +236,7 @@ When going into Tower Street instead, the player cannot go back to get it,
 although both streets lead to the same location
 afterwards. Therefore, reaching the latter location by itself is uninformative:
 only with the key item acquired the player has a chance of winning the game.
-The state transition, however, is informative: going from that 
+The step between the chapters, however, is informative: going from that
 junction directly to the final destination (without getting the
 key item) is a sure fail.
 

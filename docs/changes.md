@@ -9,6 +9,7 @@ These are the changes between
 - All figures and tables have a number and are referred to
 - Introduction: adventure books are not from before the era of computing
 - Introduction: describe earlier work
+- Introduction: define the terms, describe the rules of fights and of tests of luck and skill
 - Introduction: replace the placeholders on places that can be visited multiple times
 - Discussion: describe that an AI agent has seen results of players, the author has not
 - Discussion: correct which equipment adds skill, remove a deviation from the book that is solved

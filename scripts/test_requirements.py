@@ -250,6 +250,24 @@ class TestRequirements(unittest.TestCase):
             "Ian Livingstone, in the 'Hints' section (page 16) of 'City of Thieves' `[Livingstone, 1983]`",
         )
 
+    def test_r4_6(self):
+        """Tests R4.6: The paper describes the rules of the game, in enough detail for a reader that does not know the book"""
+        self.assert_in(
+            "docs/introduction.md",
+            "To create a character, 4 dice are rolled.",
+            "The one with the highest attack strength hits the other. If these are equal, nothing happens",
+            "The test succeeds if the sum of the dice is equal to or lower than the luck or skill of the player.",
+        )
+
+    def test_r4_7(self):
+        """Tests R4.7: The paper defines each term before it is used, and describes which terms mean the same, such as 'health' and 'condition'"""
+        introduction = read("docs/introduction.md")
+        self.assertLess(introduction.index("## Terms"), introduction.index("## Adventure books"))
+        terms = re.findall(r"(?m)^([A-Z][A-Za-z ]+?) *\|.*\|(.*)$", introduction[:introduction.index("> Table I1:")])
+        terms = {term: synonyms for term, synonyms in terms}
+        self.assertEqual("Health", terms["Condition"])
+        self.assertLessEqual({"Situation", "Junction", "Essential item", "Optimal strategy"}, set(terms))
+
     def test_r5_1(self):
         """Tests R5.1: The paper describes each research question as a testable hypothesis"""
         self.assert_in(

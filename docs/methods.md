@@ -90,7 +90,7 @@ get a chance to win of 0.0. Hence, the results are the same when these are
 ### Fights
 
 A fight consists of rounds.
-In each round, both the player and the opponent roll two dice.
+In each round, both the player and the monster roll two dice.
 The one with the highest sum of dice and skill hits the other.
 Because there are only 36 times 36 equally likely outcomes per round,
 the chances to hit, to be hit and that nothing happens are known exactly.
