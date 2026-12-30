@@ -25,6 +25,12 @@ The author is familiar with the book,
 as he played the book as a kid, 
 and played the game as an adult.
 
+By playing the game, the author has found
+[a solution](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/):
+one route that can win the game.
+The author does not know if this route is the best strategy,
+nor what its chance to win is.
+
 There has been an informal attempt to solve the game for an optimal character
 (yet, without a potion) using a machine learning technique called Q learning `[Watkins & Dayan, 1992]`.
 

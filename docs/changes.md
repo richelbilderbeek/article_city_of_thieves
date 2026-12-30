@@ -12,6 +12,7 @@ These are the changes between
 - Introduction: replace the placeholders on places that can be visited multiple times
 - Discussion: describe that an AI agent has seen results of players, the author has not
 - Discussion: correct which equipment adds skill, remove a deviation from the book that is solved
+- Discussion: describe that the author already knows a solution
 - Methods: the computer game has played the example games, as a control
 - Methods: the calculation supports all rules of the actual game,
   which is tested on four test games
