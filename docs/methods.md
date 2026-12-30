@@ -82,8 +82,8 @@ The chance to win the game is calculated for each situation:
 
 The player can also choose when to eat provisions, when to drink the potion and
 when to use luck in a fight, at all moments that the game allows this.
-These are choices like any other,
-hence no assumptions are needed about when a player does so.
+For the example games and test games, the best moments are calculated.
+For the actual game, there is a [strategy](#strategies) for each of these.
 
 Choices that make it impossible to win, such as skipping an essential item,
 get a chance to win of 0.0. Hence, the results are the same when these are
@@ -305,7 +305,16 @@ First, when the player is healed in another way soon after,
 part of that healing can be wasted, as the condition cannot exceed its initial value.
 Second, at some places, provisions can be used as a payment.
 
-[The options of the potion strategy and luck strategy are to be decided by the author]
+The potion strategy has one option: drink the potion as soon as nothing is wasted.
+[For each of the three potions, the author has to decide when this is]
+
+The luck strategy has one option: never use luck in fights.
+Each use of luck decreases luck by 1, where the player needs to be lucky
+at the end of the game ([chapter 203](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/203.txt)): when the player is unlucky,
+Zanbar Bone wins. The author assumes that this is the best option.
+A disadvantage is that using luck can prevent the player from dying in an earlier fight.
+For example, in the example game with two fights, in which luck is not needed afterwards,
+never using luck decreases the average chance to win from at least 91.9% to 86.1%.
 
 A strategy can include visiting events with randomness.
 For each outcome after which an option cannot be followed anymore,
