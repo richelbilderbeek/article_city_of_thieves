@@ -305,8 +305,17 @@ First, when the player is healed in another way soon after,
 part of that healing can be wasted, as the condition cannot exceed its initial value.
 Second, at some places, provisions can be used as a payment.
 
-The potion strategy has one option: drink the potion as soon as nothing is wasted.
-[For each of the three potions, the author has to decide when this is]
+The potion strategy has one option per potion, as each potion restores something else.
+At the start of a chapter, the player drinks:
+
+- The health potion: when the provisions are finished and the condition is 10 or less
+- The skill potion: as soon as any skill is lost
+- The luck potion: just before the last test of luck, at the end of the game
+  ([chapter 203](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/203.txt)). It then restores all luck that was lost, plus 1,
+  for the test for which the luck is saved
+
+The author assumes that these are the best moments, as this is how he would play.
+If these are not, a potion can seem worse than it is, which influences the answer to `H_2`.
 
 The luck strategy has one option: never use luck in fights.
 Each use of luck decreases luck by 1, where the player needs to be lucky
