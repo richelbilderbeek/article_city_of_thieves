@@ -437,6 +437,12 @@ class TestRequirements(unittest.TestCase):
         """Tests R6.23: A 'persona' is defined as a collection of strategies"""
         self.assert_in("docs/methods.md", "A persona is a collection of strategies: it has one option for each strategy.")
 
+    def test_r6_24(self):
+        """Tests R6.24: The page 'Simplified tower' shows all personas"""
+        rows = re.findall(r"^(\d+)\|(.+)\|(.+)\|(.+)\|(?:Any|Key Street)$", read("docs/simplified_tower.md"), re.M)
+        self.assertEqual([int(row[0]) for row in rows], list(range(1, 49)))
+        self.assertEqual(len({row[1:] for row in rows}), 3 * 8 * 2)
+
     def test_r7_1(self):
         """Tests R7.1: The paper describes one statistical test per hypothesis, or why no test is needed"""
         self.assert_in(

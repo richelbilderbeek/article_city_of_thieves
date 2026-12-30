@@ -62,6 +62,7 @@ Strategy                           |Options                                     
 
 A combination of these is a [persona](methods.md#personas).
 Hence, there are 3 * 8 * 2 = 48 personas for the tower.
+Table T6 shows [all personas](#personas).
 When also counting which backup is picked, there are 4 * 18 * 2 = 144.
 
 Some options need an item that can only be found in Key Street,
@@ -78,7 +79,8 @@ Clock Street              |2     |3   |2    |12
 > Table T2: the number of personas per first street.
 > The columns 'Shield', 'Hawk' and 'Mummy' show the number of options per strategy
 
-This does not count the eating, potion and luck strategies yet.
+The eating, potion and luck strategies have one option each.
+Hence, these are the same for all personas and do not change the number of personas.
 
 #### Backup strategies
 
@@ -245,6 +247,67 @@ Chapter|To|Condition|Effect|Reason
 
 > Table T5: the choices in the tower that are kept.
 > The condition is what is needed to keep that choice
+
+### Personas
+
+Table T6 shows all 48 personas for the tower: each combination of the options of Table T1.
+The eating, potion and luck strategies are not shown, as these are the same for all personas.
+
+Persona|Shield strategy|Hawk strategy|Mummy strategy|First street
+---|---|---|---|---
+1|Get the skeleton key|Hawks, mummy|Use fire|Key Street
+2|Get the skeleton key|Hawks, mummy|Fight the mummy|Key Street
+3|Get the skeleton key|Mummy, hawks|Use fire|Key Street
+4|Get the skeleton key|Mummy, hawks|Fight the mummy|Key Street
+5|Get the skeleton key|Mummy|Use fire|Key Street
+6|Get the skeleton key|Mummy|Fight the mummy|Key Street
+7|Get the skeleton key|Zombies, hawks, mummy|Use fire|Key Street
+8|Get the skeleton key|Zombies, hawks, mummy|Fight the mummy|Key Street
+9|Get the skeleton key|Hawks, zombies, mummy|Use fire|Key Street
+10|Get the skeleton key|Hawks, zombies, mummy|Fight the mummy|Key Street
+11|Get the skeleton key|Hawks, mummy, zombies|Use fire|Key Street
+12|Get the skeleton key|Hawks, mummy, zombies|Fight the mummy|Key Street
+13|Get the skeleton key|Mummy, zombies, hawks|Use fire|Key Street
+14|Get the skeleton key|Mummy, zombies, hawks|Fight the mummy|Key Street
+15|Get the skeleton key|Mummy, hawks, zombies|Use fire|Key Street
+16|Get the skeleton key|Mummy, hawks, zombies|Fight the mummy|Key Street
+17|Attack the servant|Hawks, mummy|Use fire|Any
+18|Attack the servant|Hawks, mummy|Fight the mummy|Any
+19|Attack the servant|Mummy, hawks|Use fire|Any
+20|Attack the servant|Mummy, hawks|Fight the mummy|Any
+21|Attack the servant|Mummy|Use fire|Any
+22|Attack the servant|Mummy|Fight the mummy|Any
+23|Attack the servant|Zombies, hawks, mummy|Use fire|Key Street
+24|Attack the servant|Zombies, hawks, mummy|Fight the mummy|Key Street
+25|Attack the servant|Hawks, zombies, mummy|Use fire|Key Street
+26|Attack the servant|Hawks, zombies, mummy|Fight the mummy|Key Street
+27|Attack the servant|Hawks, mummy, zombies|Use fire|Key Street
+28|Attack the servant|Hawks, mummy, zombies|Fight the mummy|Key Street
+29|Attack the servant|Mummy, zombies, hawks|Use fire|Key Street
+30|Attack the servant|Mummy, zombies, hawks|Fight the mummy|Key Street
+31|Attack the servant|Mummy, hawks, zombies|Use fire|Key Street
+32|Attack the servant|Mummy, hawks, zombies|Fight the mummy|Key Street
+33|Skip the unicorn shield|Hawks, mummy|Use fire|Any
+34|Skip the unicorn shield|Hawks, mummy|Fight the mummy|Any
+35|Skip the unicorn shield|Mummy, hawks|Use fire|Any
+36|Skip the unicorn shield|Mummy, hawks|Fight the mummy|Any
+37|Skip the unicorn shield|Mummy|Use fire|Any
+38|Skip the unicorn shield|Mummy|Fight the mummy|Any
+39|Skip the unicorn shield|Zombies, hawks, mummy|Use fire|Key Street
+40|Skip the unicorn shield|Zombies, hawks, mummy|Fight the mummy|Key Street
+41|Skip the unicorn shield|Hawks, zombies, mummy|Use fire|Key Street
+42|Skip the unicorn shield|Hawks, zombies, mummy|Fight the mummy|Key Street
+43|Skip the unicorn shield|Hawks, mummy, zombies|Use fire|Key Street
+44|Skip the unicorn shield|Hawks, mummy, zombies|Fight the mummy|Key Street
+45|Skip the unicorn shield|Mummy, zombies, hawks|Use fire|Key Street
+46|Skip the unicorn shield|Mummy, zombies, hawks|Fight the mummy|Key Street
+47|Skip the unicorn shield|Mummy, hawks, zombies|Use fire|Key Street
+48|Skip the unicorn shield|Mummy, hawks, zombies|Fight the mummy|Key Street
+
+> Table T6: all personas for the tower.
+> The hawk strategy shows the order in which the player goes to the hawks, the mummy and the zombies.
+> The first street is the street that is needed for that persona,
+> where 'Any' is Key Street, Market Street or Clock Street
 
 ## Checks
 

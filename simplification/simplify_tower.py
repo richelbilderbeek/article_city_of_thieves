@@ -35,6 +35,11 @@ EVENTS = {35: "Get the shield", 339: "Skip the shield", 228: "Shield for free", 
           425: "Fight the mummy", 106: "Throw the lantern", 286: "Use the ring of fire"}
 MUMMY = {event: "Mummy" for event in ["Fight the mummy", "Throw the lantern", "Use the ring of fire"]}
 ITEMS_FROM_KEY_STREET = {"skeleton_key", "silver_scorpion_brooch"}
+# How the page calls the options of the shield strategy
+SHIELD = {"Shield for free": "Get the skeleton key", "Get the shield": "Attack the servant",
+          "Skip the shield": "Skip the unicorn shield"}
+HAWK = ["Hawks, mummy", "Mummy, hawks", "Mummy", "Zombies, hawks, mummy", "Hawks, zombies, mummy",
+        "Hawks, mummy, zombies", "Mummy, zombies, hawks", "Mummy, hawks, zombies"]
 MONSTERS = ["first_zombie", "first_death_hawk", "ape_man"]
 
 
@@ -195,6 +200,7 @@ def check_strategies(simplified, starts):
         options = [set(option) for option in zip(*combinations)]
         assert [len(option) for option in options] == n_options, options
         assert combinations == set(product(*options)), "the strategies are not independent"
+    return get_plans_without(set()), get_plans_without(ITEMS_FROM_KEY_STREET)
 
 
 def check(verdicts):
@@ -247,8 +253,7 @@ def check(verdicts):
     for start in starts:
         visit(start)
 
-    check_strategies(simplified, starts)
-    return everything, simplified
+    return everything, simplified, check_strategies(simplified, starts)
 
 
 def get_title(chapter):
@@ -295,7 +300,21 @@ def create_table(verdicts, verdict, unreachable=False):
     return "\n".join(lines)
 
 
-def create_page(verdicts, n_chapters_before, n_chapters_after):
+def create_personas_table(personas, personas_of_any_street):
+    """Create a table with all personas, in the order in which the page describes the options"""
+    def to_row(plan):
+        shield, order, mummy = plan
+        mummy = {"Fight": "Fight the mummy"}.get(mummy, mummy)
+        return SHIELD[shield], ", ".join(order).capitalize(), mummy
+
+    rows = {to_row(plan): "Any" if plan in personas_of_any_street else "Key Street" for plan in personas}
+    ordered = [row for row in product(SHIELD.values(), HAWK, ["Use fire", "Fight the mummy"])]
+    assert set(ordered) == set(rows) and len(ordered) == len(rows) == 48
+    lines = ["Persona|Shield strategy|Hawk strategy|Mummy strategy|First street", "---|---|---|---|---"]
+    return "\n".join(lines + ["|".join([str(i), *row, rows[row]]) for i, row in enumerate(ordered, 1)])
+
+
+def create_page(verdicts, personas, n_chapters_before, n_chapters_after):
     count = Counter(row["verdict"] for row in verdicts.values())
     template = Path("simplification/simplified_tower_template.txt").read_text()
     n_unreachable = len([r for r in verdicts.values() if r["reason"].startswith("Can only be reached")])
@@ -304,7 +323,8 @@ def create_page(verdicts, n_chapters_before, n_chapters_after):
               "n_chapters_before": n_chapters_before, "n_chapters_after": n_chapters_after,
               "ignored_table": create_table(verdicts, "Ignore"),
               "unreachable_table": create_table(verdicts, "Ignore", unreachable=True),
-              "kept_table": create_table(verdicts, "Keep")}
+              "kept_table": create_table(verdicts, "Keep"),
+              "personas_table": create_personas_table(*personas)}
     for name, value in values.items():
         template = template.replace("{" + name + "}", str(value))
     Path("docs/simplified_tower.md").write_text(template)
@@ -313,10 +333,10 @@ def create_page(verdicts, n_chapters_before, n_chapters_after):
 def main():
     with open("simplification/tower_choices.csv", newline="") as file:
         verdicts = {(int(r["chapter"]), int(r["next_chapter"])): r for r in csv.DictReader(file)}
-    everything, simplified = check(verdicts)
+    everything, simplified, personas = check(verdicts)
     chapters, edges = create_graph(simplified, verdicts)
     n_all = len({node[0] for node in everything})
-    create_page(verdicts, n_all, len(chapters))
+    create_page(verdicts, personas, n_all, len(chapters))
     print(f"All checks passed: from {n_all} to {len(chapters)} chapters, with {len(edges)} steps")
 
 

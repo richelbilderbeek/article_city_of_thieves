@@ -62,6 +62,7 @@ Strategy                           |Options                                     
 
 A combination of these is a [persona](methods.md#personas).
 Hence, there are 3 * 8 * 2 = 48 personas for the tower.
+Table T6 shows [all personas](#personas).
 When also counting which backup is picked, there are 4 * 18 * 2 = 144.
 
 Some options need an item that can only be found in Key Street,
@@ -78,7 +79,8 @@ Clock Street              |2     |3   |2    |12
 > Table T2: the number of personas per first street.
 > The columns 'Shield', 'Hawk' and 'Mummy' show the number of options per strategy
 
-This does not count the eating, potion and luck strategies yet.
+The eating, potion and luck strategies have one option each.
+Hence, these are the same for all personas and do not change the number of personas.
 
 #### Backup strategies
 
@@ -172,6 +174,18 @@ The condition only depends on what the player has and has done, not on the dice.
 
 > Table T5: the choices in the tower that are kept.
 > The condition is what is needed to keep that choice
+
+### Personas
+
+Table T6 shows all 48 personas for the tower: each combination of the options of Table T1.
+The eating, potion and luck strategies are not shown, as these are the same for all personas.
+
+{personas_table}
+
+> Table T6: all personas for the tower.
+> The hawk strategy shows the order in which the player goes to the hawks, the mummy and the zombies.
+> The first street is the street that is needed for that persona,
+> where 'Any' is Key Street, Market Street or Clock Street
 
 ## Checks
 
