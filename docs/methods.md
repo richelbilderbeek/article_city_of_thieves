@@ -295,7 +295,17 @@ There are also strategies for choices that return during the whole game:
 - The potion strategy: when to drink the potion
 - The luck strategy: when to use luck in fights
 
-[The options of these three strategies are to be decided by the author]
+The eating strategy has one option: keep full health.
+At the start of each chapter, the player eats a provision as soon as no food is wasted,
+i.e. when at least 4 condition is lost, as a provision restores 4 condition.
+The author assumes that this is the best option: a higher condition is never a disadvantage
+and each provision still restores the full 4 condition.
+There are two exceptions, in which eating later could be better.
+First, when the player is healed in another way soon after,
+part of that healing can be wasted, as the condition cannot exceed its initial value.
+Second, at some places, provisions can be used as a payment.
+
+[The options of the potion strategy and luck strategy are to be decided by the author]
 
 A strategy can include visiting events with randomness.
 For each outcome after which an option cannot be followed anymore,

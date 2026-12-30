@@ -15,9 +15,10 @@ and exchanging it for an ordinary sword costs 1 skill point (chapter 126).
 The shield adds one skill point,
 as replacing it by a cursed shield costs 1 skill point (chapter 125).
 
-No assumption is made that the provisions last the whole game.
-Instead, the best moments to eat these are calculated,
-which takes into account that provisions can run out.
+No assumption is made that the provisions last the whole game:
+the calculation takes into account that provisions can run out.
+It is assumed, however, that it is best to eat a provision
+as soon as no food is wasted (see 'Methods').
 
 ## Knowledge of the data
 

@@ -514,7 +514,8 @@ class TestRequirements(unittest.TestCase):
         """Tests R10.5: The paper describes what is assumed about the provisions lasting the whole game"""
         self.assert_in(
             "docs/discussion.md",
-            "No assumption is made that the provisions last the whole game. Instead, the best moments to eat these are calculated, which takes into account that provisions can run out.",
+            "No assumption is made that the provisions last the whole game: the calculation takes into account that provisions can run out.",
+            "It is assumed, however, that it is best to eat a provision as soon as no food is wasted",
         )
 
     def test_r11_1(self):
