@@ -24,7 +24,26 @@ needs, and takes around 45 minutes on two processors:
 ./scripts/run_example_games.sh
 ```
 
-The results are saved in `calculation/results`.
+The results are saved in [`calculation/results`](results), with one folder per game:
+
+Filename        |Description
+----------------|------------------------------------------------------------------------------
+`characters.csv`|Per character: the chance to win, also per first street
+`potions.csv`   |Per potion: the lowest, highest and average chance to win, and the verdicts
+`streets.csv`   |Per first street: the average chance to win, and the verdict
+`chances.csv`   |Per simulated character: the calculated chance to win
+`simulation.csv`|Per simulated character: the number of games played and won by the computer game
+
+The columns `condition`, `skill`, `luck` and `potion` are the initial values of a character,
+`p_win` is the chance to win.
+The test games only have the last two files.
+Folders that end with `without_luck_in_fights` have the results
+when luck is never used in fights.
+
+## License
+
+The code, the example games, the test games and the results have
+[the GNU General Public License, version 3](../LICENSE).
 
 Save the best choices for the computer game, for example for the first of 99 parts
 of the characters, from this folder:

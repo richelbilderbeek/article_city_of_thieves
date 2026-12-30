@@ -541,6 +541,32 @@ class TestRequirements(unittest.TestCase):
             "Hence, the author expects that `H_1` will be rejected. This was only one fight: the experiment itself has not been run.",
         )
 
+    def test_r11_5(self):
+        """Tests R11.5: The paper describes where the data can be found"""
+        folders = ["calculation/example_games", "calculation/test_games", "calculation/results"]
+        self.assert_in(
+            "docs/methods.md",
+            "All data are public:",
+            "Each release of this repository is archived at Zenodo",
+            "`simplification/tower_choices.csv`",
+            *[f"`{folder}`" for folder in folders],
+        )
+        files = git("ls-files").splitlines()
+        self.assertIn("simplification/tower_choices.csv", files)
+        for folder in folders:
+            self.assertTrue(any(filename.startswith(folder + "/") for filename in files), folder)
+        for game in (ROOT / "calculation/example_games").iterdir():
+            for name in ["characters", "potions", "streets", "chances", "simulation"]:
+                self.assertIn(f"calculation/results/{game.name}/{name}.csv", files)
+
+    def test_r11_6(self):
+        """Tests R11.6: The code and data have a license that allows reuse"""
+        self.assert_in(
+            "docs/methods.md",
+            "The code and data of this paper and the computer game have the GNU General Public License, version 3.",
+        )
+        self.assert_in("LICENSE", "GNU GENERAL PUBLIC LICENSE", "Version 3, 29 June 2007")
+
     def test_r11_9(self):
         """Tests R11.9: All scripts needed to run any code for this research are public"""
         files = git("ls-files").splitlines()
