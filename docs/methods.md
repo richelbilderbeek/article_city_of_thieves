@@ -240,7 +240,40 @@ for each of these characters.
 
 ## Simplifying the problem
 
-[To be written by the author]
+Instead of analysing all options in the game,
+the problem can be simplified,
+by reducing the routes taken in the game.
+
+The number of routes in the game can be reduced in these two ways:
+
+- Only allow viable routes: if a choice misses the opportunity to acquire
+  an essential item, ignore that choice
+- Only allow useful alternative routes:
+  if a certain choice only has negative effects,
+  ignore that choice
+
+The game already has a published [solution](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/)
+that is used to test its code, which has around 100 steps.
+Additionally, the game has published
+[the importantance of its items](https://richelbilderbeek.github.io/city_of_thieves/misc/items/),
+which states that there are 6 essential items.
+
+From that, an AI can be used to reason which useful viable routes are
+under consideration.
+
+To do so, an AI is asked to simply do so. To make sure the AI has
+gotten the correct requirements, it is first asked to do so
+at the last part of the game, starting at chapter 201.
+
+The results will be a graph that shows all the viable alternative routes
+in the tower.
+
+THE AI IS NOT YET ASKED TO DO SO FOR THE FULL GAME.
+
+
+
+
+
 
 ## Measurements
 
