@@ -22,7 +22,8 @@ of the game, it has been converted into a directional graph.
 
 To conclude how to play the game optimally,
 I calculate the chance to win the game exactly,
-when each choice made is the best one.
+when each choice made is the best one,
+where the route through the game is decided at the start as a [strategy](#strategies).
 
 This calculation uses dynamic programming `[Bellman, 1957]`:
 it starts at the end of the game,
@@ -74,7 +75,8 @@ The chance to win the game is calculated for each situation:
 
  * If the game is won, the chance to win is 1.0
  * If the player has died or has lost the game, the chance to win is 0.0
- * If the player has a choice, the chance to win is that of the best choice
+ * If the player has a choice, the chance to win is that of the best choice.
+   When this choice is part of a [strategy](#strategies), it is decided at the start of the game
  * If dice are rolled, the chance to win is the average of the
    chances to win after each outcome, weighted by the chance of that outcome
 
@@ -272,42 +274,45 @@ In less clear cases, these rules decide if a choice is ignored:
 - The choices of when to eat provisions, when to drink the potion
   and when to use luck are always kept
 
-Due to these rules, the simplification does not change the chance to win the game.
+Due to these rules, a player that makes the best choices
+has the same chance to win with and without the choices that are ignored.
 This chance is calculated in the same way as
 [described above](#calculating-the-chance-to-win), using only the choices that are kept.
 
 ### Strategies
 
-The choices that are kept are summarized as strategies.
-A strategy is a set of choices that a player can decide on at the start of the game
-and that can always be followed.
-Strategies are mutually exclusive: a player follows exactly one of these.
+A strategy is a set of choices that are decided at the start of the game.
+Strategies are mutually exclusive: a player picks exactly one of these
+and sticks to it.
 
 A strategy consists of parts, such as how to deal with a certain monster.
 These parts are independent: each option of one part
 can be combined with each option of the other parts.
 Hence, the number of strategies is the product of the number of options per part.
 
-To be able to always follow a strategy, a strategy avoids the places
-where items can be lost randomly:
+A strategy can include visiting events with randomness.
+For each outcome after which the strategy cannot be followed anymore,
+it has a backup strategy, that is decided at the start of the game too.
+A backup strategy is one of the other strategies,
+that can still be followed after that outcome.
+There are three such events:
 
-- Looking at the magic candles in [chapter 63](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/63.txt).
-  This only has negative effects
-- The ball game in [chapter 168](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/168.txt), where a player that loses the game
-  loses two items. A player that wins it gets gold, condition and items
-- Attacking the silversmith in [chapter 229](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/229.txt),
-  where an unlucky player loses all silver items.
-  A lucky player can rob the shop
+- In [chapter 148](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/148.txt), each player loses
+  either 1 gold or one random item. This event cannot be avoided
+- In [chapter 168](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/168.txt), a player can play a ball game.
+  A player that wins it gets gold, condition and items.
+  A player that loses it, loses two random items
+- In [chapter 229](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/229.txt), a player can attack a silversmith.
+  A lucky player can rob the shop. An unlucky player loses all silver items
 
-Avoiding the last two places can lower the chance to win the game,
-as a player can also gain something there.
+The chance to win is calculated for each strategy.
+The best strategy is the one with the highest chance to win.
+When to eat provisions, when to drink the potion and when to use luck
+are not part of a strategy: these are still the best choices at each moment.
 
-One such place cannot be avoided: in [chapter 148](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/148.txt),
-each player loses either 1 gold or one random item.
-Therefore, each strategy has a backup strategy for when an item is stolen that it needs.
-This backup strategy can be decided on at the start of the game too:
-it is one of the strategies that does not need the stolen item.
-As at most one item is stolen, one backup strategy per item is enough.
+As a player sticks to a strategy, its chance to win can be lower than that of a player
+that decides again at each place. For example, a player that is badly hurt by one monster
+cannot decide to skip the next one, when the strategy is to fight both.
 
 ### Use of an AI
 

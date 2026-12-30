@@ -189,6 +189,8 @@ def check_strategies(simplified, starts):
         (get_plans_without(ITEMS_FROM_KEY_STREET), [2, 3, 2]),
         (get_plans_without({"skeleton_key"}), [2, 8, 2]),
         (get_plans_without({"silver_scorpion_brooch"}), [3, 3, 2]),
+        (get_plans_without({"lantern", "ring_of_fire"}), [3, 8, 1]),
+        (get_plans_without({"lantern", "ring_of_fire"} | ITEMS_FROM_KEY_STREET), [2, 3, 1]),
     ]:
         options = [set(option) for option in zip(*combinations)]
         assert [len(option) for option in options] == n_options, options

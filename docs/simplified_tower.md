@@ -80,20 +80,29 @@ This does not count when the player uses luck, eats provisions or drinks the pot
 
 #### Backup strategies
 
-After having visited the first street, an item can be stolen from the player in chapter 148.
+After having visited the first street, the player can lose items at random,
+such as in chapter 148, which cannot be avoided.
 [Each strategy has a backup strategy](methods.md#strategies) for this,
 which is one of the 48 strategies too:
 
-- **The skeleton key is stolen**: this affects the 16 strategies with that key.
+- **The skeleton key is lost**: this affects the 16 strategies with that key.
   The backup is to attack the servant or to skip the unicorn shield.
   The other parts can stay the same, or change.
   There are 2 * 8 * 2 = 32 backup strategies to pick from
-- **The silver scorpion brooch is stolen**: this affects the 30 strategies with the zombies.
+- **The silver scorpion brooch is lost**: this affects the 30 strategies with the zombies.
   The backup is one of the three options without the zombies.
   The other parts can stay the same, or change.
   There are 3 * 3 * 2 = 18 backup strategies to pick from
-- **Another item is stolen**: all strategies can still be followed.
-  When the ring of fire is stolen, the player can still buy a lantern after chapter 148.
+- **The lantern is lost**, or the ring of fire for a player without a lantern:
+  this affects the 24 strategies that use fire.
+  When the ring of fire is lost before the market, the player can still buy a lantern.
+  Else, the backup is to fight the mummy.
+  There are 3 * 8 * 1 = 24 backup strategies to pick from
+- **Multiple of these are lost**, for example, after losing the ball game in chapter 168:
+  the backup is a strategy that needs none of these.
+  There is always one, as a player without any of these items has
+  2 * 3 * 1 = 6 strategies to pick from
+- **Another item is lost**: all strategies for the tower can still be followed.
   Another strategy may have become better, for example, after having lost a sword
 
 #### Shield strategy
@@ -261,8 +270,8 @@ It only follows routes, without any dice. It has found that:
 - The player cannot walk in circles anymore
 - The parts of a strategy are independent: all 48 combinations of Table T1 are possible,
   and there are no other routes. The same is true for each street of Table T2
-- When the skeleton key or the silver scorpion brooch is stolen,
-  there are 32 and 18 backup strategies, respectively
+- There are 32 backup strategies without the skeleton key,
+  18 without the silver scorpion brooch, 24 without fire and 6 without any of these
 
 The script cannot check if a choice is truly useless.
 This is checked by the author, using Table T3.

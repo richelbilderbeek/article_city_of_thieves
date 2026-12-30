@@ -411,27 +411,27 @@ class TestRequirements(unittest.TestCase):
         )
 
     def test_r6_20(self):
-        """Tests R6.20: A strategy is a set of choices that are decided at the start of the game that can always be acted upon (i.e. a strategy will avoid places where items can be lost randomly)"""
+        """Tests R6.20: A strategy is a set of choices that are decided at the start of the game. It can include visiting events with randomness, yet always has a backup strategy"""
         self.assert_in(
             "docs/methods.md",
-            "A strategy is a set of choices that a player can decide on at the start of the game and that can always be followed.",
-            "To be able to always follow a strategy, a strategy avoids the places where items can be lost randomly:",
+            "A strategy is a set of choices that are decided at the start of the game.",
+            "A strategy can include visiting events with randomness. For each outcome after which the strategy cannot be followed anymore, it has a backup strategy, that is decided at the start of the game too.",
         )
 
     def test_r6_21(self):
         """Tests R6.21: Strategies are mutually exclusive"""
         self.assert_in(
             "docs/methods.md",
-            "Strategies are mutually exclusive: a player follows exactly one of these.",
+            "Strategies are mutually exclusive: a player picks exactly one of these and sticks to it.",
         )
 
     def test_r6_22(self):
         """Tests R6.22: Due to an unavoidable random event at chapter 148, each strategy has a backup strategy, which can be decided upon at the start too, yet based on which item is stolen"""
         self.assert_in(
             "docs/methods.md",
-            "Therefore, each strategy has a backup strategy for when an item is stolen that it needs. This backup strategy can be decided on at the start of the game too: it is one of the strategies that does not need the stolen item.",
+            "each player loses either 1 gold or one random item. This event cannot be avoided",
         )
-        self.assert_in("docs/simplified_tower.md", "**The skeleton key is stolen**", "**The silver scorpion brooch is stolen**")
+        self.assert_in("docs/simplified_tower.md", "**The skeleton key is lost**", "**The silver scorpion brooch is lost**")
 
     def test_r7_1(self):
         """Tests R7.1: The paper describes one statistical test per hypothesis, or why no test is needed"""
