@@ -30,10 +30,10 @@ some of these only under a condition.
 Questions about what the player has are not choices, hence these are not counted.
 This reduces the number of chapters from 66 to 41.
 Figure T1 shows the viable and useful routes that remain.
-Table T1 shows the reason for 22 of the choices that are ignored.
-The other 20 are shown in Table T2:
+Table T2 shows the reason for 22 of the choices that are ignored.
+The other 20 are shown in Table T3:
 these can only be reached after a choice that is already ignored.
-Table T3 shows the reason for each choice that is kept.
+Table T4 shows the reason for each choice that is kept.
 
 ![Graph of the simplified tower](simplified_tower.png)
 
@@ -43,16 +43,27 @@ Table T3 shows the reason for each choice that is kept.
 > Colors: yellow is a fight, green is winning the game, orange is losing the game.
 > The player can also lose the game in each fight.
 
-These are the choices that remain in the tower:
+### Strategies
 
-- **The shield**: without a skeleton key, the player can lose 2 condition
-  to get the shield with the unicorn crest
-- **The death hawks**: the player can fight two death hawks to gain 6 condition,
-  either before or after getting the ring of the golden eye from the mummy
-- **The zombies**: only with the silver scorpion brooch, which restores 1 condition after
-  each battle, it can be useful to fight the zombies
-- **The mummy**: only with both a lantern and that same brooch,
-  it can be useful to fight the mummy instead of throwing the lantern
+Most of the choices that are kept are the only sensible one at that place.
+The other ones are strategies: ways to go through the tower,
+where it depends on the player and the dice which one is best.
+Table T1 shows these strategies:
+
+Strategy                    |Condition                              |Why pursue it?
+----------------------------|---------------------------------------|----------------------------
+Get the unicorn shield      |Without skeleton key                   |For 2 condition, the player gets the best shield of the game, which adds 3 skill (instead of the 1 skill of the initial shield) and 1 attack strength
+Skip the unicorn shield     |Without skeleton key                   |The player keeps those 2 condition
+Fight the hawks first       |.                                      |After defeating the two death hawks, the player regains 6 condition, which can be used in the fight with the mummy
+Fight the hawks later       |.                                      |As above, but regaining 6 condition is more useful after having lost condition in the fight with the mummy
+Skip the hawks              |.                                      |The player avoids a fight that can cost more than the 6 condition that is regained
+Fight the zombies           |With silver scorpion brooch            |That brooch restores 1 condition after each battle
+Fight the mummy             |With silver scorpion brooch and lantern, without ring of fire|As above. Without that brooch, throwing the lantern is always better
+
+> Table T1: the strategies in the tower.
+> The condition is what is needed to have that choice, or for it to be useful
+
+With a skeleton key, the player gets the unicorn shield for free.
 
 A choice is ignored for all players, or kept when a condition is met.
 The condition only depends on what the player has and has done, not on the dice.
@@ -84,7 +95,7 @@ Chapter|To|Effect|Reason
 319: See sarcophagus|231: Outside landing fourth floor|No effect|The player walks back without having done anything
 339: First floor|288: Killed in your sleep|Leads to losing|Everybody that sleeps in the tower dies (288)
 
-> Table T1: the choices in the tower that are ignored
+> Table T2: the choices in the tower that are ignored
 
 Chapter|To|Effect|Reason
 ---|---|---|---
@@ -109,7 +120,7 @@ Chapter|To|Effect|Reason
 435: Ring of ice was useless too|189: Defeated stalker|No effect|Can only be reached by a choice that is ignored (35)
 436: Stalker is still unaffected|189: Defeated stalker|Always worse|Can only be reached by a choice that is ignored (35)
 
-> Table T2: the choices that can only be reached after a choice of Table T1,
+> Table T3: the choices that can only be reached after a choice of Table T2,
 > hence these are ignored too
 
 ### Choices that are kept
@@ -145,7 +156,7 @@ Chapter|To|Condition|Effect|Reason
 352: Encounter mummy and may use lantern|106: Mummy is dead|With lantern, without ring of fire|Needed to win|Kills the mummy without a fight. With the ring of fire, the result is the same
 352: Encounter mummy and may use lantern|193: May use ring of fire|Without lantern, or with ring of fire, or with silver brooch|Needed to win|The ring of fire kills the mummy without a fight. Else, there is a fight, after which the silver brooch restores 1 condition
 
-> Table T3: the choices in the tower that are kept.
+> Table T4: the choices in the tower that are kept.
 > The condition is what is needed to keep that choice
 
 ## Checks
@@ -162,6 +173,6 @@ It only follows routes, without any dice. It has found that:
 - The player cannot walk in circles anymore
 
 The script cannot check if a choice is truly useless.
-This is checked by the author, using Table T1.
+This is checked by the author, using Table T2.
 
 Status of the check by the author: not done yet
