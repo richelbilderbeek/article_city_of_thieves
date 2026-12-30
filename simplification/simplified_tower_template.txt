@@ -46,64 +46,54 @@ Table T5 shows the reason for each choice that is kept.
 ### Strategies
 
 Most of the choices that are kept are the only sensible one at that place.
-What remains are the options of three parts of the tower, shown in Table T1.
-A [strategy](methods.md#strategies) has one option for each part.
-The player can decide on these before the game starts.
-The parts are independent of each other: each option of one part
+What remains are three [strategies](methods.md#strategies), shown in Table T1.
+The player decides on these before the game starts.
+The strategies are independent of each other: each option of one strategy
 can be combined with each option of the others.
 
-Part of the strategy               |Options                                                          |Number of options
------------------------------------|-----------------------------------------------------------------|-----------------
-[Shield strategy](#shield-strategy)|Get the skeleton key, attack the servant, skip the unicorn shield|3
-[Hawk strategy](#hawk-strategy)    |Three ways without the zombies, five ways with the zombies       |8
-[Mummy strategy](#mummy-strategy)  |Use fire, fight the mummy                                        |2
+Strategy                           |Options                                                          |Number of options|Including backups
+-----------------------------------|-----------------------------------------------------------------|-----------------|-----------------
+[Shield strategy](#shield-strategy)|Get the skeleton key, attack the servant, skip the unicorn shield|3                |2 + 1 + 1 = 4
+[Hawk strategy](#hawk-strategy)    |Three ways without the zombies, five ways with the zombies       |8                |3 + 5 * 3 = 18
+[Mummy strategy](#mummy-strategy)  |Use fire, fight the mummy                                        |2                |1 + 1 = 2
 
-> Table T1: the independent parts of a strategy for the tower
+> Table T1: the independent strategies in the tower.
+> The last column counts an option once for each backup that it can have
 
-Hence, there are 3 * 8 * 2 = 48 strategies, that are mutually exclusive.
+A combination of these is a [persona](methods.md#personas).
+Hence, there are 3 * 8 * 2 = 48 personas for the tower.
+When also counting which backup is picked, there are 4 * 18 * 2 = 144.
 
 Some options need an item that can only be found in Key Street,
 which is one of the three streets at the first junction:
 the skeleton key and the silver scorpion brooch, that is needed for the zombies.
-A player can get both. Table T2 shows the number of strategies per street:
+A player can get both. Table T2 shows the number of personas per street, without counting backups:
 
-First street              |Shield|Hawk|Mummy|Strategies
---------------------------|------|----|-----|------------
+First street              |Shield|Hawk|Mummy|Personas
+--------------------------|------|----|-----|--------
 Key Street                |3     |8   |2    |48
 Market Street             |2     |3   |2    |12
 Clock Street              |2     |3   |2    |12
 
-> Table T2: the number of strategies per first street.
-> The columns 'Shield', 'Hawk' and 'Mummy' show the number of options per part
+> Table T2: the number of personas per first street.
+> The columns 'Shield', 'Hawk' and 'Mummy' show the number of options per strategy
 
-This does not count when the player uses luck, eats provisions or drinks the potion.
+This does not count the eating, potion and luck strategies yet.
 
 #### Backup strategies
 
 After having visited the first street, the player can lose items at random,
 such as in chapter 148, which cannot be avoided.
-[Each strategy has a backup strategy](methods.md#strategies) for this,
-which is one of the 48 strategies too:
+[Each strategy has a backup strategy](methods.md#strategies) for this:
 
-- **The skeleton key is lost**: this affects the 16 strategies with that key.
-  The backup is to attack the servant or to skip the unicorn shield.
-  The other parts can stay the same, or change.
-  There are 2 * 8 * 2 = 32 backup strategies to pick from
-- **The silver scorpion brooch is lost**: this affects the 30 strategies with the zombies.
-  The backup is one of the three options without the zombies.
-  The other parts can stay the same, or change.
-  There are 3 * 3 * 2 = 18 backup strategies to pick from
+- **The skeleton key is lost**: attack the servant or skip the unicorn shield
+- **The silver scorpion brooch is lost**: one of the three options without the zombies
 - **The lantern is lost**, or the ring of fire for a player without a lantern:
-  this affects the 24 strategies that use fire.
-  When the ring of fire is lost before the market, the player can still buy a lantern.
-  Else, the backup is to fight the mummy.
-  There are 3 * 8 * 1 = 24 backup strategies to pick from
-- **Multiple of these are lost**, for example, after losing the ball game in chapter 168:
-  the backup is a strategy that needs none of these.
-  There is always one, as a player without any of these items has
-  2 * 3 * 1 = 6 strategies to pick from
-- **Another item is lost**: all strategies for the tower can still be followed.
-  Another strategy may have become better, for example, after having lost a sword
+  fight the mummy. When the ring of fire is lost before the market,
+  the player can still buy a lantern
+
+As the strategies are independent, each backup can be combined with the other strategies,
+also when multiple of these items are lost.
 
 #### Shield strategy
 
@@ -148,7 +138,7 @@ These options differ in when the player regains condition:
 
 There is no option to fight the zombies and skip the hawks: after fighting the zombies,
 the player must go on to the hawks if these are not defeated yet.
-This is why the zombies are not a separate part.
+This is why the zombies are not a separate strategy.
 
 #### Mummy strategy
 
@@ -195,10 +185,11 @@ It only follows routes, without any dice. It has found that:
 - After each choice that is ignored because it leads to losing, the game cannot be won
 - There is always at least one choice left
 - The player cannot walk in circles anymore
-- The parts of a strategy are independent: all 48 combinations of Table T1 are possible,
+- The strategies are independent: all 48 combinations of Table T1 are possible,
   and there are no other routes. The same is true for each street of Table T2
-- There are 32 backup strategies without the skeleton key,
-  18 without the silver scorpion brooch, 24 without fire and 6 without any of these
+- The strategies are also independent for a player without the skeleton key,
+  without the silver scorpion brooch, without fire and without any of these.
+  Then, the backups are possible
 
 The script cannot check if a choice is truly useless.
 This is checked by the author, using Table T3.

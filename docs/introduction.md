@@ -33,7 +33,8 @@ Zanbar Bone      |The antagonist, who must be defeated to win the game          
 Tower            |The place where Zanbar Bone lives, which is the last part of the game      |Castle, keep
 Situation        |All that determines what can still happen in the game (see 'Methods')       |.
 Strategy         |A set of choices that are decided at the start of the game (see 'Methods')  |.
-Optimal strategy |The strategy with the highest chance to win                                 |Best strategy
+Persona          |A collection of strategies (see 'Methods')                                  |.
+Optimal strategy |The strategies of the persona with the highest chance to win                 |Best persona
 
 > Table I1: the terms that are used in this paper
 

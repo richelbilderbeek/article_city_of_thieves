@@ -23,7 +23,7 @@ of the game, it has been converted into a directional graph.
 To conclude how to play the game optimally,
 I calculate the chance to win the game exactly,
 when each choice made is the best one,
-where the route through the game is decided at the start as a [strategy](#strategies).
+where these choices are decided at the start of the game as a [persona](#personas).
 
 This calculation uses dynamic programming `[Bellman, 1957]`:
 it starts at the end of the game,
@@ -272,7 +272,7 @@ In less clear cases, these rules decide if a choice is ignored:
   or only with certain items
 - When in doubt, a choice is kept
 - The choices of when to eat provisions, when to drink the potion
-  and when to use luck are always kept
+  and when to use luck are not ignored: there is a [strategy](#strategies) for each of these
 
 Due to these rules, a player that makes the best choices
 has the same chance to win with and without the choices that are ignored.
@@ -282,19 +282,25 @@ This chance is calculated in the same way as
 ### Strategies
 
 A strategy is a set of choices that are decided at the start of the game.
-Strategies are mutually exclusive: a player picks exactly one of these
+Each strategy is about one part of the game, such as how to deal with a certain monster,
+and has multiple options.
+The options of a strategy are mutually exclusive: a player picks exactly one of these
 and sticks to it.
+Strategies are independent: each option of one strategy
+can be combined with each option of the other strategies.
 
-A strategy consists of parts, such as how to deal with a certain monster.
-These parts are independent: each option of one part
-can be combined with each option of the other parts.
-Hence, the number of strategies is the product of the number of options per part.
+There are also strategies for choices that return during the whole game:
+
+- The eating strategy: when to eat provisions
+- The potion strategy: when to drink the potion
+- The luck strategy: when to use luck in fights
+
+[The options of these three strategies are to be decided by the author]
 
 A strategy can include visiting events with randomness.
-For each outcome after which the strategy cannot be followed anymore,
+For each outcome after which an option cannot be followed anymore,
 it has a backup strategy, that is decided at the start of the game too.
-A backup strategy is one of the other strategies,
-that can still be followed after that outcome.
+This backup is another option of the same strategy.
 There are three such events:
 
 - In [chapter 148](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/148.txt), each player loses
@@ -305,14 +311,20 @@ There are three such events:
 - In [chapter 229](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/229.txt), a player can attack a silversmith.
   A lucky player can rob the shop. An unlucky player loses all silver items
 
-The chance to win is calculated for each strategy.
-The best strategy is the one with the highest chance to win.
-When to eat provisions, when to drink the potion and when to use luck
-are not part of a strategy: these are still the best choices at each moment.
+### Personas
 
-As a player sticks to a strategy, its chance to win can be lower than that of a player
-that decides again at each place. For example, a player that is badly hurt by one monster
-cannot decide to skip the next one, when the strategy is to fight both.
+A persona is a collection of strategies: it has one option for each strategy.
+Hence, the number of personas is the product of the number of options per strategy.
+
+The chance to win is calculated for each persona.
+The best persona is the one with the highest chance to win.
+
+As a persona sticks to its strategies, its chance to win can be lower than that of a player
+that decides again at each place. For example, a persona that is badly hurt by one monster
+cannot decide to skip the next one, when its strategy is to fight both.
+Personas are used, as these help to draw conclusions:
+a persona can be described in a few words,
+where the best choice at each place depends on the exact situation.
 
 ### Use of an AI
 

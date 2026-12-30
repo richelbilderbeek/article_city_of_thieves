@@ -415,14 +415,14 @@ class TestRequirements(unittest.TestCase):
         self.assert_in(
             "docs/methods.md",
             "A strategy is a set of choices that are decided at the start of the game.",
-            "A strategy can include visiting events with randomness. For each outcome after which the strategy cannot be followed anymore, it has a backup strategy, that is decided at the start of the game too.",
+            "A strategy can include visiting events with randomness. For each outcome after which an option cannot be followed anymore, it has a backup strategy, that is decided at the start of the game too.",
         )
 
     def test_r6_21(self):
         """Tests R6.21: Strategies are mutually exclusive"""
         self.assert_in(
             "docs/methods.md",
-            "Strategies are mutually exclusive: a player picks exactly one of these and sticks to it.",
+            "The options of a strategy are mutually exclusive: a player picks exactly one of these and sticks to it.",
         )
 
     def test_r6_22(self):
@@ -432,6 +432,10 @@ class TestRequirements(unittest.TestCase):
             "each player loses either 1 gold or one random item. This event cannot be avoided",
         )
         self.assert_in("docs/simplified_tower.md", "**The skeleton key is lost**", "**The silver scorpion brooch is lost**")
+
+    def test_r6_23(self):
+        """Tests R6.23: A 'persona' is defined as a collection of strategies"""
+        self.assert_in("docs/methods.md", "A persona is a collection of strategies: it has one option for each strategy.")
 
     def test_r7_1(self):
         """Tests R7.1: The paper describes one statistical test per hypothesis, or why no test is needed"""
