@@ -781,12 +781,6 @@ class TestRequirements(unittest.TestCase):
             "Rscript figures/create_example_games_page.R",
         )
 
-    def test_r17_9(self):
-        """Tests R17.9: GitHub Actions runs that script on the example games, for each change of the code. It does not run it on the actual game before the first phase of the paper is finished"""
-        self.assert_in(".github/workflows/check_calculation.yaml", "./scripts/run_example_games.sh")
-        self.assert_in("scripts/run_example_games.sh", "example_games/*")
-        self.assert_in("calculation/src/main.rs", "n_chapters > MAX_CHAPTERS_OF_EXAMPLE_GAME && !IS_PAPER_READY")
-
     def test_r17_10(self):
         """Tests R17.10: Carralif's sword adds 2 to the skill score of the player and an ordinary sword adds 1. Replacing Carralif's sword by an ordinary one reduces the skill score by 1 (chapter 126 of the book). Fighting without a sword reduces the attack strength by 2 (chapter 152 of the book)"""
         self.assert_in("calculation/src/situation.rs", "(CARRALIFS_SWORD, 2),", "(ORDINARY_SWORD, 1),")

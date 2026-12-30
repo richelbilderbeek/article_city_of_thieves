@@ -12,6 +12,27 @@ after having seen the data.
 In that phase, the introduction, hypotheses and methods do not change,
 except for deviations that are described as such.
 
+## Disabled parts
+
+Some parts of these methods are disabled until further notice:
+the author will first decide what needs to be calculated,
+as he finds the current calculation too brute force.
+Until then, no chances to win are calculated and no games are simulated.
+Table D1 shows which parts are disabled:
+
+Part                                                       |Status
+-----------------------------------------------------------|--------------------------------------------
+[Approach](#approach), including the calculation           |Disabled
+[Example games](#example-games)                            |Disabled, the results so far are kept
+[Test games](#test-games)                                  |Disabled, the results so far are kept
+[Simplifying the problem](#simplifying-the-problem)        |In use, except for calculating chances to win
+[Measurements](#measurements) and [Inference](#inference)  |Not used yet
+[Controls](#controls), including the simulation            |Disabled
+[Software](#software)                                      |Disabled
+[Stopping rule](#stopping-rule)                            |Disabled
+
+> Table D1: the parts of the methods that are disabled until further notice
+
 ## Book to digital conversion
 
 To allow the game to be solved by a computer, it has been converted
@@ -19,6 +40,8 @@ to a computer game. To get a global overview of the complexity
 of the game, it has been converted into a directional graph.
 
 ## Approach
+
+> Disabled until further notice, see [Disabled parts](#disabled-parts)
 
 To conclude how to play the game optimally,
 I calculate the chance to win the game exactly,
@@ -112,6 +135,8 @@ This value is picked, as it is far smaller than
 any difference that matters to a player.
 
 ### Example games
+
+> Disabled until further notice, see [Disabled parts](#disabled-parts)
 
 The methods are tested on four example games, before these are used on
 the actual game. The example games are simple enough to reason about,
@@ -214,6 +239,8 @@ the fraction of games won matches the calculated chance to win
 for each of the 1188 characters of each example game.
 
 ### Test games
+
+> Disabled until further notice, see [Disabled parts](#disabled-parts)
 
 The example games do not use all rules of the actual game.
 These other rules are tested on four other made-up games,
@@ -445,6 +472,8 @@ initial dice rolls', is indeed 'able to get through fairly easily'.
 
 ## Controls
 
+> Disabled until further notice, see [Disabled parts](#disabled-parts)
+
 There are four controls:
 
  * Example games: the results are those of Tables E1 and E2
@@ -478,6 +507,8 @@ Instead, the error is fixed, everything is calculated again and
 the error is described in the article.
 
 ## Software
+
+> Disabled until further notice, see [Disabled parts](#disabled-parts)
 
 The calculation is done by a program written in Rust, version 1.100.1.
 This language is picked, as it is fast and safe,
@@ -533,7 +564,7 @@ where its results are those of Tables E1 and E2, and on the four test games.
 For the game with two fights, the chances to win of all 1188 characters
 were compared to those of the separate script, which differed by less than 10^-8.
 These tests, and those of the R scripts,
-are run by GitHub Actions for each change of the code.
+can be run by GitHub Actions, which only does so when started by hand.
 The results of the example games and test games, including the figures and tables,
 can be reproduced by running `scripts/run_example_games.sh`.
 
@@ -569,6 +600,8 @@ as long as this is done under the same license.
 This license does not cover the original book `[Livingstone, 1983]`.
 
 ## Stopping rule
+
+> Disabled until further notice, see [Disabled parts](#disabled-parts)
 
 The calculation is done when all situations have a chance to win.
 If the calculation takes more than 10 days of run-time,
