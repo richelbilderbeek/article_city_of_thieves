@@ -738,9 +738,37 @@ class TestRequirements(unittest.TestCase):
         for version in git("tag", "--list", "v*").splitlines():
             self.assertIn(f"## {version}", read("docs/changes.md").splitlines())
 
+    def test_r19_1(self):
+        """Tests R19.1: The calculation of the outcome of an encounter is done in Rust"""
+        self.assert_in("calculation/src/bin/calculate_outcome.rs", "fn calculate_outcome(")
+
     def test_r19_2(self):
         """Tests R19.2: The script has the path `./calculation/src/bin/calculate_outcome.rs`"""
         self.assertIn("calculation/src/bin/calculate_outcome.rs", git("ls-files").splitlines())
+
+    def test_r19_3(self):
+        """Tests R19.3: The script takes 3, 6 or 9 input arguments, to calculate the outcome state for 1, 2 or 3 monsters. The three arguments per monster have the same order and meaning as how a monster is described, i.e. its skill, condition and attack damage. For example, `4 5 2` is the first Death Hawk, which has skill 4, condition 5 and does 2 attack damage"""
+        self.assert_in("calculation/src/bin/calculate_outcome.rs", "[3, 6, 9].contains(", 'parse_monsters(&to_arguments("4 5 2")), Ok(vec![DEATH_HAWK])')
+
+    def test_r19_4(self):
+        """Tests R19.4: The script creates a file that is named after its input arguments, separated by underscores and with a `.csv` extension, e.g. `4_5_2.csv` for the first Death Hawk. The name of the monster is unimportant: other monsters with the same skill, condition and attack damage have the same outcome"""
+        self.assert_in("calculation/tests/calculate_outcome.rs", 'run(&["4", "5", "2"]', 'folder.join("4_5_2.csv")')
+
+    def test_r19_5(self):
+        """Tests R19.5: The output file has the columns `start_skill`, `start_condition`, `p`, `end_skill` and `end_condition`. The first two describe the status of the player at the start, where `p` is the chance to have the status of the last two at the end"""
+        for path in (ROOT / "calculation/results/encounters").glob("*.csv"):
+            header = path.read_text(encoding="utf-8").splitlines()[0]
+            self.assertEqual("start_skill,start_condition,p,end_skill,end_condition", header)
+
+    def test_r19_6(self):
+        """Tests R19.6: The script is tested with a code coverage of 100%"""
+        self.assert_in(".github/workflows/check_outcome.yaml", "--fail-under-lines 100 --fail-under-functions 100")
+
+    def test_r19_7(self):
+        """Tests R19.7: The results of the script are shown in a figure that visualizes all information"""
+        for path in (ROOT / "calculation/results/encounters").glob("*.csv"):
+            self.assert_in("docs/supplementary_materials.md", f"](encounters/{path.stem}.png)")
+            self.assertTrue((ROOT / f"docs/encounters/{path.stem}.png").exists())
 
 
 if __name__ == "__main__":
