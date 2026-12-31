@@ -226,7 +226,7 @@ Each of these chance events has an outcome that can be numerically solved.
 For example, for the event at chapter 217, this is the outcome:
 
 ```text
-skill_start, condition_start, luck_start, chance, skill_end, condition_end, luck_end
+start_skill,start_condition,start_luck,p,end_skill,end_condition,end_luck
 [Entries here]
 ```
 

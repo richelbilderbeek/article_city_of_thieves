@@ -738,6 +738,10 @@ class TestRequirements(unittest.TestCase):
         for version in git("tag", "--list", "v*").splitlines():
             self.assertIn(f"## {version}", read("docs/changes.md").splitlines())
 
+    def test_r19_2(self):
+        """Tests R19.2: The script has the path `./calculation/src/bin/calculate_outcome.rs`"""
+        self.assertIn("calculation/src/bin/calculate_outcome.rs", git("ls-files").splitlines())
+
 
 if __name__ == "__main__":
     unittest.main()
