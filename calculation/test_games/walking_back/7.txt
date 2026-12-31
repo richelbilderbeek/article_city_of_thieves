@@ -1,4 +1,0 @@
-You touch the painting. @
-test_your_luck
-no_luck It falls on you @ change condition -2 goto 4
-luck It gives you a tattoo @ goto 8

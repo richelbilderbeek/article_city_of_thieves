@@ -1,3 +1,0 @@
-You walk down Key Street. @
-normal
-goto 10

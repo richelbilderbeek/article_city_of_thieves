@@ -1,4 +1,0 @@
-Do you have everything? @
-normal
-option Yes @ if has all_needed_to_slay_zanbar_bone goto 13
-option No @ ifnot all_needed_to_slay_zanbar_bone goto 14

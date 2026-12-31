@@ -1,3 +1,0 @@
-You walk down Market Street. @
-normal
-goto 400

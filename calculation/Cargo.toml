@@ -3,10 +3,9 @@ name = "calculation"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0"
-description = "Calculates the chance to win the text adventure City of Thieves, when played optimally"
+description = "Calculates the chances in the text adventure City of Thieves"
 repository = "https://github.com/richelbilderbeek/article_city_of_thieves"
 publish = false
-default-run = "calculation"
 
 [profile.release]
 debug-assertions = true

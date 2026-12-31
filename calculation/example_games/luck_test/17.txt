@@ -1,3 +1,0 @@
-You walk down Clock Street. @
-normal
-goto 2

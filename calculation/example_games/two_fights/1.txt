@@ -1,3 +1,0 @@
-You enter the city. @
-normal
-goto 74

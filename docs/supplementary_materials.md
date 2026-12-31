@@ -12,7 +12,7 @@ AI agents are used:
 - To point out inconsistencies in the text and, after asking the author, to make the text consistent
 - To add small clarifications, after asking the author
 - To search for earlier work and for sources of claims, upon request of the author
-- To suggest the calculation and the example games described in the methods,
+- To suggest the calculation and the example games of an earlier version of the methods,
   which were accepted by the author
 - To write and test the program that does the calculation,
   and the scripts that create the figures and tables, upon request of the author
@@ -27,10 +27,6 @@ All data are public:
 
 - The chapters of the actual game are in the folder `Files` of
   the computer game, version 1.11 `[Bilderbeek, 2026]`
-- The chapters of the example games and the test games are in the folders
-  `calculation/example_games` and `calculation/test_games`
-- The results of the example games and the test games are in the folder
-  `calculation/results`, as comma-separated files
 - The outcomes of the encounters are in the folder
   `calculation/results/encounters`, as comma-separated files
 - The results of the actual game will be in the folder
@@ -119,3 +115,37 @@ These results are created by
 [`calculate_outcome.rs`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/src/bin/calculate_outcome.rs)
 and are in the file
 [`9_9_2_10_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/9_9_2_10_7_2.csv).
+
+## Appendix B: outcome of the fight of the best player against the mummy
+
+Figure B1 shows the outcome of the fight against the mummy, at chapter 425,
+for a player with the maximum initial statistics:
+a skill of 12, i.e. 9 from the best dice roll and 3 from the initial sword and shield,
+and a condition of 24.
+The mummy has a skill of 7, a condition of 12 and does 2 damage.
+
+![The outcome of the fight of the best player against the mummy](encounters/7_12_2_for_12_24.png)
+
+> Figure B1: the chance of each condition at the end of the fight against the mummy,
+> for a player that starts with a skill of 12 and a condition of 24.
+> 'Lost' means that the player has a condition of 0
+
+Each bar is one way in which the fight can end, hence all bars together are 100%.
+The bar at the right is a player that is never hit:
+this happens in 70.6% of the fights.
+Each bar further to the left is a player that is hit once more.
+As the mummy does 2 damage per hit, only even values are possible.
+For example, the player is hit exactly once in 23.9% of the fights
+and then has a condition of 22.
+
+The player nearly always wins: the chance to lose is around 1 in 200 billion.
+This is because the skill of the player is 5 higher than that of the mummy.
+To win, the player must hit the mummy 6 times, as each hit costs the mummy 2 condition.
+To lose, the player must be hit 12 times before that.
+
+A player with better equipment has an even higher skill.
+With a skill of 19, the highest that is possible, the player is never hit by the mummy.
+
+These results are in the file
+[`7_12_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_12_2.csv),
+which has the results for all other players too.

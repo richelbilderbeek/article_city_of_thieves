@@ -1,4 +1,0 @@
-You have a tattoo now. @
-normal
-change add tattoo
-goto 4

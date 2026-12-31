@@ -1,4 +1,0 @@
-Another troll attacks you. @
-fight
-monster second_troll 8 10 2
-goto 400

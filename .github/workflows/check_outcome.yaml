@@ -1,4 +1,5 @@
-# Checks the script that calculates the outcome of an encounter, which takes a few minutes
+# Checks the script that calculates the outcome of an encounter, and its figures.
+# This takes a few minutes
 name: Check outcome
 
 on:
@@ -14,6 +15,7 @@ on:
       - 'calculation/results/encounters/**'
       - 'calculation/Cargo.*'
       - 'calculation/rust-toolchain.toml'
+      - 'figures/**'
   pull_request:
     paths: *paths
 
@@ -57,3 +59,9 @@ jobs:
             cargo run --release --locked --quiet --bin calculate_outcome -- $arguments
           done
           git diff --exit-code .
+      - name: Test the creation of figures
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-ggplot2 r-cran-testthat
+          Rscript figures/test_functions.R

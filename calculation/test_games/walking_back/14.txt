@@ -1,4 +1,0 @@
-The skeleton is strong. @
-fight
-monster strong_skeleton 13 14 2
-goto 400

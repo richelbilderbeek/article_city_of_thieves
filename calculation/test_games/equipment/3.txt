@@ -1,5 +1,0 @@
-An old man takes your sword and gives you another one. @
-normal
-change remove carralifs_sword
-change add ordinary_sword
-goto 4

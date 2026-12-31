@@ -1,3 +1,0 @@
-You can rest here. @
-normal
-goto 12

@@ -1,4 +1,0 @@
-You see a mummy. @
-normal
-change add seen_mummy
-goto 5

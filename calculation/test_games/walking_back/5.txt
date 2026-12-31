@@ -1,4 +1,0 @@
-The mummy attacks you. @
-fight
-monster mummy 9 8 2
-goto 6

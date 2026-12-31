@@ -70,27 +70,6 @@ fn calculate_round_chances(difference: i32) -> RoundChances {
     }
 }
 
-/// The chances to win and lose a round of the dice game.
-/// The player and three dwarves each throw two dice. The player wins with the highest sum,
-/// loses if anyone has a higher sum, and nothing happens otherwise.
-pub fn dice_game_chances() -> (f64, f64) {
-    static CHANCES: LazyLock<(f64, f64)> = LazyLock::new(|| {
-        let mut win = 0.0;
-        let mut no_loss = 0.0;
-        for sum in 2..=12 {
-            let chance = f64::from(count_ways_to_throw(sum)) / 36.0;
-            win += chance * chance_to_throw_at_most(sum - 1).powi(3);
-            no_loss += chance * chance_to_throw_at_most(sum).powi(3);
-        }
-        (win, 1.0 - no_loss)
-    });
-    *CHANCES
-}
-
-/// The chance to win the ball game. The player and a man throw a ball to each other,
-/// where each drops the ball with a chance of 1/6 and the player is the first to catch.
-pub const CHANCE_TO_WIN_BALL_GAME: f64 = 5.0 / 11.0;
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -121,38 +100,5 @@ mod tests {
         assert_eq!(round_chances(20, 9).hit, 1.0);
         assert_eq!(round_chances(9, 20).be_hit, 1.0);
         assert!(round_chances(19, 9).hit < 1.0);
-    }
-
-    #[test]
-    fn the_ball_game_is_won_if_the_man_is_the_first_to_drop_the_ball() {
-        // The player catches, then the man drops, or both catch and it starts again
-        let p = CHANCE_TO_WIN_BALL_GAME;
-        assert!((p - (5.0 / 6.0 * 1.0 / 6.0 + 25.0 / 36.0 * p)).abs() < 1e-12);
-    }
-
-    #[test]
-    fn the_dice_game_matches_a_count_of_all_outcomes() {
-        let mut n_win = 0_u64;
-        let mut n_lose = 0_u64;
-        let ways = |sum: i32| u64::from(count_ways_to_throw(sum));
-        for player in 2..=12 {
-            for a in 2..=12 {
-                for b in 2..=12 {
-                    for c in 2..=12 {
-                        let n = ways(player) * ways(a) * ways(b) * ways(c);
-                        let highest = a.max(b).max(c);
-                        if player > highest {
-                            n_win += n;
-                        } else if player < highest {
-                            n_lose += n;
-                        }
-                    }
-                }
-            }
-        }
-        let n = 36_f64.powi(4);
-        let (win, lose) = dice_game_chances();
-        assert!((win - n_win as f64 / n).abs() < 1e-12);
-        assert!((lose - n_lose as f64 / n).abs() < 1e-12);
     }
 }

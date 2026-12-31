@@ -64,7 +64,7 @@ The condition, skill and luck are still at their initial values
 and the potion has not been used yet.
 The player has all the items that its persona (see step 3) has pursued.
 The amount of gold is irrelevant, as gold is not used anymore from chapter 201.
-The number of provisions is [to be decided by the author].
+The player has 10 provisions, which is the number at the start of the game.
 
 With this subset, `H_1` and `H_2` can be tested.
 `H_3` cannot, as the three streets come before chapter 201:

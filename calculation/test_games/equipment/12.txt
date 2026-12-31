@@ -1,6 +1,0 @@
-You find a cursed shield and lose your bag. @
-normal
-change remove all_provisions
-change remove all_gold
-change add shield_with_tower_crest
-goto 13

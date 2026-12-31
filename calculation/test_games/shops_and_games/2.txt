@@ -1,3 +1,0 @@
-A ball game. @
-play_ball
-goto 3

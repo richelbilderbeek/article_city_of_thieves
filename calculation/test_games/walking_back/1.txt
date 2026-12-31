@@ -1,5 +1,0 @@
-You fall into a tower. @
-normal
-change condition -6
-change luck -1
-goto 2

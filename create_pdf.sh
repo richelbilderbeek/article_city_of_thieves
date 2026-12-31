@@ -19,7 +19,6 @@ pandoc \
   acknowledgements.md \
   references.md \
   supplementary_materials.md \
-  example_games_results.md \
   methods_step_2_details.md \
   simplified_tower.md \
   solution.md \

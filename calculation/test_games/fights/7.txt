@@ -1,5 +1,0 @@
-A dragon awaits you. @
-fight
-monster dragon 6 6 2+fire
-max_rounds 5 8
-goto 400

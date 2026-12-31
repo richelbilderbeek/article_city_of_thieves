@@ -1,8 +1,0 @@
-Guards want a present. @
-normal
-option Give a luck potion @ if luck_potion change remove luck_potion goto 8
-option Give a stamina potion @ if stamina_potion change remove stamina_potion goto 8
-option Give a dexterity potion @ if dexterity_potion change remove dexterity_potion goto 8
-option Give a magic helmet @ if has magic_helmet change remove magic_helmet goto 8
-option Give two provisions @ if provisions 2 change provisions -2 goto 8
-option Give nothing @ goto 9
