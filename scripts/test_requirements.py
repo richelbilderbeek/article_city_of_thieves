@@ -312,7 +312,7 @@ class TestRequirements(unittest.TestCase):
         """Tests R6.5: The paper describes why its approach is used"""
         self.assert_in(
             "docs/methods.md",
-            "chapters makes it easier for a human to verify the results.",
+            "makes it easier for a human to verify the results.",
         )
         self.assert_in(
             "docs/methods.md",
@@ -599,6 +599,15 @@ class TestRequirements(unittest.TestCase):
         pages = [str(path) for path in (ROOT / "docs").glob("*.md")]
         result = subprocess.run(["codespell", *pages], capture_output=True, text=True, check=False)
         self.assertEqual("", result.stdout + result.stderr)
+
+    def test_r14_3(self):
+        """Tests R14.3: The supplementary materials contain the details that are not needed to follow the paper, and are referred to in the text"""
+        self.assert_in(
+            "docs/methods.md",
+            "[Appendix A](supplementary_materials.md#appendix-a-",
+            "(see the [supplementary materials](supplementary_materials.md#example-game-with-two-fights))",
+        )
+        self.assert_in("docs/supplementary_materials.md", "Appendix A: outcome of the fight against the two moon dogs")
 
     def test_r15_1(self):
         """Tests R15.1: The paper is transparent in its AI usage"""
