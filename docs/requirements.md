@@ -36,7 +36,7 @@ The requirements of these requirements.
 | R2.1 | The paper has a title that describes its topic | Done | 1: ['City of Thieves solved'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/README.md?plain=1#L1) |
 | R2.2 | The paper lists its authors, with their affiliations | Done | 1: ['Richèl J.C. Bilderbeek'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/16c107fd0a1495004e862f00fca06ab7de5bf7d8/docs/README.md?plain=1#L3)<br>2: ['Affiliation: NBIS (National Bioinformatics Infrastructure Sweden)'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/16c107fd0a1495004e862f00fca06ab7de5bf7d8/docs/README.md?plain=1#L5) |
 | R2.3 | The paper mentions the corresponding author, with contact details | Done | 1: ['Corresponding author: Richèl J.C. Bilderbeek, <richel.bilderbeek@nbis.se>'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/16c107fd0a1495004e862f00fca06ab7de5bf7d8/docs/README.md?plain=1#L7) |
-| R2.4 | The paper has keywords | Done | 1: ['Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy, text adventure'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/54d9615ba1f7ad49c09fdc5c169d5f6fa48661a6/docs/README.md?plain=1#L25-L26) |
+| R2.4 | The paper has keywords | Done | 1: ['Keywords: City of Thieves, gamebook, optimal strategy, persona, text adventure'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e9981d3b2c76e1f1e385dd5d663212149a61156d/docs/README.md?plain=1#L31-L32) |
 
 ## 3. Abstract
 
@@ -44,7 +44,7 @@ The requirements of these requirements.
 |----|-------------|--------|-------|
 | R3.1 | The abstract introduces the topic | Done | 1: ['City of Thieves is a text adventure in the form of a book.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/README.md?plain=1#L9) |
 | R3.2 | The abstract describes the problem, i.e. what is unknown | Done | 1: ['The optimal strategy to beat this game is unknown'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/README.md?plain=1#L11) |
-| R3.3 | The abstract describes the method in one or two sentences | Done | 1: ['For each of the 1188 possible characters, the chance to win the game when making the best choices is calculated exactly, using dynamic programming.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e22d54dcd16938fd32af28ffe576fd0208b02461/docs/README.md?plain=1#L19-L20) |
+| R3.3 | The abstract describes the method in one or two sentences | Done | 1: ['For each persona and each of the 1188 possible characters, the chance to win the game is calculated exactly, by combining the chances of each outcome of each encounter.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e9981d3b2c76e1f1e385dd5d663212149a61156d/docs/README.md?plain=1#L22-L24) |
 | R3.4 | The abstract describes the main result | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14). Missing: the main result, there is only a placeholder. The rejection of `H_1` is described already |
 | R3.5 | The abstract describes the relevance of the main result | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 | R3.6 | The abstract can be understood without reading the rest of the paper | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
