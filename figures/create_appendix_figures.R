@@ -34,14 +34,16 @@ ggsave(
   width = 9, height = 9, dpi = 100
 )
 
-# The orc, giant snake, wolf, pygmy, ape man and cave troll
-random_monsters <- c("3_3_2", "4_6_2", "5_5_2", "4_4_2", "7_6_2", "8_7_2")
-other_monsters <- c(
-  "7_12_2", "9_9_2", "10_7_2", "4_5_2", "5_4_2", "6_6_2", "6_7_2", "7_7_2"
+# Two moon dogs, mummy, two death hawks, two zombies and three skeletons
+encounters <- c(
+  "9_9_2_10_7_2", "7_12_2", "4_5_2_5_4_2", "6_6_2_6_7_2", "7_7_2_7_7_2_7_7_2"
 )
-for (name in c(random_monsters, other_monsters)) {
+for (name in encounters) {
   save_figure_of_best_player(read_outcome(name), name)
 }
+
+# The orc, giant snake, wolf, pygmy, ape man and cave troll
+random_monsters <- c("3_3_2", "4_6_2", "5_5_2", "4_4_2", "7_6_2", "8_7_2")
 save_figure_of_best_player(
   average_outcomes(lapply(random_monsters, read_outcome)), "chapter_431"
 )

@@ -116,6 +116,28 @@ These results are created by
 and are in the file
 [`9_9_2_10_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/9_9_2_10_7_2.csv).
 
+Figure A2 shows this outcome for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
+i.e. with a skill of 12 and a condition of 24.
+
+![The outcome of the fight of the best player against the two moon dogs](encounters/9_9_2_10_7_2_for_12_24.png)
+
+> Figure A2: the chance of each condition at the end of the fight against the two moon dogs,
+> for a player that starts with a skill of 12 and a condition of 24.
+> 'Lost' means that the player has a condition of 0
+
+These monsters are fought one by one, in the same chapter.
+The player cannot eat or drink a potion between these fights,
+hence this is one encounter.
+The first moon dog has a skill of 9 and a condition of 9,
+the second has a skill of 10 and a condition of 7. Both do 2 damage.
+
+The player is never hit in 11.3% of the fights, which is the bar at the right.
+The player is hit exactly once in 21.8% of the fights and then has a condition of 22.
+The most likely outcome is a condition of 20, which happens in 23.4% of the fights.
+The chance to lose is around 1 in 3,700.
+To win, the player must hit the moon dogs 9 times in total,
+where the player only loses when being hit 12 times before that.
+
 ## Appendix B: outcome of the fight of the best player against the mummy
 
 Figure B1 shows the outcome of the fight against the mummy, at chapter 425,
@@ -150,13 +172,13 @@ These results are in the file
 [`7_12_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_12_2.csv),
 which has the results for all other players too.
 
-## Appendix C: outcome of the random encounter of the best player
+## Appendix C: outcome of the random encounter
 
 Figure C1 shows the outcome of the fight against the random monster,
 at [chapter 431](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/431.txt),
 for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
-There is one monster, which is an orc, a giant snake, a wolf, a pygmy, an ape man or a cave troll.
+There is one monster, which is picked at random from the six of Table C1.
 Each of these is equally likely.
 
 ![The outcome of the random encounter of the best player](encounters/chapter_431_for_12_24.png)
@@ -165,324 +187,107 @@ Each of these is equally likely.
 > for a player that starts with a skill of 12 and a condition of 24.
 > 'Lost' means that the player has a condition of 0
 
-Each bar is the average of that bar in the figures of the six monsters,
-which are Figures D1, E1, F1, G1, H1 and J1.
-On average, the player is never hit in 90.5% of the fights
+Each bar is the average over the six monsters.
+The player is never hit in 90.5% of the fights
 and is hit exactly once in 7.7% of the fights.
 The chance to lose is around 1 in 12 billion.
-The cave troll is the most dangerous of the six:
-the player is hit by it in 35.4% of the fights, where this is only 0.2% for the orc.
+Table C1 shows how this differs per monster:
 
-## Appendix D: outcome of the fight of the best player against an orc
+Monster    |Skill|Condition|Damage|Chance to never be hit
+-----------|-----|---------|------|----------------------
+Orc        |3    |3        |2     |99.8%
+Giant snake|4    |6        |2     |98.8%
+Wolf       |5    |5        |2     |96.5%
+Pygmy      |4    |4        |2     |99.2%
+Ape man    |7    |6        |2     |84.0%
+Cave troll |8    |7        |2     |64.6%
 
-Figure D1 shows the outcome of the fight against an orc, at [chapter 431](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/431.txt),
+> Table C1: the monsters of the random encounter,
+> with the chance that the player of Figure C1 is never hit by that monster
+
+These results, and those for all other players, are in one file per monster in the folder
+[`calculation/results/encounters`](https://github.com/richelbilderbeek/article_city_of_thieves/tree/main/calculation/results/encounters),
+such as `8_7_2.csv` for the cave troll.
+
+## Appendix D: outcome of the fight against the two death hawks
+
+Figure D1 shows the outcome of the fight against the two death hawks,
+at [chapter 207](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/207.txt),
 for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
-The orc has a skill of 3, a condition of 3 and does 2 damage.
-It is one of the six monsters of the random encounter of Figure C1.
 
-![The outcome of the fight of the best player against an orc](encounters/3_3_2_for_12_24.png)
+![The outcome of the fight of the best player against the two death hawks](encounters/4_5_2_5_4_2_for_12_24.png)
 
-> Figure D1: the chance of each condition at the end of the fight against an orc,
+> Figure D1: the chance of each condition at the end of the fight against the two death hawks,
 > for a player that starts with a skill of 12 and a condition of 24.
 > 'Lost' means that the player has a condition of 0
 
-The player is never hit in 99.8% of the fights, which is the bar at the right.
-The player is hit exactly once in 0.2% of the fights and then has a condition of 22.
-The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 9 higher than that of the orc.
-To win, the player must hit the orc 2 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`3_3_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/3_3_2.csv).
-
-## Appendix E: outcome of the fight of the best player against a giant snake
-
-Figure E1 shows the outcome of the fight against a giant snake, at [chapter 431](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/431.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The giant snake has a skill of 4, a condition of 6 and does 2 damage.
-It is one of the six monsters of the random encounter of Figure C1.
-
-![The outcome of the fight of the best player against a giant snake](encounters/4_6_2_for_12_24.png)
-
-> Figure E1: the chance of each condition at the end of the fight against a giant snake,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 98.8% of the fights, which is the bar at the right.
-The player is hit exactly once in 1.2% of the fights and then has a condition of 22.
-The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 8 higher than that of the giant snake.
-To win, the player must hit the giant snake 3 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`4_6_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/4_6_2.csv).
-
-## Appendix F: outcome of the fight of the best player against a wolf
-
-Figure F1 shows the outcome of the fight against a wolf, at [chapter 431](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/431.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The wolf has a skill of 5, a condition of 5 and does 2 damage.
-It is one of the six monsters of the random encounter of Figure C1.
-
-![The outcome of the fight of the best player against a wolf](encounters/5_5_2_for_12_24.png)
-
-> Figure F1: the chance of each condition at the end of the fight against a wolf,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
+These monsters are fought one by one, in the same chapter.
+The player cannot eat or drink a potion between these fights,
+hence this is one encounter.
+The first death hawk has a skill of 4 and a condition of 5,
+the second has a skill of 5 and a condition of 4. Both do 2 damage.
 
 The player is never hit in 96.5% of the fights, which is the bar at the right.
 The player is hit exactly once in 3.4% of the fights and then has a condition of 22.
 The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 7 higher than that of the wolf.
-To win, the player must hit the wolf 3 times,
+To win, the player must hit the death hawks 5 times in total,
 where the player only loses when being hit 12 times before that.
 
 These results, and those for all other players, are in the file
-[`5_5_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/5_5_2.csv).
+[`4_5_2_5_4_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/4_5_2_5_4_2.csv).
 
-## Appendix G: outcome of the fight of the best player against a pygmy
+## Appendix E: outcome of the fight against the two zombies
 
-Figure G1 shows the outcome of the fight against a pygmy, at [chapter 431](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/431.txt),
+Figure E1 shows the outcome of the fight against the two zombies,
+at [chapter 361](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/361.txt),
 for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
-The pygmy has a skill of 4, a condition of 4 and does 2 damage.
-It is one of the six monsters of the random encounter of Figure C1.
 
-![The outcome of the fight of the best player against a pygmy](encounters/4_4_2_for_12_24.png)
+![The outcome of the fight of the best player against the two zombies](encounters/6_6_2_6_7_2_for_12_24.png)
 
-> Figure G1: the chance of each condition at the end of the fight against a pygmy,
+> Figure E1: the chance of each condition at the end of the fight against the two zombies,
 > for a player that starts with a skill of 12 and a condition of 24.
 > 'Lost' means that the player has a condition of 0
 
-The player is never hit in 99.2% of the fights, which is the bar at the right.
-The player is hit exactly once in 0.8% of the fights and then has a condition of 22.
+These monsters are fought one by one, in the same chapter.
+The player cannot eat or drink a potion between these fights,
+hence this is one encounter.
+The first zombie has a skill of 6 and a condition of 6,
+the second has a skill of 6 and a condition of 7. Both do 2 damage.
+
+The player is never hit in 82.1% of the fights, which is the bar at the right.
+The player is hit exactly once in 16.0% of the fights and then has a condition of 22.
 The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 8 higher than that of the pygmy.
-To win, the player must hit the pygmy 2 times,
+To win, the player must hit the zombies 7 times in total,
 where the player only loses when being hit 12 times before that.
 
 These results, and those for all other players, are in the file
-[`4_4_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/4_4_2.csv).
+[`6_6_2_6_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/6_6_2_6_7_2.csv).
 
-## Appendix H: outcome of the fight of the best player against an ape man
+## Appendix F: outcome of the fight against the three skeletons
 
-Figure H1 shows the outcome of the fight against an ape man, at [chapter 431](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/431.txt),
+Figure F1 shows the outcome of the fight against the three skeletons,
+at [chapter 385](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/385.txt),
 for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
-The ape man has a skill of 7, a condition of 6 and does 2 damage.
-It is one of the six monsters of the random encounter of Figure C1.
 
-![The outcome of the fight of the best player against an ape man](encounters/7_6_2_for_12_24.png)
+![The outcome of the fight of the best player against the three skeletons](encounters/7_7_2_7_7_2_7_7_2_for_12_24.png)
 
-> Figure H1: the chance of each condition at the end of the fight against an ape man,
+> Figure F1: the chance of each condition at the end of the fight against the three skeletons,
 > for a player that starts with a skill of 12 and a condition of 24.
 > 'Lost' means that the player has a condition of 0
 
-The player is never hit in 84.0% of the fights, which is the bar at the right.
-The player is hit exactly once in 14.2% of the fights and then has a condition of 22.
-The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 5 higher than that of the ape man.
-To win, the player must hit the ape man 3 times,
+These monsters are fought one by one, in the same chapter.
+The player cannot eat or drink a potion between these fights,
+hence this is one encounter.
+Each skeleton has a skill of 7, a condition of 7 and does 2 damage.
+
+The player is never hit in 49.8% of the fights, which is the bar at the right.
+The player is hit exactly once in 33.7% of the fights and then has a condition of 22.
+The chance to lose is around 1 in 1.3 billion.
+To win, the player must hit the skeletons 12 times in total,
 where the player only loses when being hit 12 times before that.
 
 These results, and those for all other players, are in the file
-[`7_6_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_6_2.csv).
-
-## Appendix J: outcome of the fight of the best player against a cave troll
-
-Figure J1 shows the outcome of the fight against a cave troll, at [chapter 431](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/431.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The cave troll has a skill of 8, a condition of 7 and does 2 damage.
-It is one of the six monsters of the random encounter of Figure C1.
-
-![The outcome of the fight of the best player against a cave troll](encounters/8_7_2_for_12_24.png)
-
-> Figure J1: the chance of each condition at the end of the fight against a cave troll,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 64.6% of the fights, which is the bar at the right.
-The player is hit exactly once in 26.8% of the fights and then has a condition of 22.
-The chance to lose is around 1 in 1.9 billion.
-The skill of the player is 4 higher than that of the cave troll.
-To win, the player must hit the cave troll 4 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`8_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/8_7_2.csv).
-
-## Appendix K: outcome of the fight of the best player against the first moon dog
-
-Figure K1 shows the outcome of the fight against the first moon dog, at [chapter 217](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/217.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The first moon dog has a skill of 9, a condition of 9 and does 2 damage.
-
-![The outcome of the fight of the best player against the first moon dog](encounters/9_9_2_for_12_24.png)
-
-> Figure K1: the chance of each condition at the end of the fight against the first moon dog,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 38.7% of the fights, which is the bar at the right.
-The player is hit exactly once in 33.5% of the fights and then has a condition of 22.
-The chance to lose is around 1 in 1.5 million.
-The skill of the player is 3 higher than that of the first moon dog.
-To win, the player must hit the first moon dog 5 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`9_9_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/9_9_2.csv).
-
-## Appendix L: outcome of the fight of the best player against the second moon dog
-
-Figure L1 shows the outcome of the fight against the second moon dog, at [chapter 217](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/217.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The second moon dog has a skill of 10, a condition of 7 and does 2 damage.
-This monster is fought directly after the first moon dog.
-To compare the monsters, the figure shows a player that has not been hurt by that first one.
-
-![The outcome of the fight of the best player against the second moon dog](encounters/10_7_2_for_12_24.png)
-
-> Figure L1: the chance of each condition at the end of the fight against the second moon dog,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 29.2% of the fights, which is the bar at the right.
-The player is hit exactly once in 30.9% of the fights and then has a condition of 22.
-Hence, being hit once is more likely than not being hit at all.
-The chance to lose is around 1 in 43,000.
-The skill of the player is 2 higher than that of the second moon dog.
-To win, the player must hit the second moon dog 4 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`10_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/10_7_2.csv).
-
-## Appendix M: outcome of the fight of the best player against the first death hawk
-
-Figure M1 shows the outcome of the fight against the first death hawk, at [chapter 207](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/207.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The first death hawk has a skill of 4, a condition of 5 and does 2 damage.
-
-![The outcome of the fight of the best player against the first death hawk](encounters/4_5_2_for_12_24.png)
-
-> Figure M1: the chance of each condition at the end of the fight against the first death hawk,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 98.8% of the fights, which is the bar at the right.
-The player is hit exactly once in 1.2% of the fights and then has a condition of 22.
-The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 8 higher than that of the first death hawk.
-To win, the player must hit the first death hawk 3 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`4_5_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/4_5_2.csv).
-
-## Appendix N: outcome of the fight of the best player against the second death hawk
-
-Figure N1 shows the outcome of the fight against the second death hawk, at [chapter 207](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/207.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The second death hawk has a skill of 5, a condition of 4 and does 2 damage.
-This monster is fought directly after the first death hawk.
-To compare the monsters, the figure shows a player that has not been hurt by that first one.
-
-![The outcome of the fight of the best player against the second death hawk](encounters/5_4_2_for_12_24.png)
-
-> Figure N1: the chance of each condition at the end of the fight against the second death hawk,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 97.7% of the fights, which is the bar at the right.
-The player is hit exactly once in 2.3% of the fights and then has a condition of 22.
-The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 7 higher than that of the second death hawk.
-To win, the player must hit the second death hawk 2 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`5_4_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/5_4_2.csv).
-
-## Appendix O: outcome of the fight of the best player against the first zombie
-
-Figure O1 shows the outcome of the fight against the first zombie, at [chapter 361](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/361.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The first zombie has a skill of 6, a condition of 6 and does 2 damage.
-
-![The outcome of the fight of the best player against the first zombie](encounters/6_6_2_for_12_24.png)
-
-> Figure O1: the chance of each condition at the end of the fight against the first zombie,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 91.9% of the fights, which is the bar at the right.
-The player is hit exactly once in 7.7% of the fights and then has a condition of 22.
-The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 6 higher than that of the first zombie.
-To win, the player must hit the first zombie 3 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`6_6_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/6_6_2.csv).
-
-## Appendix P: outcome of the fight of the best player against the second zombie
-
-Figure P1 shows the outcome of the fight against the second zombie, at [chapter 361](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/361.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The second zombie has a skill of 6, a condition of 7 and does 2 damage.
-This monster is fought directly after the first zombie.
-To compare the monsters, the figure shows a player that has not been hurt by that first one.
-
-![The outcome of the fight of the best player against the second zombie](encounters/6_7_2_for_12_24.png)
-
-> Figure P1: the chance of each condition at the end of the fight against the second zombie,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 89.4% of the fights, which is the bar at the right.
-The player is hit exactly once in 9.9% of the fights and then has a condition of 22.
-The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 6 higher than that of the second zombie.
-To win, the player must hit the second zombie 4 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`6_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/6_7_2.csv).
-
-## Appendix Q: outcome of the fight of the best player against a skeleton
-
-Figure Q1 shows the outcome of the fight against a skeleton, at [chapter 385](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/385.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
-i.e. with a skill of 12 and a condition of 24.
-The skeleton has a skill of 7, a condition of 7 and does 2 damage.
-There are three of these skeletons, with the same statistics, that are fought one by one.
-The figure shows the fight against one of these, when the player has not been hurt yet.
-
-![The outcome of the fight of the best player against a skeleton](encounters/7_7_2_for_12_24.png)
-
-> Figure Q1: the chance of each condition at the end of the fight against a skeleton,
-> for a player that starts with a skill of 12 and a condition of 24.
-> 'Lost' means that the player has a condition of 0
-
-The player is never hit in 79.3% of the fights, which is the bar at the right.
-The player is hit exactly once in 17.9% of the fights and then has a condition of 22.
-The chance to lose is less than 1 in 1,000 billion.
-The skill of the player is 5 higher than that of the skeleton.
-To win, the player must hit the skeleton 4 times,
-where the player only loses when being hit 12 times before that.
-
-These results, and those for all other players, are in the file
-[`7_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_7_2.csv).
+[`7_7_2_7_7_2_7_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv).
