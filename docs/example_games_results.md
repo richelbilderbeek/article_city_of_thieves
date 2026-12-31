@@ -3,7 +3,7 @@
 <!-- Do not edit: created by figures/create_example_games_page.R -->
 
 These are the results of the four example games,
-which are described in [the methods](methods.md#example-games).
+which are described in [an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#example-games).
 These are shown in the same way as the results of the actual game.
 
 ## No danger
@@ -147,7 +147,7 @@ Market Street|0%|Rejected
 The computer game has played these example games,
 using the choices that were calculated to be the best.
 Table E3 compares the fraction of games won to the calculated chance to win,
-as described in [the methods](methods.md#controls).
+as described in [an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#controls).
 A character differs if its p value is below 0.0000084.
 
 Game|Games per character|Biggest difference|Lowest p value|Characters that differ|Verdict
@@ -165,7 +165,7 @@ Different streets|100,000|0.00%|1|0|Passed
 
 The computer game has also played four test games,
 that have the rules that the example games do not have,
-which are described in [the methods](methods.md#test-games).
+which are described in [an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#test-games).
 Table E4 shows this for 108 of the 1188 characters.
 A character differs if its p value is below 0.000093.
 
@@ -184,7 +184,7 @@ Walking back|100,000|0.34%|0.0071|0|Passed
 
 If the calculation takes too long or needs too much memory,
 it is done again without the use of luck in fights,
-as described in [the methods](methods.md#stopping-rule).
+as described in [an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#stopping-rule).
 Table E5 shows the simulation of this for the games with fights,
 for the same characters as in Table E4.
 

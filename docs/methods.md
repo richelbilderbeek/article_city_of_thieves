@@ -5,11 +5,16 @@
 This paper is written in two phases.
 In the first phase, the experiment is run on a subset of the full game,
 with the goal to establish confidence in the method.
-The first phase finishes when confidence in the method
-has been established.
+The first phase finishes when the analysis is shown to produce
+insightful figures and conclusions on a subset of the problem.
 In the second phase, the experiment is prepared for the full game.
 In that phase, the introduction, hypotheses and methods do not change,
 except for deviations that are described as such.
+
+This paper is not a preregistration. Instead, it intends to be transparent:
+[the discussion](discussion.md#knowledge-of-the-data) describes
+what the author knew beforehand,
+and the version history shows when, and by whom, each part was written.
 
 ## Book to digital conversion
 
@@ -51,11 +56,19 @@ and travels to the Tower of Zanbar Bone.
 In the game's given solution, 23 out of 116 chapters are in this subset,
 i.e. the problem is reduced to around 20% of the full game.
 
+It is assumed that the player can have any starting condition at chapter 201,
+i.e. each combination of initial condition, skill and luck, with the starting potion,
+and that the player has all the items that its persona (see step 3) has pursued.
+
+With this subset, `H_1` and `H_2` can be tested.
+`H_3` cannot, as the three streets come before chapter 201:
+it can only be tested on the full game.
+
 ## Step 2: Simplify the problem to work on
 
 The goal of this step is to simplify solving the game,
 from a situation where all chapters and actions are considered,
-to a situations where only viable and useful chapters
+to a situation where only viable and useful chapters
 are considered. 
 
 Simplifying the problem from 422 chapters to all viable and useful
@@ -84,7 +97,7 @@ For the subset of this problem, these are 23
 chapters, where I estimate it to have 30
 viable and useful chapters.
 
-The simplication of the graph is done by an AI,
+The simplification of the graph is done by an AI,
 after which this is verified by a human.
 In this phase of the experiment,
 this is performed on a subset of the problem.
@@ -94,10 +107,10 @@ this is performed on a subset of the problem.
 
 The goal of this step is to simplify solving the game,
 from a Monte-Carlo problem in which a player takes random actions,
-to a situations where individual events are solved numerically.
+to a situation where individual events are solved numerically.
 To do so, I establish a set of personas, which are players
 that follow a (useful) strategy that is determined
-before the game even start. 
+before the game even starts.
 
 A **strategy** is a set of (useful) choices
 that are decided at the start of the game.
@@ -178,7 +191,7 @@ Personas are used, as these help to draw conclusions:
 a persona can be described in a few words,
 where the best choice at each place depends on the exact situation.
 
-This part of the method asks as an AI to estiblish the set of personas
+This part of the method asks an AI to establish the set of personas
 on part of the problem.
 
 ## Step 4: Establish a mathematical notation for solving the problem
@@ -205,9 +218,9 @@ skill_start, condition_start, luck_start, chance, skill_end, condition_end, luck
 [Entries here]
 ```
 
-This results is created by running `calculate_outcome.py 9 9 2 10 7 2`.
-`calculate_outcome.py` is a Python scripts that takes 3, 6 or 9 arguments,
-for calculation the outcome of 1, 2 or 3 monsters. In this example,
+These results are created by running `calculate_outcome 9 9 2 10 7 2`.
+`calculate_outcome` is a program written in Rust that takes 3, 6 or 9 arguments,
+for calculating the outcome of 1, 2 or 3 monsters. In this example,
 the player fights a first moon dog with
 skill 9, condition 9 and attack damage 2,
 and then a second moon dog with
@@ -218,7 +231,7 @@ With this algorithm, for any given state of the player,
 we can calculate the
 outcome state of fighting any monster. We can do that for each event.
 We can then string together all events to get a distribution of outcomes.
-In between event, there is the option to eat provisions or to use potions,
+In between events, there is the option to eat provisions or to use potions,
 which is part of a persona.
 
 STOP HERE.
@@ -229,7 +242,7 @@ DO NOT DO SO YET.
 
 With all personas and solved events, we can now determine
 the chance of each initial state (i.e. the starting skill and condition
-and luck) to survice the game.
+and luck) to survive the game.
 
 ## Step 6: Write down those results and refine these
 

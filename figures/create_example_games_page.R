@@ -44,7 +44,7 @@ page <- c(
   "<!-- Do not edit: created by figures/create_example_games_page.R -->",
   "",
   "These are the results of the four example games,",
-  "which are described in [the methods](methods.md#example-games).",
+  "which are described in [an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#example-games).",
   "These are shown in the same way as the results of the actual game."
 )
 
@@ -112,7 +112,7 @@ page <- c(
   "The computer game has played these example games,",
   "using the choices that were calculated to be the best.",
   "Table E3 compares the fraction of games won to the calculated chance to win,",
-  "as described in [the methods](methods.md#controls).",
+  "as described in [an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#controls).",
   paste0(
     "A character differs if its p value is below ",
     format_number(get_corrected_alpha(1188)), "."
@@ -124,7 +124,7 @@ page <- c(
   "## Test games", "",
   "The computer game has also played four test games,",
   "that have the rules that the example games do not have,",
-  "which are described in [the methods](methods.md#test-games).",
+  "which are described in [an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#test-games).",
   paste("Table E4 shows this for", n_test_characters, "of the 1188 characters."),
   paste0(
     "A character differs if its p value is below ",
@@ -137,7 +137,7 @@ page <- c(
   "## Without luck in fights", "",
   "If the calculation takes too long or needs too much memory,",
   "it is done again without the use of luck in fights,",
-  "as described in [the methods](methods.md#stopping-rule).",
+  "as described in [an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#stopping-rule).",
   "Table E5 shows the simulation of this for the games with fights,",
   "for the same characters as in Table E4.", "",
   create_simulation_table(without_luck_summaries), "",

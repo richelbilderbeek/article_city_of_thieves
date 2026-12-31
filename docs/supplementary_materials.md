@@ -19,7 +19,33 @@ AI agents are used:
 - To rewrite the methods, results, discussion and supplementary materials to this calculation,
   upon request of the author
 - To reason which choices in the game can be ignored, as described in
-  [the methods](methods.md#simplifying-the-problem), which is checked by the author
+  [the methods](methods.md#step-2-simplify-the-problem-to-work-on), which is checked by the author
+
+## Data and license
+
+All data are public:
+
+- The chapters of the actual game are in the folder `Files` of
+  the computer game, version 1.11 `[Bilderbeek, 2026]`
+- The chapters of the example games and the test games are in the folders
+  `calculation/example_games` and `calculation/test_games`
+- The results of the example games and the test games are in the folder
+  `calculation/results`, as comma-separated files
+- The results of the actual game will be in the folder
+  `calculation/results/city_of_thieves`, in the second phase of this paper
+- The choices of the simplified last part of the game are in the file
+  `simplification/tower_choices.csv`
+
+Except for the chapters of the actual game, these are in the same repository as this paper,
+which is <https://github.com/richelbilderbeek/article_city_of_thieves>.
+Each release of this repository is archived at Zenodo,
+at <https://doi.org/10.5281/zenodo.25723064>.
+
+The code and data of this paper and the computer game have
+the GNU General Public License, version 3.
+This license allows anybody to use, change and share these,
+as long as this is done under the same license.
+This license does not cover the original book `[Livingstone, 1983]`.
 
 ## First junction
 

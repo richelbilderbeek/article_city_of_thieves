@@ -1,6 +1,6 @@
 # Results
 
-> This is a preregistration: all results marked with '[Example]'
+> All results marked with '[Example]'
 > or '[Example reasoning]' are examples, not actual results.
 
 ## Simplifying the problem

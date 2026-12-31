@@ -2,7 +2,7 @@
 
 A Rust program that calculates the chance to win a text adventure,
 when played optimally. The method is described in
-[the methods of the article](../docs/methods.md).
+[an earlier version of the methods of the article](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md).
 
 It has no dependencies and does not use the code of
 [the computer game](https://github.com/richelbilderbeek/city_of_thieves).
@@ -58,7 +58,7 @@ and the file `chances.csv` with the chance to win of each of these characters.
 
 If a calculation takes too long or needs too much memory, it can be done
 without the use of luck in fights, as described in
-[the stopping rule](../docs/methods.md#stopping-rule):
+[the stopping rule of that version](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#stopping-rule):
 
 ```bash
 cargo run --release -- --without-luck-in-fights example_games/two_fights results/two_fights_without_luck_in_fights

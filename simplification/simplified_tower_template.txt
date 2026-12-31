@@ -1,7 +1,7 @@
 # Simplified tower
 
 This is the last part of the game, starting at chapter 201,
-simplified as described in [the methods](methods.md#simplifying-the-problem).
+simplified as described in [the methods](methods.md#step-2-simplify-the-problem-to-work-on).
 No chance to win is calculated here.
 
 > Warning: this page gives away how to win the game
@@ -46,7 +46,7 @@ Table T5 shows the reason for each choice that is kept.
 ### Strategies
 
 Most of the choices that are kept are the only sensible one at that place.
-What remains are three [strategies](methods.md#strategies), shown in Table T1.
+What remains are three [strategies](methods.md#step-3-establishing-personas), shown in Table T1.
 The player decides on these before the game starts.
 The strategies are independent of each other: each option of one strategy
 can be combined with each option of the others.
@@ -60,7 +60,7 @@ Strategy                           |Options                                     
 > Table T1: the independent strategies in the tower.
 > The last column counts an option once for each backup that it can have
 
-A combination of these is a [persona](methods.md#personas).
+A combination of these is a [persona](methods.md#step-3-establishing-personas).
 Hence, there are 3 * 8 * 2 = 48 personas for the tower.
 Table T6 shows [all personas](#personas).
 When also counting which backup is picked, there are 4 * 18 * 2 = 144.
@@ -86,7 +86,7 @@ Hence, these are the same for all personas and do not change the number of perso
 
 After having visited the first street, the player can lose items at random,
 such as in chapter 148, which cannot be avoided.
-[Each strategy has a backup strategy](methods.md#strategies) for this:
+[Each strategy has a backup strategy](methods.md#step-3-establishing-personas) for this:
 
 - **The skeleton key is lost**: attack the servant or skip the unicorn shield
 - **The silver scorpion brooch is lost**: one of the three options without the zombies

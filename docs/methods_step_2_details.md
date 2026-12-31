@@ -23,7 +23,7 @@ In less clear cases, these rules decide if a choice is ignored:
   or only with certain items
 - When in doubt, a choice is kept
 - The choices of when to eat provisions, when to drink the potion
-  and when to use luck are not ignored: there is a [strategy](#strategies) for each of these
+  and when to use luck are not ignored: there is a [strategy](methods.md#step-3-establishing-personas) for each of these
 
 Due to these rules, a player that makes the best choices
 has the same chance to win with and without the choices that are ignored.

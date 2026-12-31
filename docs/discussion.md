@@ -83,7 +83,6 @@ as estimated by players by simulation `[Fighting Fantazine, 2024]`.
 The AI agent has seen these results, the author has not.
 The hypotheses and methods were already written at that time.
 
-Until the first phase of the paper is finished,
-nothing more is calculated about the outcome of the game.
-The program that does the calculation can be written before that,
-but it is only tested on the example games.
+In the first phase of the paper, the experiment is run on the last part of the game,
+starting at chapter 201.
+Hence, the author will know those results before the experiment is run on the full game.

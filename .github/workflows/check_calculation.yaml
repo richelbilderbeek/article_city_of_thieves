@@ -3,8 +3,6 @@ name: Check calculation
 # Disabled until further notice, as requested by the author: it only runs when started by hand.
 # It calculates the chance to win the example games and lets the computer game play these,
 # which takes around 45 minutes. It does not calculate anything about the actual game.
-#
-# See 'Disabled parts' in docs/methods.md
 on:
   workflow_dispatch:
 
