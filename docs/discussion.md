@@ -38,6 +38,7 @@ except for a player with an initial luck of 12, who is always lucky at this test
 For the full game, `H_2` is not answered yet,
 as the skill potion may be useful before chapter 201.
 `H_3` is not answered yet either, as the three streets come before chapter 201.
+`H_4` and `H_5` were added because of the findings in the first phase and are not answered yet.
 
 ## Discussions
 

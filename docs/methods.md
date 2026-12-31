@@ -66,7 +66,7 @@ The player has all the items that its persona (see step 3) has pursued.
 The amount of gold is irrelevant, as gold is not used anymore from chapter 201.
 The player has 10 provisions, which is the number at the start of the game.
 
-With this subset, `H_1` and `H_2` can be tested.
+With this subset, `H_1`, `H_2`, `H_4` and `H_5` can be tested.
 `H_3` cannot, as the three streets come before chapter 201:
 it can only be tested on the full game.
 
@@ -301,6 +301,10 @@ Per character, `p_win` is the chance to win the game of the best persona.
 It is used to answer `H_1` and `H_2`.
 For `H_3`, this is done per street: `p_clock_street`, `p_key_street` and `p_market_street`
 are the chances to win of the best persona that takes that street.
+For `H_4` and `H_5`, the chance to win of each persona is used,
+for the 3 characters with the maximum initial statistics:
+a condition of 24, a skill of 12 (including the sword and shield) and a luck of 12,
+with each of the 3 potions.
 
 No data is excluded.
 
@@ -331,6 +335,19 @@ the values of `p_clock_street`, `p_key_street` and `p_market_street` are compare
 If these three are equal for each character, `H_3` is accepted,
 else it is rejected.
 
+For `H_4` (if the player has the maximum initial statistics
+and follows a useful strategy, provisions do not matter),
+the chance to win is calculated with and without provisions,
+for each persona and each of these 3 characters.
+If the chances with and without provisions are equal for each of these, `H_4` is accepted,
+else it is rejected.
+
+For `H_5` (if the player has the maximum initial statistics
+and follows a useful strategy, the choice of potion does not matter),
+the chances to win of these 3 characters are compared.
+If these three are equal for each persona, `H_5` is accepted,
+else it is rejected.
+
 A rejected hypothesis does not tell if a difference matters to a player.
 Therefore, the sizes of the differences are reported as well:
 
@@ -339,6 +356,8 @@ Therefore, the sizes of the differences are reported as well:
    weighted by the chance of each result of the dice rolls
  * for `H_3`: per street, the average chance to win when picking the best potion,
    weighted by the chance of each result of the dice rolls
+ * for `H_4`: the biggest difference in the chance to win with and without provisions
+ * for `H_5`: the biggest difference in the chance to win between two potions
 
 The lowest chance to win shows if any player, 'no matter how weak on
 initial dice rolls', is indeed 'able to get through fairly easily'.
