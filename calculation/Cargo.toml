@@ -6,6 +6,7 @@ license = "GPL-3.0"
 description = "Calculates the chance to win the text adventure City of Thieves, when played optimally"
 repository = "https://github.com/richelbilderbeek/article_city_of_thieves"
 publish = false
+default-run = "calculation"
 
 [profile.release]
 debug-assertions = true

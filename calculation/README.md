@@ -64,6 +64,15 @@ without the use of luck in fights, as described in
 cargo run --release -- --without-luck-in-fights example_games/two_fights results/two_fights_without_luck_in_fights
 ```
 
+## Outcome of a fight
+
+[`calculate_outcome.rs`](src/bin/calculate_outcome.rs) will calculate the outcome of a fight
+against 1, 2 or 3 monsters. It is only a stub yet. For example, for two moon dogs:
+
+```bash
+cargo run --release --bin calculate_outcome -- 9 9 2 10 7 2
+```
+
 ## Actual game
 
 The program refuses to run on the actual game

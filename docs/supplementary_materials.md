@@ -92,3 +92,17 @@ Before one of these, chapter 230 adds one luck point.
 This has no use, as the player still has the initial luck at that chapter,
 which luck cannot exceed.
 All actions leading to chapter 306 should hence give a higher chance to win the game.
+
+## Example game with two fights
+
+[To be written by the author]
+
+This game is described in
+[an earlier version of the methods](https://github.com/richelbilderbeek/article_city_of_thieves/blob/f20fca8d5a84cb7764b2ea16313fc37f58b4d63f/docs/methods.md#example-games).
+
+## Appendix A: outcome of the fight against the two moon dogs
+
+[To be calculated]
+
+These results will be created by `calculation/src/bin/calculate_outcome.rs`,
+which is only a stub yet.

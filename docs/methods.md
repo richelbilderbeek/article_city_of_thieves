@@ -46,7 +46,7 @@ The approach is as follows:
 Instead of using the full game,
 a useful subset has to be chosen,
 of sufficient complexity.
-To be able to determine if a chapter is viable and useful (see next step),
+To be able to determine if a choice is viable and useful (see next step),
 this subset has to include the final fight.
 As a starting point, chapter 201 is chosen,
 which is the moment when the player
@@ -67,35 +67,40 @@ it can only be tested on the full game.
 ## Step 2: Simplify the problem to work on
 
 The goal of this step is to simplify solving the game,
-from a situation where all chapters and actions are considered,
-to a situation where only viable and useful chapters
-are considered. 
+from a situation where all choices are considered,
+to a situation where only viable and useful choices
+are considered.
 
-Simplifying the problem from 422 chapters to all viable and useful
-chapters makes it easier for a human to verify the results.
-At the start of the experiment, it is unknown how many
-chapters are viable and useful.
-A **viable chapter** is defined as a chapter that
-has the *potential* of winning the game, where inviable chapter
-means that there is no chance of winning the game (e.g. when just having
-skipped taking an essential item).
-A **useful chapter** is defined as a chapter that helps increase the chances
-to win the game, where useless chapters only reduce this chance (e.g. going
-into a house where only negative things occur).
+Simplifying the problem from 422 chapters to only those chapters
+that are reached by viable and useful choices
+makes it easier for a human to verify the results.
+At the start of the experiment, it is unknown how many chapters these are.
+A **viable choice** is defined as a choice after which
+the game can still be won, where an inviable choice
+means that there is no chance of winning the game anymore
+(e.g. skipping an essential item).
+A **useful choice** is defined as a choice that is needed to win the game,
+or that can help increase the chance to win it,
+where a useless choice only reduces this chance (e.g. going
+into a house where only negative things occur) or has no effect.
+For example, going to the mummy is a useful choice:
+the player can die there, yet it is needed to win the game.
 
 The game has many routes that no sensible player would take.
 Before the chance to win is calculated, these routes are removed,
 so that a simpler problem remains. More details are described
 at [Step 2 in detail](methods_step_2_details.md)
 
-The solution given at the
-game's website uses 116 chapters, which is the lower bound of the
-number of viable and useful chapters.
-I estimate the game to have 200 viable and useful chapters.
+The solution given at the game's website uses 116 chapters.
+It is assumed that the persona of that solution only makes useful choices.
+Hence, this is the lower bound of the number of chapters
+that are reached by viable and useful choices.
+I estimate this number to be 200 for the full game.
 
-For the subset of this problem, these are 23
-chapters, where I estimate it to have 30
-viable and useful chapters.
+For the subset of this problem, the solution uses 23 chapters,
+where I estimate this number to be 30.
+I made this estimate before seeing the result, which is that
+[41 chapters remain](simplified_tower.md).
 
 The simplification of the graph is done by an AI,
 after which this is verified by a human.
@@ -162,7 +167,8 @@ at the end of the game ([chapter 203](https://github.com/richelbilderbeek/city_o
 Zanbar Bone wins. The author assumes that this is the best option.
 A disadvantage is that using luck can prevent the player from dying in an earlier fight.
 For example, in the example game with two fights, in which luck is not needed afterwards,
-never using luck decreases the average chance to win from at least 91.9% to 86.1%.
+never using luck decreases the average chance to win from at least 91.9% to 86.1%
+(see the [supplementary materials](supplementary_materials.md#example-game-with-two-fights)).
 
 A strategy can include visiting events with randomness.
 For each outcome after which an option cannot be followed anymore,
@@ -218,14 +224,18 @@ skill_start, condition_start, luck_start, chance, skill_end, condition_end, luck
 [Entries here]
 ```
 
-These results are created by running `calculate_outcome 9 9 2 10 7 2`.
-`calculate_outcome` is a program written in Rust that takes 3, 6 or 9 arguments,
+These results are created by running `calculate_outcome.rs 9 9 2 10 7 2`.
+`calculate_outcome.rs` is a Rust program that takes 3, 6 or 9 arguments,
 for calculating the outcome of 1, 2 or 3 monsters. In this example,
 the player fights a first moon dog with
 skill 9, condition 9 and attack damage 2,
 and then a second moon dog with
 skill 10, condition 7 and attack damage 2.
-The full results can be found in Appendix A.
+The full results can be found in
+[Appendix A](supplementary_materials.md#appendix-a-outcome-of-the-fight-against-the-two-moon-dogs).
+
+At chapter 431, the player fights one of six monsters, which is picked at random.
+Hence, the outcome of that event is the average over the outcomes of these six fights.
 
 With this algorithm, for any given state of the player,
 we can calculate the
