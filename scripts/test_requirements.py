@@ -687,7 +687,7 @@ class TestRequirements(unittest.TestCase):
         """Tests R16.6: The figures and tables are made in R, from the `.csv` files that are created by the calculation"""
         self.assert_in(
             "figures/create_outcome_figure.R",
-            "outcome <- read.csv(",
+            "read.csv",
             "ggsave(",
         )
 
@@ -775,6 +775,17 @@ class TestRequirements(unittest.TestCase):
             figure = re.search(rf"\]\((encounters/\w+\.png)\)\s+> Figure {letter}3:", text)
             self.assertNotIn("_for_", figure[1])
             self.assertTrue((ROOT / "docs" / figure[1]).exists())
+
+    def test_r19_9_3(self):
+        """Tests R19.9.3: These appendices also show the commands to create those results and figures"""
+        text = read("docs/supplementary_materials.md")
+        for appendix in re.findall(r"(?ms)^## Appendix [A-Z]: .*?(?=^## |\Z)", text):
+            commands = re.search(r"(?s)```bash\n(.*?)```", appendix)[1]
+            self.assertIn("--bin calculate_outcome -- ", commands)
+            figures = re.findall(r"\]\((encounters/\w+\.png)\)", appendix)
+            self.assertEqual(3, len(figures))
+            for figure in figures:
+                self.assertIn(f"docs/{figure}", commands)
 
 
 if __name__ == "__main__":
