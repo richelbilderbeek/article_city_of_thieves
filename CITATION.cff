@@ -10,9 +10,9 @@ authors:
     orcid: "https://orcid.org/0000-0003-1107-7049"
 keywords:
   - City of Thieves
-  - dynamic programming
   - gamebook
   - optimal strategy
+  - persona
   - text adventure
 doi: 10.5281/zenodo.25723064
 license: GPL-3.0

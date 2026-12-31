@@ -194,7 +194,7 @@ class TestRequirements(unittest.TestCase):
         """Tests R2.4: The paper has keywords"""
         self.assert_in(
             "docs/README.md",
-            "Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy, text adventure",
+            "Keywords: City of Thieves, gamebook, optimal strategy, persona, text adventure",
         )
 
     def test_r3_1(self):
@@ -213,7 +213,7 @@ class TestRequirements(unittest.TestCase):
 
     def test_r3_3(self):
         """Tests R3.3: The abstract describes the method in one or two sentences"""
-        self.assert_in("docs/README.md", "For each of the 1188 possible characters, the chance to win the game when making the best choices is calculated exactly, using dynamic programming.")
+        self.assert_in("docs/README.md", "For each persona and each of the 1188 possible characters, the chance to win the game is calculated exactly, by combining the chances of each outcome of each encounter.")
 
     def test_r4_1(self):
         """Tests R4.1: The paper describes the goal of the research"""
