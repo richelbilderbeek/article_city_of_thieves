@@ -37,10 +37,12 @@ jobs:
         run: cargo fmt --check
       - name: Check style
         run: cargo clippy --locked --all-targets -- -D warnings
-      - name: Test the script and show the lines that are not tested
-        run: >
-          cargo llvm-cov --locked --bin calculate_outcome --test calculate_outcome
-          --ignore-filename-regex 'src/[a-z_]+\.rs' --show-missing-lines
+      - name: Test the script
+        run: cargo llvm-cov --no-report --locked --bin calculate_outcome --test calculate_outcome
+      - name: Show the lines that are not tested
+        run: |
+          cargo llvm-cov report --text --ignore-filename-regex 'src/[a-z_]+\.rs' > coverage.txt
+          grep -B 3 -A 1 -E '^ +[0-9]+\| +0\||\^0' coverage.txt || echo "All lines are tested"
       - name: Check that the code coverage is 100%
         run: >
           cargo llvm-cov report
