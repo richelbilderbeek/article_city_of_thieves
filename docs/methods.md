@@ -337,10 +337,10 @@ else it is rejected.
 
 For `H_4` (if the player has the maximum initial statistics
 and follows a useful strategy, provisions do not matter),
-the chance to win is calculated with and without provisions,
+the chance to win is calculated with the initial 10 provisions and with an unlimited number of these,
 for each persona and each of these 3 characters.
-If the chances with and without provisions are equal for each of these, `H_4` is accepted,
-else it is rejected.
+If these two chances are equal for each of these, the player always has enough provisions
+and `H_4` is accepted, else it is rejected.
 
 For `H_5` (if the player has the maximum initial statistics
 and follows a useful strategy, the choice of potion does not matter),
@@ -356,7 +356,7 @@ Therefore, the sizes of the differences are reported as well:
    weighted by the chance of each result of the dice rolls
  * for `H_3`: per street, the average chance to win when picking the best potion,
    weighted by the chance of each result of the dice rolls
- * for `H_4`: the biggest difference in the chance to win with and without provisions
+ * for `H_4`: the biggest difference in the chance to win with 10 and with unlimited provisions
  * for `H_5`: the biggest difference in the chance to win between two potions
 
 The lowest chance to win shows if any player, 'no matter how weak on

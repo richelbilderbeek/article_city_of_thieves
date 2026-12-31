@@ -15,7 +15,13 @@ because of what was found in that phase:
  * `H_5`: if the player has the maximum initial statistics
    and follows a useful strategy, the choice of potion does not matter
 
-The reasoning behind these is that a player with the maximum initial statistics
-nearly always wins the encounters from chapter 201 and usually loses little condition in these
-(see [the appendices](supplementary_materials.md#appendix-a-outcome-of-the-fight-against-the-two-moon-dogs)).
-Hence, there may be nothing that needs to be restored by provisions or a potion.
+For `H_4`, 'do not matter' means that the player always has enough provisions:
+having more of these would not increase the chance to win.
+The reasoning is that a provision restores 4 condition.
+For example, a player that has lost 12 condition needs 3 provisions to restore this.
+If there are few enough encounters, in which few enough condition can be lost,
+the initial 10 provisions are enough, even if the player nearly dies in all of these.
+
+The reasoning behind `H_5` follows from this: the health potion is only used
+when the provisions are finished, the skill potion is only used when any skill is lost
+and the luck potion has no use at the last test of luck for a player that has the maximum luck.
