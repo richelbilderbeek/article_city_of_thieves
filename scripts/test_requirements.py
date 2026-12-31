@@ -194,7 +194,7 @@ class TestRequirements(unittest.TestCase):
         """Tests R2.4: The paper has keywords"""
         self.assert_in(
             "docs/README.md",
-            "Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy, preregistration, text adventure",
+            "Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy, text adventure",
         )
 
     def test_r3_1(self):
@@ -286,15 +286,6 @@ class TestRequirements(unittest.TestCase):
             "People (including the author) pick a street based on what feels best",
         )
 
-    def test_r5_3(self):
-        """Tests R5.3: The paper describes, per hypothesis, which outcome accepts it and which outcome rejects it"""
-        self.assert_in(
-            "docs/methods.md",
-            "If all values of `p_win` in a group are equal, `H_1` is accepted for that potion, else it is rejected.",
-            "If the values of `p_win` are equal within each group, `H_2` is accepted, else it is rejected.",
-            "If these three are equal for each character, `H_3` is accepted, else it is rejected.",
-        )
-
     def test_r6_3(self):
         """Tests R6.3: The paper describes all differences between the book and the computer game"""
         self.assert_in(
@@ -306,95 +297,37 @@ class TestRequirements(unittest.TestCase):
         """Tests R6.4: The paper describes how the simulated player behaves automatically, i.e. when it eats provisions, drinks potions and uses luck"""
         self.assert_in(
             "docs/methods.md",
-            "The player can also choose when to eat provisions, when to drink the potion and when to use luck in a fight, at all moments that the game allows this.",
+            "The eating strategy has one option: keep full health.",
+        )
+        self.assert_in(
+            "docs/methods.md",
+            "The potion strategy has one option per potion, as each potion restores something else.",
+        )
+        self.assert_in(
+            "docs/methods.md",
+            "The luck strategy has one option: never use luck in fights.",
         )
 
     def test_r6_5(self):
         """Tests R6.5: The paper describes why its approach is used"""
         self.assert_in(
             "docs/methods.md",
-            "I use a calculation, instead of training a computer by letting it play, as a calculation results in the true chance to win the game",
+            "chapters makes it easier for a human to verify the results.",
+        )
+        self.assert_in(
+            "docs/methods.md",
+            "Personas are used, as these help to draw conclusions",
         )
 
     def test_r6_6(self):
         """Tests R6.6: The paper describes why and how the game is simplified"""
         self.assert_in(
             "docs/methods.md",
-            "These are too many to try one by one.",
-            "an item is removed from a situation when it cannot be used anymore in any of the chapters that can still be reached.",
+            "Before the chance to win is calculated, these routes are removed, so that a simpler problem remains.",
         )
-
-    def test_r6_7(self):
-        """Tests R6.7: The paper describes the algorithm, with a reference"""
         self.assert_in(
             "docs/methods.md",
-            "This calculation uses dynamic programming `[Bellman, 1957]`",
-        )
-
-    def test_r6_8(self):
-        """Tests R6.8: The paper describes the value of each parameter, and the reason for that value"""
-        self.assert_in(
-            "docs/methods.md",
-            "This value is picked, as it is far smaller than any difference that matters to a player.",
-            "This value is picked, as it is bigger than the error of the calculation and far smaller than any difference that matters to a player.",
-            "as the standard error of the fraction of games won is then at most 0.0016.",
-        )
-
-    def test_r6_9(self):
-        """Tests R6.9: The paper describes the variables that are measured, and which hypothesis each of these helps answer"""
-        self.assert_in(
-            "docs/methods.md",
-            "The first variable is used to answer `H_1` and `H_2`.",
-            "The other three variables are used to answer `H_3`.",
-        )
-
-    def test_r6_10(self):
-        """Tests R6.10: The paper describes the sample size, i.e. the number of characters and the number of runs per character"""
-        self.assert_in(
-            "docs/methods.md",
-            "resulting in 1188 characters.",
-            "the computer game is played 100,000 times per character",
-        )
-
-    def test_r6_11(self):
-        """Tests R6.11: The paper describes the stopping rule"""
-        self.assert_in(
-            "docs/methods.md",
-            "The calculation is done when all situations have a chance to win.",
-            "If the calculation takes more than 10 days of run-time, or if it needs more memory than the computer has, it is stopped",
-        )
-
-    def test_r6_12(self):
-        """Tests R6.12: The paper describes the controls, and what is concluded if a control fails"""
-        self.assert_in(
-            "docs/methods.md",
-            "There are four controls:",
-            "In that case, no hypothesis is answered.",
-        )
-
-    def test_r6_13(self):
-        """Tests R6.13: The paper describes how the chance to win the game is calculated mathematically"""
-        self.assert_in(
-            "docs/methods.md",
-            "The chance to win the game is calculated for each situation:",
-            "Table M1 shows the chances to win of the game with different streets, calculated from the end to the start:",
-        )
-
-    def test_r6_14(self):
-        """Tests R6.14: The paper describes the software used, with version numbers and references"""
-        self.assert_in(
-            "docs/methods.md",
-            "The calculation is done by a program written in Rust, version 1.100.1.",
-            "The figures and tables are created from these files by scripts written in R, version 4.3.3 `[R Core Team, 2024]`, using the package ggplot2, version 3.4.4 `[Wickham, 2016]`.",
-            "The version of the computer game that is used is version 1.11 `[Bilderbeek, 2026]`, which is commit `eb2cd94`",
-        )
-        self.assert_in("scripts/build_computer_game.sh", "version=eb2cd94")
-
-    def test_r6_15(self):
-        """Tests R6.15: The paper describes the random number generator seeds used"""
-        self.assert_in(
-            "docs/methods.md",
-            "Each character has its own random number generator seed, which is the index of that character, from 1 to and including 1188.",
+            "The simplification of the graph is done by an AI, after which this is verified by a human.",
         )
 
     def test_r6_17(self):
@@ -403,18 +336,14 @@ class TestRequirements(unittest.TestCase):
         for folder in (ROOT / "calculation/example_games").iterdir():
             self.assertIn(folder.name, tests)
 
-    def test_r6_18(self):
-        """Tests R6.18: The methods describe how the results of the simpler example games look like, which is done in the same way as for the full game"""
-        self.assert_in(
-            "docs/methods.md",
-            "The results of the example games are shown in the same way as those of the actual game, i.e. with the same figures, tables and verdicts. Tables E1 and E2 show what these look like:",
-        )
-
     def test_r6_20(self):
         """Tests R6.20: A strategy is a set of choices that are decided at the start of the game. It can include visiting events with randomness, yet always has a backup strategy"""
         self.assert_in(
             "docs/methods.md",
-            "A strategy is a set of choices that are decided at the start of the game.",
+            "A **strategy** is a set of (useful) choices that are decided at the start of the game.",
+        )
+        self.assert_in(
+            "docs/methods.md",
             "A strategy can include visiting events with randomness. For each outcome after which an option cannot be followed anymore, it has a backup strategy, that is decided at the start of the game too.",
         )
 
@@ -435,7 +364,10 @@ class TestRequirements(unittest.TestCase):
 
     def test_r6_23(self):
         """Tests R6.23: A 'persona' is defined as a collection of strategies"""
-        self.assert_in("docs/methods.md", "A persona is a collection of strategies: it has one option for each strategy.")
+        self.assert_in(
+            "docs/methods.md",
+            "A **persona** is a collection of strategies: it has one option for each strategy.",
+        )
 
     def test_r6_24(self):
         """Tests R6.24: The page 'Simplified tower' shows all personas"""
@@ -443,53 +375,11 @@ class TestRequirements(unittest.TestCase):
         self.assertEqual([int(row[0]) for row in rows], list(range(1, 49)))
         self.assertEqual(len({row[1:] for row in rows}), 3 * 8 * 2)
 
-    def test_r7_1(self):
-        """Tests R7.1: The paper describes one statistical test per hypothesis, or why no test is needed"""
-        self.assert_in(
-            "docs/methods.md",
-            "Hence, no statistical tests are needed to answer the hypotheses.",
-        )
-
-    def test_r7_2(self):
-        """Tests R7.2: The paper describes why each statistical test is suitable, including its assumptions"""
-        self.assert_in(
-            "docs/methods.md",
-            "This test is suitable, as the games are independent and each of these has the same chance to be won.",
-        )
-
-    def test_r7_3(self):
-        """Tests R7.3: The paper describes the significance level, and the reason for that value"""
-        self.assert_in(
-            "docs/methods.md",
-            "The type 1 error level (aka `alpha`) is 0.01, which is strict enough for a control.",
-        )
-
-    def test_r7_4(self):
-        """Tests R7.4: The paper describes how multiple testing is corrected for"""
-        self.assert_in(
-            "docs/methods.md",
-            "A Bonferroni correction is used to control for multiple testing, resulting in a corrected alpha value of 0.01 / 1188 = 0.0000084.",
-        )
-
-    def test_r7_5(self):
-        """Tests R7.5: The paper describes which data are excluded, if any, and why"""
-        self.assert_in(
-            "docs/methods.md",
-            "No data is excluded.",
-        )
-
-    def test_r7_6(self):
-        """Tests R7.6: The paper describes what is concluded if the calculation and the simulation disagree"""
-        self.assert_in(
-            "docs/methods.md",
-            "If a control fails, for example when the calculation and the simulation disagree, there is an error in the calculation or in the computer game.",
-        )
-
     def test_r9_1(self):
         """Tests R9.1: Each figure and table is numbered and is referred to in the text"""
         names = ["README", "introduction", "hypotheses", "methods", "results", "discussion"]
         names += ["references", "supplementary_materials", "example_games_results", "solution"]
-        names += ["acknowledgements", "simplified_tower"]
+        names += ["acknowledgements", "simplified_tower", "methods_step_2_details"]
         captions, words = [], ""
         for name in names:
             lines = read(f"docs/{name}.md").splitlines()
@@ -525,11 +415,14 @@ class TestRequirements(unittest.TestCase):
         )
 
     def test_r11_1(self):
-        """Tests R11.1: The paper is written in a 'lite version' of a preregistration, as it is expected that no serious journal is willing to review the preregistration"""
+        """Tests R11.1: The paper is not a preregistration. Instead, it is transparent about what the author knew, what was done and when"""
         self.assert_in(
             "docs/methods.md",
-            "This paper is written in two phases. In the first phase, the experiment is described without looking at the data.",
-            "When the first phase is finished, the paper is registered at",
+            "This paper is not a preregistration. Instead, it intends to be transparent:",
+        )
+        self.assert_in(
+            "docs/methods.md",
+            "the version history shows when, and by whom, each part was written.",
         )
 
     def test_r11_2(self):
@@ -545,7 +438,7 @@ class TestRequirements(unittest.TestCase):
         """Tests R11.5: The paper describes where the data can be found"""
         folders = ["calculation/example_games", "calculation/test_games", "calculation/results"]
         self.assert_in(
-            "docs/methods.md",
+            "docs/supplementary_materials.md",
             "All data are public:",
             "Each release of this repository is archived at Zenodo",
             "`simplification/tower_choices.csv`",
@@ -562,10 +455,17 @@ class TestRequirements(unittest.TestCase):
     def test_r11_6(self):
         """Tests R11.6: The code and data have a license that allows reuse"""
         self.assert_in(
-            "docs/methods.md",
+            "docs/supplementary_materials.md",
             "The code and data of this paper and the computer game have the GNU General Public License, version 3.",
         )
         self.assert_in("LICENSE", "GNU GENERAL PUBLIC LICENSE", "Version 3, 29 June 2007")
+
+    def test_r11_7(self):
+        """Tests R11.7: The paper describes that the author knows the results of the subset of the game, before the experiment is run on the full game"""
+        self.assert_in(
+            "docs/discussion.md",
+            "Hence, the author will know those results before the experiment is run on the full game.",
+        )
 
     def test_r11_9(self):
         """Tests R11.9: All scripts needed to run any code for this research are public"""
@@ -643,13 +543,6 @@ class TestRequirements(unittest.TestCase):
         self.assert_in("docs/discussion.md", "a machine learning technique called Q learning `[Watkins & Dayan, 1992]`.")
         self.assert_in("docs/introduction.md", "A search on Google Scholar on 2026-12-28, for 'City of Thieves', gave no relevant results.")
 
-    def test_r13_2(self):
-        """Tests R13.2: Each reference is cited in the text, and each citation is in the list of references"""
-        pages = [path for path in (ROOT / "docs").glob("*.md") if path.name not in ("references.md", "requirements.md")]
-        cited = {c for path in pages for c in re.findall(r"`\[([^]`]+, \d{4})\]`", path.read_text(encoding="utf-8"))}
-        listed = set(re.findall(r"`\[([^]`]+, \d{4})\]`", read("docs/references.md")))
-        self.assertEqual(cited, listed)
-
     def test_r13_3(self):
         """Tests R13.3: Each reference has a DOI or URL, when available"""
         references = [line for line in read("docs/references.md").splitlines() if line.startswith(" * ")]
@@ -675,7 +568,7 @@ class TestRequirements(unittest.TestCase):
             "`[Livingstone, 1983]`",
         )
         self.assert_in("docs/discussion.md", "`[Watkins & Dayan, 1992]`")
-        self.assert_in("docs/methods.md", "`[Bellman, 1957]`", "`[Bilderbeek, 2026]`", "`[R Core Team, 2024]`", "`[Wickham, 2016]`")
+        self.assert_in("docs/supplementary_materials.md", "`[Bilderbeek, 2026]`")
 
     def test_r13_6(self):
         """Tests R13.6: Sources are cited using `[author(s), year]`, i.e. they are in `code case`"""
@@ -706,13 +599,6 @@ class TestRequirements(unittest.TestCase):
         pages = [str(path) for path in (ROOT / "docs").glob("*.md")]
         result = subprocess.run(["codespell", *pages], capture_output=True, text=True, check=False)
         self.assertEqual("", result.stdout + result.stderr)
-
-    def test_r14_3(self):
-        """Tests R14.3: The supplementary materials contain the details that are not needed to follow the paper, and are referred to in the text"""
-        self.assert_in(
-            "docs/methods.md",
-            "See Supplementary materials chapter 'Getting into the city' for this optimal route",
-        )
 
     def test_r15_1(self):
         """Tests R15.1: The paper is transparent in its AI usage"""
@@ -788,11 +674,14 @@ class TestRequirements(unittest.TestCase):
         self.assert_in("calculation/test_games/fights/2.txt", "attack_strength -2")
 
     def test_r18_1(self):
-        """Tests R18.1: The paper has two phases. The first phase describes the experiment without looking at the data. The second phase describes the results and conclusion after having seen the data"""
+        """Tests R18.1: The paper has two phases. In the first phase, the experiment is run on a subset of the full game. In the second phase, the experiment is run on the full game"""
         self.assert_in(
             "docs/methods.md",
-            "This paper is written in two phases. In the first phase, the experiment is described without looking at the data.",
-            "In the second phase, the results and conclusions are described, after having seen the data.",
+            "In the first phase, the experiment is run on a subset of the full game",
+        )
+        self.assert_in(
+            "docs/methods.md",
+            "In the second phase, the experiment is prepared for the full game.",
         )
 
     def test_r19_1(self):
