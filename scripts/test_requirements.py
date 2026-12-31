@@ -520,6 +520,7 @@ class TestRequirements(unittest.TestCase):
             "docs/discussion.md",
             "The character with the best dice rolls died in 8 of these 1000 runs, the character with the worst dice rolls died in 999 of these.",
             "an AI agent calculated the chance to survive the unavoidable fight against the three skeletons",
+            "From these, the author found out how much the initial dice rolls matter.",
         )
 
     def test_r12_1(self):
@@ -760,17 +761,18 @@ class TestRequirements(unittest.TestCase):
         self.assertEqual(sorted(chapters), sorted(found))
 
     def test_r19_9_1(self):
-        """Tests R19.9.1: Each of these appendices shows the distribution of the outcomes of the encounter, for a player with the maximum statistics"""
+        """Tests R19.9.1: Each of these appendices shows the distribution of the outcomes of the encounter, for both the best and the worst player, i.e. a player with the maximum and a player with the minimum initial statistics"""
         text = read("docs/supplementary_materials.md")
         for letter in re.findall(r"(?m)^## Appendix ([A-Z]):", text):
-            figure = re.search(rf"\]\((encounters/\w+_for_12_24\.png)\)\s+> Figure {letter}1:", text)
-            self.assertTrue((ROOT / "docs" / figure[1]).exists())
+            for number, player in [(1, "12_24"), (2, "7_14")]:
+                figure = re.search(rf"\]\((encounters/\w+_for_{player}\.png)\)\s+> Figure {letter}{number}:", text)
+                self.assertTrue((ROOT / "docs" / figure[1]).exists())
 
     def test_r19_9_2(self):
         """Tests R19.9.2: Each of these appendices shows the distributions of the outcomes of the encounter, for a player with any statistics at the start"""
         text = read("docs/supplementary_materials.md")
         for letter in re.findall(r"(?m)^## Appendix ([A-Z]):", text):
-            figure = re.search(rf"\]\((encounters/\w+\.png)\)\s+> Figure {letter}2:", text)
+            figure = re.search(rf"\]\((encounters/\w+\.png)\)\s+> Figure {letter}3:", text)
             self.assertNotIn("_for_", figure[1])
             self.assertTrue((ROOT / "docs" / figure[1]).exists())
 
