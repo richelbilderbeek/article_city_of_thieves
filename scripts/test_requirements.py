@@ -295,7 +295,8 @@ class TestRequirements(unittest.TestCase):
         )
         self.assert_in(
             "docs/hypotheses.md",
-            "Hence, there may be nothing that needs to be restored by provisions or a potion.",
+            "the initial 10 provisions are enough, even if the player nearly dies in all of these.",
+            "The reasoning behind `H_5` follows from this: the health potion is only used when the provisions are finished",
         )
 
     def test_r5_3(self):
@@ -308,7 +309,7 @@ class TestRequirements(unittest.TestCase):
         )
         self.assert_in(
             "docs/methods.md",
-            "If the chances with and without provisions are equal for each of these, `H_4` is accepted, else it is rejected.",
+            "If these two chances are equal for each of these, the player always has enough provisions and `H_4` is accepted, else it is rejected.",
         )
         self.assert_in(
             "docs/methods.md",
