@@ -176,6 +176,11 @@ For example, in the example game with two fights, in which luck is not needed af
 never using luck decreases the average chance to win from at least 91.9% to 86.1%
 (see the [supplementary materials](supplementary_materials.md#example-game-with-two-fights)).
 
+A strategy may include the use of a certain potion. For example,
+with a luck potion, it may pay off to absorb one extra unlucky event.
+The same for a condition potion (e.g. accept an extra fight)
+or a skill potion (e.g. accept an extra event that reduces skill).
+
 A strategy can include visiting events with randomness.
 For each outcome after which an option cannot be followed anymore,
 it has a backup strategy, that is decided at the start of the game too.
