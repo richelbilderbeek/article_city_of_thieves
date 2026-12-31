@@ -102,7 +102,7 @@ create_markdown_table <- function(table) {
   )
 }
 
-# As Tables 2 and 3 in the results
+# As Tables 1 and 2 in the results
 create_potions_table <- function(potions) {
   create_markdown_table(data.frame(
     Potion = to_sentence_case(potions$potion),
@@ -115,7 +115,7 @@ create_potions_table <- function(potions) {
   ))
 }
 
-# As Table 4 in the results
+# As Table 3 in the results
 create_streets_table <- function(streets) {
   create_markdown_table(data.frame(
     Street = unname(street_names[streets$street]),

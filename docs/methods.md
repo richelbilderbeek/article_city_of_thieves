@@ -57,8 +57,14 @@ In the game's given solution, 23 out of 116 chapters are in this subset,
 i.e. the problem is reduced to around 20% of the full game.
 
 It is assumed that the player can have any starting condition at chapter 201,
-i.e. each combination of initial condition, skill and luck, with the starting potion,
-and that the player has all the items that its persona (see step 3) has pursued.
+i.e. each combination of condition, skill, luck and potion that a character can start the game with.
+There are 11 different values for condition, 6 for skill, 6 for luck and
+3 different potions, resulting in 1188 characters.
+The condition, skill and luck are still at their initial values
+and the potion has not been used yet.
+The player has all the items that its persona (see step 3) has pursued.
+The amount of gold is irrelevant, as gold is not used anymore from chapter 201.
+The number of provisions is [to be decided by the author].
 
 With this subset, `H_1` and `H_2` can be tested.
 `H_3` cannot, as the three streets come before chapter 201:
@@ -262,3 +268,51 @@ DO NOT DO SO YET.
 ## Step 7: Repeat for the full game
 
 DO NOT DO SO YET.
+
+## Inference
+
+Per character, `p_win` is the chance to win the game of the best persona.
+It is used to answer `H_1` and `H_2`.
+For `H_3`, this is done per street: `p_clock_street`, `p_key_street` and `p_market_street`
+are the chances to win of the best persona that takes that street.
+
+No data is excluded.
+
+All chances to win are calculated, instead of estimated from a sample.
+Hence, no statistical tests are needed to answer the hypotheses.
+Two chances are called equal if these differ by less than 10^-6.
+This value is picked, as it is bigger than the error of the calculation
+and far smaller than any difference that matters to a player.
+
+For `H_1` (the dice rolls at the start of the game do not influence the
+chance of winning the game, when the game is played optimally),
+the characters are separated into 3 groups, 1 per initially chosen potion.
+Each group has 396 characters.
+If all values of `p_win` in a group are equal, `H_1` is accepted for that potion,
+else it is rejected. This results in 3 verdicts.
+
+For `H_2` (the potion picked at the start of the game does not influence the
+chance of winning the game, when the game is played optimally),
+the characters are separated into 396 groups, 1 per result of the dice rolls.
+Each group has 3 characters, 1 per potion.
+If the values of `p_win` are equal within each group, `H_2` is accepted,
+else it is rejected.
+
+For `H_3` (it does not matter which of the three streets is picked at the
+initial junction for the chance of winning the game,
+when the game is played optimally),
+the values of `p_clock_street`, `p_key_street` and `p_market_street` are compared.
+If these three are equal for each character, `H_3` is accepted,
+else it is rejected.
+
+A rejected hypothesis does not tell if a difference matters to a player.
+Therefore, the sizes of the differences are reported as well:
+
+ * for `H_1`: the lowest and highest chance to win, and the characters with these
+ * for `H_2`: per potion, the average chance to win,
+   weighted by the chance of each result of the dice rolls
+ * for `H_3`: per street, the average chance to win when picking the best potion,
+   weighted by the chance of each result of the dice rolls
+
+The lowest chance to win shows if any player, 'no matter how weak on
+initial dice rolls', is indeed 'able to get through fairly easily'.
