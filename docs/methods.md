@@ -3,12 +3,11 @@
 ## Two phases
 
 This paper is written in two phases.
-In the first phase, the experiment is described without looking at the data.
-In this phase, all results are examples.
-When the first phase is finished, the paper is registered at
-the Open Science Foundation, after which the experiment is run.
-In the second phase, the results and conclusions are described,
-after having seen the data.
+In the first phase, the experiment is run on a subset of the full game,
+with the goal to establish confidence in the method.
+The first phase finishes when confidence in the method
+has been established.
+In the second phase, the experiment is prepared for the full game.
 In that phase, the introduction, hypotheses and methods do not change,
 except for deviations that are described as such.
 
@@ -22,7 +21,7 @@ Table D1 shows which parts are disabled:
 
 Part                                                       |Status
 -----------------------------------------------------------|--------------------------------------------
-[Approach](#approach), including the calculation           |Disabled
+[Past approach](#past-approach), including the calculation |Disabled
 [Example games](#example-games)                            |Disabled, the results so far are kept
 [Test games](#test-games)                                  |Disabled, the results so far are kept
 [Simplifying the problem](#simplifying-the-problem)        |In use, except for calculating chances to win
@@ -36,10 +35,119 @@ Part                                                       |Status
 ## Book to digital conversion
 
 To allow the game to be solved by a computer, it has been converted
-to a computer game. To get a global overview of the complexity
-of the game, it has been converted into a directional graph.
+to a computer game that can be obtained from
+[the 'City of Thieves' website](https://richelbilderbeek.github.io/city_of_thieves/).
+
+The website of the game shows some helpful info:
+
+- [a graph that shows how all chapters are connected](https://richelbilderbeek.github.io/city_of_thieves/misc/graph/),
+  which gives a first impression on the complexity of the game
+- [a solution of the game](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/),
+  which is only 'a solution', not the best solution.
 
 ## Approach
+
+The approach is as follows:
+
+- Step 1: Define the subset of the problem
+- Step 2: Simplify the problem to work on
+- Step 3: Establishing personas
+- Step 4: Establish a mathematical notation for solving the problem
+- Step 5: Solve the problem for a subset of the game
+- Step 6: Write down those results and refine these
+- Step 7: Repeat for the full game
+
+## Step 1: Define the subset of the problem
+
+Instead of using the full game,
+a useful subset has to be chosen,
+of sufficient complexity.
+To be able to determine if a chapter is viable and useful (see next step),
+this subset has to include the final fight.
+As a starting point, chapter 201 is chosen,
+which is the moment when the player
+has left the City of Thieves
+and travels to the Tower of Zanbar Bone.
+
+In the game's given solution, 23 out of 116 chapters are in this subset,
+i.e. the problem is reduced to around 20% of the full game.
+
+## Step 2: Simplify the problem to work on
+
+The goal of this step is to simplify solving the game,
+from a situation where all chapters and actions are considered,
+to a situations where only viable and useful chapters
+are considered. 
+
+Simplifying the problem from 422 chapters to all viable and useful
+chapters makes it easier for a human to verify the results.
+At the start of the experiment, it is unknown how many
+chapters are viable and useful.
+A **viable chapter** is defined as a chapter that
+has the *potential* of winning the game, where inviable chapter
+means that there is no chance of winning the game (e.g. when just having
+skipped taking an essential item).
+A **useful chapter** is defined as a chapter that helps increase the chances
+to win the game, where useless chapters only reduce this chance (e.g. going
+into a house where only negative things occur).
+
+The game has many routes that no sensible player would take.
+Before the chance to win is calculated, these routes are removed,
+so that a simpler problem remains. More details are described
+at [Step 2 in detail](methods_step_2_details.md)
+
+The solution given at the
+game's website uses 116 chapters, which is the lower bound of the
+number of viable and useful chapters.
+I estimate the game to have 200 viable and useful chapters.
+
+For the subset of this problem, these are 23
+chapters, where I estimate it to have 30
+viable and useful chapters.
+
+The simplication of the graph is done by an AI,
+after which this is verified by a human.
+In this phase of the experiment,
+this is performed on a subset of the problem.
+
+## Step 2.1 in detail
+
+A route is removed by ignoring a choice, in two cases:
+
+- **The choice is not viable**: after it, the player cannot get
+  an essential item anymore, hence the game cannot be won
+- **The choice is not useful**: it only has negative effects
+
+To decide which choices these are, two published sources are used:
+
+- [A solution of the game](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/),
+  which is a route of around 100 steps. It is also used to test the code of the game
+- [The importance of each item](https://richelbilderbeek.github.io/city_of_thieves/misc/items/),
+  which shows that there are six essential items
+
+In less clear cases, these rules decide if a choice is ignored:
+
+- A choice without any effect is ignored
+- A choice that is always worse than another choice at the same place is ignored
+- A choice with both positive and negative effects is kept,
+  for example, a fight after which a useful item is found.
+  It is also kept when it is only useful for some characters,
+  or only with certain items
+- When in doubt, a choice is kept
+- The choices of when to eat provisions, when to drink the potion
+  and when to use luck are not ignored: there is a [strategy](#strategies) for each of these
+
+Due to these rules, a player that makes the best choices
+has the same chance to win with and without the choices that are ignored.
+This chance is calculated in the same way as
+[described above](#calculating-the-chance-to-win), using only the choices that are kept.
+
+## Step 3: Establishing personas
+
+
+
+
+## Past approach
 
 > Disabled until further notice, see [Disabled parts](#disabled-parts)
 
@@ -73,24 +181,6 @@ that determines what can still happen in the game:
 
 The chapter alone is not enough. For example,
 a player at the final fight can only win when having the essential items.
-
-### The number of situations
-
-From looking at the graph of the game, there are approximately
-100 chapters the player will go through before the game is won.
-Each chapter has approximately 2 choices on average.
-This means that there are around 2 to the power of 100 routes,
-which equals 1.2*10^30 routes. These are too many to try one by one.
-
-This is not needed, however, as many routes lead to the same situation.
-How a player got into a situation is irrelevant for
-the chance to win the game from there.
-Hence, the chance to win needs to be calculated only once per situation.
-
-To reduce the number of situations further,
-an item is removed from a situation when it cannot be used anymore
-in any of the chapters that can still be reached.
-This does not change the chance to win the game.
 
 ### Calculating the chance to win
 
@@ -270,41 +360,6 @@ for each of these characters.
 
 ## Simplifying the problem
 
-The game has many routes that no sensible player would take.
-Before the chance to win is calculated, these routes are removed,
-so that a simpler problem remains.
-
-A route is removed by ignoring a choice, in two cases:
-
-- **The choice is not viable**: after it, the player cannot get
-  an essential item anymore, hence the game cannot be won
-- **The choice is not useful**: it only has negative effects
-
-To decide which choices these are, two published sources are used:
-
-- [A solution of the game](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/),
-  which is a route of around 100 steps. It is also used to test the code of the game
-- [The importance of each item](https://richelbilderbeek.github.io/city_of_thieves/misc/items/),
-  which shows that there are six essential items
-
-### Rules
-
-In less clear cases, these rules decide if a choice is ignored:
-
-- A choice without any effect is ignored
-- A choice that is always worse than another choice at the same place is ignored
-- A choice with both positive and negative effects is kept,
-  for example, a fight after which a useful item is found.
-  It is also kept when it is only useful for some characters,
-  or only with certain items
-- When in doubt, a choice is kept
-- The choices of when to eat provisions, when to drink the potion
-  and when to use luck are not ignored: there is a [strategy](#strategies) for each of these
-
-Due to these rules, a player that makes the best choices
-has the same chance to win with and without the choices that are ignored.
-This chance is calculated in the same way as
-[described above](#calculating-the-chance-to-win), using only the choices that are kept.
 
 ### Strategies
 
