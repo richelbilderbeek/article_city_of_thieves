@@ -36,3 +36,9 @@ test_that("the outcomes of equally likely monsters are averaged", {
   expect_equal(average$end_condition, c(0, 2))
   expect_equal(average$p, c(0.2, 0.8))
 })
+
+test_that("no outcome is shown in grey, as a chance that is unknown", {
+  outcome <- read.csv("calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv")
+  expect_true(any(outcome$p > 1))
+  expect_false("grey50" %in% ggplot2::layer_data(plot_outcome(outcome))$fill)
+})

@@ -11,6 +11,8 @@ format_chance <- function(chance) {
 # all columns are shown, as the skill at the end equals the skill at the start
 plot_outcome <- function(outcome) {
   stopifnot(outcome$start_skill == outcome$end_skill)
+  # A chance can be slightly more than 1 due to rounding
+  outcome$p <- pmin(outcome$p, 1)
   outcome$skill_label <- factor(
     paste("skill", outcome$start_skill),
     levels = paste("skill", sort(unique(outcome$start_skill)))

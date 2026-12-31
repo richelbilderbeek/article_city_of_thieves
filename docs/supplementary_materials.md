@@ -100,28 +100,14 @@ This game is described in
 
 ## Appendix A: outcome of the fight against the two moon dogs
 
-Figure A1 shows the outcome of the fight against the two moon dogs, at chapter 217.
-
-![The outcome of the fight against the two moon dogs](encounters/9_9_2_10_7_2.png)
-
-> Figure A1: the chance of each condition at the end of the fight
-> against the two moon dogs, for each skill (panels) and condition (x axis)
-> of the player at the start.
-> 'Lost' means that the player has a condition of 0.
-> An outcome that cannot happen is white.
-> The skill at the end is the same as at the start
-
-These results are created by
-[`calculate_outcome.rs`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/src/bin/calculate_outcome.rs)
-and are in the file
-[`9_9_2_10_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/9_9_2_10_7_2.csv).
-
-Figure A2 shows this outcome for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
+Figure A1 shows the outcome of the fight against the two moon dogs,
+at [chapter 217](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/217.txt),
+for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
 
 ![The outcome of the fight of the best player against the two moon dogs](encounters/9_9_2_10_7_2_for_12_24.png)
 
-> Figure A2: the chance of each condition at the end of the fight against the two moon dogs,
+> Figure A1: the chance of each condition at the end of the fight against the two moon dogs,
 > for a player that starts with a skill of 12 and a condition of 24.
 > 'Lost' means that the player has a condition of 0
 
@@ -138,7 +124,27 @@ The chance to lose is around 1 in 3,700.
 To win, the player must hit the moon dogs 9 times in total,
 where the player only loses when being hit 12 times before that.
 
-## Appendix B: outcome of the fight of the best player against the mummy
+Figure A2 shows the outcome of the same fight for all players:
+
+![The outcome of the fight against the two moon dogs for all players](encounters/9_9_2_10_7_2.png)
+
+> Figure A2: the chance of each condition at the end of the fight
+> against the two moon dogs, for each skill (panels) and condition (x axis)
+> of the player at the start.
+> 'Lost' means that the player has a condition of 0.
+> An outcome that cannot happen is white.
+> The skill at the end is the same as at the start
+
+For example, a player with the worst initial statistics,
+i.e. a skill of 7 and a condition of 14,
+loses this fight in 99.8% of the cases.
+
+The results of Figures A1 and A2 are created by
+[`calculate_outcome.rs`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/src/bin/calculate_outcome.rs)
+and are in the file
+[`9_9_2_10_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/9_9_2_10_7_2.csv).
+
+## Appendix B: outcome of the fight against the mummy
 
 Figure B1 shows the outcome of the fight against the mummy, at chapter 425,
 for a player with the maximum initial statistics:
@@ -168,6 +174,21 @@ To lose, the player must be hit 12 times before that.
 A player with better equipment has an even higher skill.
 With a skill of 19, the highest that is possible, the player is never hit by the mummy.
 
+Figure B2 shows the outcome of the same fight for all players:
+
+![The outcome of the fight against the mummy for all players](encounters/7_12_2.png)
+
+> Figure B2: the chance of each condition at the end of the fight
+> against the mummy, for each skill (panels) and condition (x axis)
+> of the player at the start.
+> 'Lost' means that the player has a condition of 0.
+> An outcome that cannot happen is white.
+> The skill at the end is the same as at the start
+
+For example, a player with the worst initial statistics,
+i.e. a skill of 7 and a condition of 14,
+loses this fight in 38.7% of the cases.
+
 These results are in the file
 [`7_12_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_12_2.csv),
 which has the results for all other players too.
@@ -176,7 +197,7 @@ which has the results for all other players too.
 
 Figure C1 shows the outcome of the fight against the random monster,
 at [chapter 431](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/431.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
+for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
 There is one monster, which is picked at random from the six of Table C1.
 Each of these is equally likely.
@@ -205,6 +226,21 @@ Cave troll |8    |7        |2     |64.6%
 > Table C1: the monsters of the random encounter,
 > with the chance that the player of Figure C1 is never hit by that monster
 
+Figure C2 shows the outcome of the same fight for all players:
+
+![The outcome of the fight against the random monster for all players](encounters/chapter_431.png)
+
+> Figure C2: the chance of each condition at the end of the fight
+> against the random monster, for each skill (panels) and condition (x axis)
+> of the player at the start.
+> 'Lost' means that the player has a condition of 0.
+> An outcome that cannot happen is white.
+> The skill at the end is the same as at the start
+
+For example, a player with the worst initial statistics,
+i.e. a skill of 7 and a condition of 14,
+loses this fight in 8.9% of the cases.
+
 These results, and those for all other players, are in one file per monster in the folder
 [`calculation/results/encounters`](https://github.com/richelbilderbeek/article_city_of_thieves/tree/main/calculation/results/encounters),
 such as `8_7_2.csv` for the cave troll.
@@ -213,7 +249,7 @@ such as `8_7_2.csv` for the cave troll.
 
 Figure D1 shows the outcome of the fight against the two death hawks,
 at [chapter 207](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/207.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
+for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
 
 ![The outcome of the fight of the best player against the two death hawks](encounters/4_5_2_5_4_2_for_12_24.png)
@@ -234,6 +270,21 @@ The chance to lose is less than 1 in 1,000 billion.
 To win, the player must hit the death hawks 5 times in total,
 where the player only loses when being hit 12 times before that.
 
+Figure D2 shows the outcome of the same fight for all players:
+
+![The outcome of the fight against the two death hawks for all players](encounters/4_5_2_5_4_2.png)
+
+> Figure D2: the chance of each condition at the end of the fight
+> against the two death hawks, for each skill (panels) and condition (x axis)
+> of the player at the start.
+> 'Lost' means that the player has a condition of 0.
+> An outcome that cannot happen is white.
+> The skill at the end is the same as at the start
+
+For example, a player with the worst initial statistics,
+i.e. a skill of 7 and a condition of 14,
+loses this fight in 0.3% of the cases.
+
 These results, and those for all other players, are in the file
 [`4_5_2_5_4_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/4_5_2_5_4_2.csv).
 
@@ -241,7 +292,7 @@ These results, and those for all other players, are in the file
 
 Figure E1 shows the outcome of the fight against the two zombies,
 at [chapter 361](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/361.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
+for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
 
 ![The outcome of the fight of the best player against the two zombies](encounters/6_6_2_6_7_2_for_12_24.png)
@@ -262,6 +313,21 @@ The chance to lose is less than 1 in 1,000 billion.
 To win, the player must hit the zombies 7 times in total,
 where the player only loses when being hit 12 times before that.
 
+Figure E2 shows the outcome of the same fight for all players:
+
+![The outcome of the fight against the two zombies for all players](encounters/6_6_2_6_7_2.png)
+
+> Figure E2: the chance of each condition at the end of the fight
+> against the two zombies, for each skill (panels) and condition (x axis)
+> of the player at the start.
+> 'Lost' means that the player has a condition of 0.
+> An outcome that cannot happen is white.
+> The skill at the end is the same as at the start
+
+For example, a player with the worst initial statistics,
+i.e. a skill of 7 and a condition of 14,
+loses this fight in 17.8% of the cases.
+
 These results, and those for all other players, are in the file
 [`6_6_2_6_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/6_6_2_6_7_2.csv).
 
@@ -269,7 +335,7 @@ These results, and those for all other players, are in the file
 
 Figure F1 shows the outcome of the fight against the three skeletons,
 at [chapter 385](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/385.txt),
-for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-of-the-best-player-against-the-mummy),
+for the same player as in [Appendix B](#appendix-b-outcome-of-the-fight-against-the-mummy),
 i.e. with a skill of 12 and a condition of 24.
 
 ![The outcome of the fight of the best player against the three skeletons](encounters/7_7_2_7_7_2_7_7_2_for_12_24.png)
@@ -288,6 +354,21 @@ The player is hit exactly once in 33.7% of the fights and then has a condition o
 The chance to lose is around 1 in 1.3 billion.
 To win, the player must hit the skeletons 12 times in total,
 where the player only loses when being hit 12 times before that.
+
+Figure F2 shows the outcome of the same fight for all players:
+
+![The outcome of the fight against the three skeletons for all players](encounters/7_7_2_7_7_2_7_7_2.png)
+
+> Figure F2: the chance of each condition at the end of the fight
+> against the three skeletons, for each skill (panels) and condition (x axis)
+> of the player at the start.
+> 'Lost' means that the player has a condition of 0.
+> An outcome that cannot happen is white.
+> The skill at the end is the same as at the start
+
+For example, a player with the worst initial statistics,
+i.e. a skill of 7 and a condition of 14,
+loses this fight in 88.1% of the cases.
 
 These results, and those for all other players, are in the file
 [`7_7_2_7_7_2_7_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv).
