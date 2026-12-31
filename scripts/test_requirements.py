@@ -276,6 +276,14 @@ class TestRequirements(unittest.TestCase):
             "`H_2`: the potion picked at the start of the game does not influence the chance of winning the game, when the game is played optimally",
             "`H_3`: it does not matter which of the three streets is picked at the initial junction for the chance of winning the game, when the game is played optimally",
         )
+        self.assert_in(
+            "docs/hypotheses.md",
+            "`H_4`: if the player has the maximum initial statistics and follows a useful strategy, provisions do not matter",
+        )
+        self.assert_in(
+            "docs/hypotheses.md",
+            "`H_5`: if the player has the maximum initial statistics and follows a useful strategy, the choice of potion does not matter",
+        )
 
     def test_r5_2(self):
         """Tests R5.2: The paper describes the reasoning behind each hypothesis"""
@@ -285,6 +293,10 @@ class TestRequirements(unittest.TestCase):
             "In a game as complex as this one, the choice of a potion feels irrelevant.",
             "People (including the author) pick a street based on what feels best",
         )
+        self.assert_in(
+            "docs/hypotheses.md",
+            "Hence, there may be nothing that needs to be restored by provisions or a potion.",
+        )
 
     def test_r5_3(self):
         """Tests R5.3: The paper describes, per hypothesis, which outcome accepts it and which outcome rejects it"""
@@ -293,6 +305,14 @@ class TestRequirements(unittest.TestCase):
             "If all values of `p_win` in a group are equal, `H_1` is accepted for that potion, else it is rejected.",
             "If the values of `p_win` are equal within each group, `H_2` is accepted, else it is rejected.",
             "If these three are equal for each character, `H_3` is accepted, else it is rejected.",
+        )
+        self.assert_in(
+            "docs/methods.md",
+            "If the chances with and without provisions are equal for each of these, `H_4` is accepted, else it is rejected.",
+        )
+        self.assert_in(
+            "docs/methods.md",
+            "If these three are equal for each persona, `H_5` is accepted, else it is rejected.",
         )
 
     def test_r6_3(self):
@@ -352,6 +372,10 @@ class TestRequirements(unittest.TestCase):
             "docs/methods.md",
             "Per character, `p_win` is the chance to win the game of the best persona. It is used to answer `H_1` and `H_2`.",
             "For `H_3`, this is done per street",
+        )
+        self.assert_in(
+            "docs/methods.md",
+            "For `H_4` and `H_5`, the chance to win of each persona is used",
         )
 
     def test_r6_10(self):
