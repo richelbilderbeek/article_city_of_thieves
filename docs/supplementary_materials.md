@@ -154,6 +154,26 @@ The results of Figures A1 to A3 are created by
 and are in the file
 [`9_9_2_10_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/9_9_2_10_7_2.csv).
 
+These commands, from the main folder of the repository, create these results and Figures A1 to A3:
+
+```bash
+cd calculation/results/encounters
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 9 9 2 10 7 2
+cd ../../..
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/9_9_2_10_7_2.csv \
+  docs/encounters/9_9_2_10_7_2_for_12_24.png 12 24
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/9_9_2_10_7_2.csv \
+  docs/encounters/9_9_2_10_7_2_for_7_14.png 7 14
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/9_9_2_10_7_2.csv \
+  docs/encounters/9_9_2_10_7_2.png
+```
+
+The results and figures of all appendices are created by `./scripts/create_encounters.sh`.
+
 ## Appendix B: outcome of the fight against the mummy
 
 Figure B1 shows the outcome of the fight against the mummy, at chapter 425,
@@ -212,6 +232,24 @@ Figure B3 shows the outcome of the same fight for all players:
 These results are in the file
 [`7_12_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_12_2.csv),
 which has the results for all other players too.
+
+These commands, from the main folder of the repository, create these results and Figures B1 to B3:
+
+```bash
+cd calculation/results/encounters
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 7 12 2
+cd ../../..
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/7_12_2.csv \
+  docs/encounters/7_12_2_for_12_24.png 12 24
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/7_12_2.csv \
+  docs/encounters/7_12_2_for_7_14.png 7 14
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/7_12_2.csv \
+  docs/encounters/7_12_2.png
+```
 
 ## Appendix C: outcome of the random encounter
 
@@ -275,6 +313,34 @@ These results, and those for all other players, are in one file per monster in t
 [`calculation/results/encounters`](https://github.com/richelbilderbeek/article_city_of_thieves/tree/main/calculation/results/encounters),
 such as `8_7_2.csv` for the cave troll.
 
+These commands, from the main folder of the repository, create the results of the six monsters and Figures C1 to C3:
+
+```bash
+cd calculation/results/encounters
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 3 3 2
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 4 6 2
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 5 5 2
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 4 4 2
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 7 6 2
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 8 7 2
+cd ../../..
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/{3_3_2,4_6_2,5_5_2,4_4_2,7_6_2,8_7_2}.csv \
+  docs/encounters/chapter_431_for_12_24.png 12 24
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/{3_3_2,4_6_2,5_5_2,4_4_2,7_6_2,8_7_2}.csv \
+  docs/encounters/chapter_431_for_7_14.png 7 14
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/{3_3_2,4_6_2,5_5_2,4_4_2,7_6_2,8_7_2}.csv \
+  docs/encounters/chapter_431.png
+```
+
 ## Appendix D: outcome of the fight against the two death hawks
 
 Figure D1 shows the outcome of the fight against the two death hawks,
@@ -327,6 +393,24 @@ Figure D3 shows the outcome of the same fight for all players:
 
 These results, and those for all other players, are in the file
 [`4_5_2_5_4_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/4_5_2_5_4_2.csv).
+
+These commands, from the main folder of the repository, create these results and Figures D1 to D3:
+
+```bash
+cd calculation/results/encounters
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 4 5 2 5 4 2
+cd ../../..
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/4_5_2_5_4_2.csv \
+  docs/encounters/4_5_2_5_4_2_for_12_24.png 12 24
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/4_5_2_5_4_2.csv \
+  docs/encounters/4_5_2_5_4_2_for_7_14.png 7 14
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/4_5_2_5_4_2.csv \
+  docs/encounters/4_5_2_5_4_2.png
+```
 
 ## Appendix E: outcome of the fight against the two zombies
 
@@ -381,6 +465,24 @@ Figure E3 shows the outcome of the same fight for all players:
 These results, and those for all other players, are in the file
 [`6_6_2_6_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/6_6_2_6_7_2.csv).
 
+These commands, from the main folder of the repository, create these results and Figures E1 to E3:
+
+```bash
+cd calculation/results/encounters
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 6 6 2 6 7 2
+cd ../../..
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/6_6_2_6_7_2.csv \
+  docs/encounters/6_6_2_6_7_2_for_12_24.png 12 24
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/6_6_2_6_7_2.csv \
+  docs/encounters/6_6_2_6_7_2_for_7_14.png 7 14
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/6_6_2_6_7_2.csv \
+  docs/encounters/6_6_2_6_7_2.png
+```
+
 ## Appendix F: outcome of the fight against the three skeletons
 
 Figure F1 shows the outcome of the fight against the three skeletons,
@@ -432,3 +534,21 @@ Figure F3 shows the outcome of the same fight for all players:
 
 These results, and those for all other players, are in the file
 [`7_7_2_7_7_2_7_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv).
+
+These commands, from the main folder of the repository, create these results and Figures F1 to F3:
+
+```bash
+cd calculation/results/encounters
+cargo run --release --manifest-path ../../Cargo.toml \
+  --bin calculate_outcome -- 7 7 2 7 7 2 7 7 2
+cd ../../..
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv \
+  docs/encounters/7_7_2_7_7_2_7_7_2_for_12_24.png 12 24
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv \
+  docs/encounters/7_7_2_7_7_2_7_7_2_for_7_14.png 7 14
+Rscript figures/create_outcome_figure.R \
+  calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv \
+  docs/encounters/7_7_2_7_7_2_7_7_2.png
+```

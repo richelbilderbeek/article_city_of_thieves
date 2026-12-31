@@ -12,23 +12,28 @@
 #
 #   Rscript figures/create_outcome_figure.R \
 #     calculation/results/encounters/7_12_2.csv docs/encounters/7_12_2_for_12_24.png 12 24
+#
+# When there are multiple .csv files, the encounter is with one of these monsters,
+# where each is equally likely: the figure shows the average
 
 source("figures/functions.R")
 
 arguments <- commandArgs(trailingOnly = TRUE)
-if (!length(arguments) %in% c(2, 4)) {
+is_results <- grepl("\\.csv$", arguments)
+others <- arguments[!is_results]
+if (!any(is_results) || !length(others) %in% c(1, 3)) {
   stop(
-    "give the name of the .csv file and of the figure to create, ",
+    "give the name of one or more .csv files and of the figure to create, ",
     "and optionally the skill and condition of the player"
   )
 }
-outcome <- read.csv(arguments[1])
-if (length(arguments) == 2) {
-  ggsave(arguments[2], plot_outcome(outcome), width = 9, height = 9, dpi = 100)
+outcome <- average_outcomes(lapply(arguments[is_results], read.csv))
+if (length(others) == 1) {
+  ggsave(others[1], plot_outcome(outcome), width = 9, height = 9, dpi = 100)
 } else {
-  statistics <- as.numeric(arguments[3:4])
+  statistics <- as.numeric(others[2:3])
   ggsave(
-    arguments[2], plot_outcome_of_player(outcome, statistics[1], statistics[2]),
+    others[1], plot_outcome_of_player(outcome, statistics[1], statistics[2]),
     width = 9, height = 5, dpi = 100
   )
 }
