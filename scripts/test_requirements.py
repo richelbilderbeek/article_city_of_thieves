@@ -157,7 +157,7 @@ class TestRequirements(unittest.TestCase):
                 previous = current
 
     def test_r1_4(self):
-        """Tests R1.4: When a requirement mentions another section, such as [the abstract](#3-abstract) or [the badges](#16-badges), it links to that section"""
+        """Tests R1.4: When a requirement mentions another section, such as [the abstract](#3-abstract) or [the phases](#17-phases), it links to that section"""
         anchors = [get_anchor(heading) for heading in get_headings()]
         for id_, text, _, _ in get_requirements():
             text = re.sub(r"`[^`]*`", "", text)
@@ -286,6 +286,15 @@ class TestRequirements(unittest.TestCase):
             "People (including the author) pick a street based on what feels best",
         )
 
+    def test_r5_3(self):
+        """Tests R5.3: The paper describes, per hypothesis, which outcome accepts it and which outcome rejects it"""
+        self.assert_in(
+            "docs/methods.md",
+            "If all values of `p_win` in a group are equal, `H_1` is accepted for that potion, else it is rejected.",
+            "If the values of `p_win` are equal within each group, `H_2` is accepted, else it is rejected.",
+            "If these three are equal for each character, `H_3` is accepted, else it is rejected.",
+        )
+
     def test_r6_3(self):
         """Tests R6.3: The paper describes all differences between the book and the computer game"""
         self.assert_in(
@@ -330,14 +339,30 @@ class TestRequirements(unittest.TestCase):
             "The simplification of the graph is done by an AI, after which this is verified by a human.",
         )
 
-    def test_r6_17(self):
-        """Tests R6.17: The methods are tested on some simpler example games that follow identical rules, but are simple enough to reason about"""
-        tests = read("calculation/tests/example_games.rs")
-        for folder in (ROOT / "calculation/example_games").iterdir():
-            self.assertIn(folder.name, tests)
+    def test_r6_8(self):
+        """Tests R6.8: The paper describes the value of each parameter, and the reason for that value"""
+        self.assert_in(
+            "docs/methods.md",
+            "Two chances are called equal if these differ by less than 10^-6. This value is picked, as it is bigger than the error of the calculation and far smaller than any difference that matters to a player.",
+        )
 
-    def test_r6_20(self):
-        """Tests R6.20: A strategy is a set of choices that are decided at the start of the game. It can include visiting events with randomness, yet always has a backup strategy"""
+    def test_r6_9(self):
+        """Tests R6.9: The paper describes the variables that are measured, and which hypothesis each of these helps answer"""
+        self.assert_in(
+            "docs/methods.md",
+            "Per character, `p_win` is the chance to win the game of the best persona. It is used to answer `H_1` and `H_2`.",
+            "For `H_3`, this is done per street",
+        )
+
+    def test_r6_10(self):
+        """Tests R6.10: The paper describes the sample size, i.e. the number of characters"""
+        self.assert_in(
+            "docs/methods.md",
+            "resulting in 1188 characters.",
+        )
+
+    def test_r6_16(self):
+        """Tests R6.16: A strategy is a set of choices that are decided at the start of the game. It can include visiting events with randomness, yet always has a backup strategy"""
         self.assert_in(
             "docs/methods.md",
             "A **strategy** is a set of (useful) choices that are decided at the start of the game.",
@@ -347,33 +372,47 @@ class TestRequirements(unittest.TestCase):
             "A strategy can include visiting events with randomness. For each outcome after which an option cannot be followed anymore, it has a backup strategy, that is decided at the start of the game too.",
         )
 
-    def test_r6_21(self):
-        """Tests R6.21: Strategies are mutually exclusive"""
+    def test_r6_17(self):
+        """Tests R6.17: Strategies are mutually exclusive"""
         self.assert_in(
             "docs/methods.md",
             "The options of a strategy are mutually exclusive: a player picks exactly one of these and sticks to it.",
         )
 
-    def test_r6_22(self):
-        """Tests R6.22: Due to an unavoidable random event at chapter 148, each strategy has a backup strategy, which can be decided upon at the start too, yet based on which item is stolen"""
+    def test_r6_18(self):
+        """Tests R6.18: Due to an unavoidable random event at chapter 148, each strategy has a backup strategy, which can be decided upon at the start too, yet based on which item is stolen"""
         self.assert_in(
             "docs/methods.md",
             "each player loses either 1 gold or one random item. This event cannot be avoided",
         )
         self.assert_in("docs/simplified_tower.md", "**The skeleton key is lost**", "**The silver scorpion brooch is lost**")
 
-    def test_r6_23(self):
-        """Tests R6.23: A 'persona' is defined as a collection of strategies"""
+    def test_r6_19(self):
+        """Tests R6.19: A 'persona' is defined as a collection of strategies"""
         self.assert_in(
             "docs/methods.md",
             "A **persona** is a collection of strategies: it has one option for each strategy.",
         )
 
-    def test_r6_24(self):
-        """Tests R6.24: The page 'Simplified tower' shows all personas"""
+    def test_r6_20(self):
+        """Tests R6.20: The page 'Simplified tower' shows all personas"""
         rows = re.findall(r"^(\d+)\|(.+)\|(.+)\|(.+)\|(?:Any|Key Street)$", read("docs/simplified_tower.md"), re.M)
         self.assertEqual([int(row[0]) for row in rows], list(range(1, 49)))
         self.assertEqual(len({row[1:] for row in rows}), 3 * 8 * 2)
+
+    def test_r7_1(self):
+        """Tests R7.1: The paper describes one statistical test per hypothesis, or why no test is needed"""
+        self.assert_in(
+            "docs/methods.md",
+            "Hence, no statistical tests are needed to answer the hypotheses.",
+        )
+
+    def test_r7_2(self):
+        """Tests R7.2: The paper describes which data are excluded, if any, and why"""
+        self.assert_in(
+            "docs/methods.md",
+            "No data is excluded.",
+        )
 
     def test_r9_1(self):
         """Tests R9.1: Each figure and table is numbered and is referred to in the text"""
@@ -630,60 +669,53 @@ class TestRequirements(unittest.TestCase):
             "upon request of the author",
         )
 
-    def test_r17_1(self):
-        """Tests R17.1: The calculation is written in Rust, as this is fast, safe and reproducible"""
+    def test_r16_1(self):
+        """Tests R16.1: The calculation is written in Rust, as this is fast, safe and reproducible"""
         self.assertTrue(list((ROOT / "calculation/src").glob("*.rs")))
 
-    def test_r17_2(self):
-        """Tests R17.2: The calculation does not use the code of the computer game, so that the simulation by the computer game is an independent control"""
+    def test_r16_2(self):
+        """Tests R16.2: The calculation does not use the code of the computer game"""
         self.assertRegex(read("calculation/Cargo.toml") + "\n[end]", r"^(?![\s\S]*\[dependencies\]\s*\w)")
 
-    def test_r17_3(self):
-        """Tests R17.3: The Rust code is in the same repository as the paper, so that one version holds the paper, code and results"""
+    def test_r16_3(self):
+        """Tests R16.3: The Rust code is in the same repository as the paper, so that one version holds the paper, code and results"""
         self.assertIn("calculation/src/main.rs", git("ls-files").splitlines())
 
-    def test_r17_4(self):
-        """Tests R17.4: The versions of Rust and all its packages are fixed, using `rust-toolchain.toml` and `Cargo.lock`"""
+    def test_r16_4(self):
+        """Tests R16.4: The versions of Rust and all its packages are fixed, using `rust-toolchain.toml` and `Cargo.lock`"""
         self.assertRegex(read("calculation/rust-toolchain.toml"), r'channel = "\d+\.\d+\.\d+"')
         self.assertIn("calculation/Cargo.lock", git("ls-files").splitlines())
 
-    def test_r17_5(self):
-        """Tests R17.5: The calculation reads the chapter files of the computer game, from a fixed version of the game"""
+    def test_r16_5(self):
+        """Tests R16.5: The calculation reads the chapter files of the computer game, from a fixed version of the game"""
         self.assertRegex(read("scripts/build_computer_game.sh"), r"(?m)^version=[0-9a-f]{40}$")
         self.assert_in("scripts/run_example_games.sh", "calculation --check computer_game/Files")
 
-    def test_r17_6(self):
-        """Tests R17.6: The simulation is done by the computer game itself, which is written in C++"""
-        self.assert_in("scripts/build_computer_game.sh", "richelbilderbeek/city_of_thieves")
-        self.assert_in("scripts/simulate_example_games.sh", "CityOfThievesConsole")
-
-    def test_r17_7(self):
-        """Tests R17.7: The figures and tables are made in R, from the `.csv` files that are created by the calculation and the simulation"""
+    def test_r16_6(self):
+        """Tests R16.6: The figures and tables are made in R, from the `.csv` files that are created by the calculation"""
         self.assert_in(
             "figures/create_example_games_page.R",
             "characters.csv",
             "potions.csv",
             "streets.csv",
-            "simulation.csv",
         )
 
-    def test_r17_8(self):
-        """Tests R17.8: One script runs everything: the calculation, the simulation and the creation of the figures and tables"""
+    def test_r16_7(self):
+        """Tests R16.7: One script runs everything: the calculation and the creation of the figures and tables"""
         self.assert_in(
             "scripts/run_example_games.sh",
             "cargo run",
-            "simulate_example_games.sh",
             "Rscript figures/create_example_games_page.R",
         )
 
-    def test_r17_10(self):
-        """Tests R17.10: Carralif's sword adds 2 to the skill score of the player and an ordinary sword adds 1. Replacing Carralif's sword by an ordinary one reduces the skill score by 1 (chapter 126 of the book). Fighting without a sword reduces the attack strength by 2 (chapter 152 of the book)"""
+    def test_r16_8(self):
+        """Tests R16.8: Carralif's sword adds 2 to the skill score of the player and an ordinary sword adds 1. Replacing Carralif's sword by an ordinary one reduces the skill score by 1 (chapter 126 of the book). Fighting without a sword reduces the attack strength by 2 (chapter 152 of the book)"""
         self.assert_in("calculation/src/situation.rs", "(CARRALIFS_SWORD, 2),", "(ORDINARY_SWORD, 1),")
         self.assert_in("calculation/test_games/equipment/3.txt", "change remove carralifs_sword change add ordinary_sword")
         self.assert_in("calculation/test_games/fights/2.txt", "attack_strength -2")
 
-    def test_r18_1(self):
-        """Tests R18.1: The paper has two phases. In the first phase, the experiment is run on a subset of the full game. In the second phase, the experiment is run on the full game"""
+    def test_r17_1(self):
+        """Tests R17.1: The paper has two phases. In the first phase, the experiment is run on a subset of the full game. In the second phase, the experiment is run on the full game"""
         self.assert_in(
             "docs/methods.md",
             "In the first phase, the experiment is run on a subset of the full game",
@@ -693,15 +725,15 @@ class TestRequirements(unittest.TestCase):
             "In the second phase, the experiment is prepared for the full game.",
         )
 
-    def test_r19_1(self):
-        """Tests R19.1: A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the paper and attaches its files to a GitHub release"""
+    def test_r18_1(self):
+        """Tests R18.1: A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the paper and attaches its files to a GitHub release"""
         script = read(".github/workflows/create_release.yaml")
         for text in ["tags:", "./create_pdf.sh", "gh release create", "docs/article.pdf"]:
             self.assertIn(text, script)
         self.assertIn("v1.1", git("tag").splitlines())
 
-    def test_r19_2(self):
-        """Tests R19.2: Changes between releases are written down and readable from the Zensical website"""
+    def test_r18_2(self):
+        """Tests R18.2: Changes between releases are written down and readable from the Zensical website"""
         self.assertIn('"changes.md"', read("zensical.toml"))
         for version in git("tag", "--list", "v*").splitlines():
             self.assertIn(f"## {version}", read("docs/changes.md").splitlines())
