@@ -12,21 +12,23 @@ source("figures/functions.R")
 results_folder <- "calculation/results/encounters"
 figures_folder <- "docs/encounters"
 
-# The best player has the best dice rolls and the initial sword and shield
-best_skill <- 12
-best_condition <- 24
+# The best and worst player have the best and worst dice rolls, and the initial sword and shield
+best_player <- c(skill = 12, condition = 24)
+worst_player <- c(skill = 7, condition = 14)
 
 read_outcome <- function(name) {
   read.csv(file.path(results_folder, paste0(name, ".csv")))
 }
 
 save_figures <- function(outcome, name) {
-  # For the best player
-  ggsave(
-    file.path(figures_folder, paste0(name, "_for_12_24.png")),
-    plot_outcome_of_player(outcome, best_skill, best_condition),
-    width = 9, height = 5, dpi = 100
-  )
+  for (player in list(best_player, worst_player)) {
+    filename <- paste0(name, "_for_", paste(player, collapse = "_"), ".png")
+    ggsave(
+      file.path(figures_folder, filename),
+      plot_outcome_of_player(outcome, player[["skill"]], player[["condition"]]),
+      width = 9, height = 5, dpi = 100
+    )
+  }
   # For all players
   ggsave(
     file.path(figures_folder, paste0(name, ".png")),

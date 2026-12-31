@@ -124,22 +124,32 @@ The chance to lose is around 1 in 3,700.
 To win, the player must hit the moon dogs 9 times in total,
 where the player only loses when being hit 12 times before that.
 
-Figure A2 shows the outcome of the same fight for all players:
+Figure A2 shows the outcome of the same fight for the worst player,
+i.e. with the minimum initial statistics:
+a skill of 7, i.e. 4 from the worst dice roll and 3 from the initial sword and shield,
+and a condition of 14.
+
+![The outcome of the fight of the worst player against the two moon dogs](encounters/9_9_2_10_7_2_for_7_14.png)
+
+> Figure A2: the chance of each condition at the end of the fight against the two moon dogs,
+> for a player that starts with a skill of 7 and a condition of 14.
+> 'Lost' means that the player has a condition of 0
+
+The worst player loses in 99.8% of the fights,
+and is never hit in less than 0.1% of the fights.
+
+Figure A3 shows the outcome of the same fight for all players:
 
 ![The outcome of the fight against the two moon dogs for all players](encounters/9_9_2_10_7_2.png)
 
-> Figure A2: the chance of each condition at the end of the fight
+> Figure A3: the chance of each condition at the end of the fight
 > against the two moon dogs, for each skill (panels) and condition (x axis)
 > of the player at the start.
 > 'Lost' means that the player has a condition of 0.
 > An outcome that cannot happen is white.
 > The skill at the end is the same as at the start
 
-For example, a player with the worst initial statistics,
-i.e. a skill of 7 and a condition of 14,
-loses this fight in 99.8% of the cases.
-
-The results of Figures A1 and A2 are created by
+The results of Figures A1 to A3 are created by
 [`calculate_outcome.rs`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/src/bin/calculate_outcome.rs)
 and are in the file
 [`9_9_2_10_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/9_9_2_10_7_2.csv).
@@ -174,20 +184,30 @@ To lose, the player must be hit 12 times before that.
 A player with better equipment has an even higher skill.
 With a skill of 19, the highest that is possible, the player is never hit by the mummy.
 
-Figure B2 shows the outcome of the same fight for all players:
+Figure B2 shows the outcome of the same fight for the worst player,
+i.e. with the minimum initial statistics:
+a skill of 7, i.e. 4 from the worst dice roll and 3 from the initial sword and shield,
+and a condition of 14.
+
+![The outcome of the fight of the worst player against the mummy](encounters/7_12_2_for_7_14.png)
+
+> Figure B2: the chance of each condition at the end of the fight against the mummy,
+> for a player that starts with a skill of 7 and a condition of 14.
+> 'Lost' means that the player has a condition of 0
+
+The worst player loses in 38.7% of the fights,
+and is never hit in 1.6% of the fights.
+
+Figure B3 shows the outcome of the same fight for all players:
 
 ![The outcome of the fight against the mummy for all players](encounters/7_12_2.png)
 
-> Figure B2: the chance of each condition at the end of the fight
+> Figure B3: the chance of each condition at the end of the fight
 > against the mummy, for each skill (panels) and condition (x axis)
 > of the player at the start.
 > 'Lost' means that the player has a condition of 0.
 > An outcome that cannot happen is white.
 > The skill at the end is the same as at the start
-
-For example, a player with the worst initial statistics,
-i.e. a skill of 7 and a condition of 14,
-loses this fight in 38.7% of the cases.
 
 These results are in the file
 [`7_12_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_12_2.csv),
@@ -226,20 +246,30 @@ Cave troll |8    |7        |2     |64.6%
 > Table C1: the monsters of the random encounter,
 > with the chance that the player of Figure C1 is never hit by that monster
 
-Figure C2 shows the outcome of the same fight for all players:
+Figure C2 shows the outcome of the same fight for the worst player,
+i.e. with the minimum initial statistics:
+a skill of 7, i.e. 4 from the worst dice roll and 3 from the initial sword and shield,
+and a condition of 14.
+
+![The outcome of the fight of the worst player against the random monster](encounters/chapter_431_for_7_14.png)
+
+> Figure C2: the chance of each condition at the end of the fight against the random monster,
+> for a player that starts with a skill of 7 and a condition of 14.
+> 'Lost' means that the player has a condition of 0
+
+The worst player loses in 8.9% of the fights,
+and is never hit in 43.3% of the fights.
+
+Figure C3 shows the outcome of the same fight for all players:
 
 ![The outcome of the fight against the random monster for all players](encounters/chapter_431.png)
 
-> Figure C2: the chance of each condition at the end of the fight
+> Figure C3: the chance of each condition at the end of the fight
 > against the random monster, for each skill (panels) and condition (x axis)
 > of the player at the start.
 > 'Lost' means that the player has a condition of 0.
 > An outcome that cannot happen is white.
 > The skill at the end is the same as at the start
-
-For example, a player with the worst initial statistics,
-i.e. a skill of 7 and a condition of 14,
-loses this fight in 8.9% of the cases.
 
 These results, and those for all other players, are in one file per monster in the folder
 [`calculation/results/encounters`](https://github.com/richelbilderbeek/article_city_of_thieves/tree/main/calculation/results/encounters),
@@ -270,20 +300,30 @@ The chance to lose is less than 1 in 1,000 billion.
 To win, the player must hit the death hawks 5 times in total,
 where the player only loses when being hit 12 times before that.
 
-Figure D2 shows the outcome of the same fight for all players:
+Figure D2 shows the outcome of the same fight for the worst player,
+i.e. with the minimum initial statistics:
+a skill of 7, i.e. 4 from the worst dice roll and 3 from the initial sword and shield,
+and a condition of 14.
+
+![The outcome of the fight of the worst player against the two death hawks](encounters/4_5_2_5_4_2_for_7_14.png)
+
+> Figure D2: the chance of each condition at the end of the fight against the two death hawks,
+> for a player that starts with a skill of 7 and a condition of 14.
+> 'Lost' means that the player has a condition of 0
+
+The worst player loses in 0.3% of the fights,
+and is never hit in 30.6% of the fights.
+
+Figure D3 shows the outcome of the same fight for all players:
 
 ![The outcome of the fight against the two death hawks for all players](encounters/4_5_2_5_4_2.png)
 
-> Figure D2: the chance of each condition at the end of the fight
+> Figure D3: the chance of each condition at the end of the fight
 > against the two death hawks, for each skill (panels) and condition (x axis)
 > of the player at the start.
 > 'Lost' means that the player has a condition of 0.
 > An outcome that cannot happen is white.
 > The skill at the end is the same as at the start
-
-For example, a player with the worst initial statistics,
-i.e. a skill of 7 and a condition of 14,
-loses this fight in 0.3% of the cases.
 
 These results, and those for all other players, are in the file
 [`4_5_2_5_4_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/4_5_2_5_4_2.csv).
@@ -313,20 +353,30 @@ The chance to lose is less than 1 in 1,000 billion.
 To win, the player must hit the zombies 7 times in total,
 where the player only loses when being hit 12 times before that.
 
-Figure E2 shows the outcome of the same fight for all players:
+Figure E2 shows the outcome of the same fight for the worst player,
+i.e. with the minimum initial statistics:
+a skill of 7, i.e. 4 from the worst dice roll and 3 from the initial sword and shield,
+and a condition of 14.
+
+![The outcome of the fight of the worst player against the two zombies](encounters/6_6_2_6_7_2_for_7_14.png)
+
+> Figure E2: the chance of each condition at the end of the fight against the two zombies,
+> for a player that starts with a skill of 7 and a condition of 14.
+> 'Lost' means that the player has a condition of 0
+
+The worst player loses in 17.8% of the fights,
+and is never hit in 3.7% of the fights.
+
+Figure E3 shows the outcome of the same fight for all players:
 
 ![The outcome of the fight against the two zombies for all players](encounters/6_6_2_6_7_2.png)
 
-> Figure E2: the chance of each condition at the end of the fight
+> Figure E3: the chance of each condition at the end of the fight
 > against the two zombies, for each skill (panels) and condition (x axis)
 > of the player at the start.
 > 'Lost' means that the player has a condition of 0.
 > An outcome that cannot happen is white.
 > The skill at the end is the same as at the start
-
-For example, a player with the worst initial statistics,
-i.e. a skill of 7 and a condition of 14,
-loses this fight in 17.8% of the cases.
 
 These results, and those for all other players, are in the file
 [`6_6_2_6_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/6_6_2_6_7_2.csv).
@@ -355,20 +405,30 @@ The chance to lose is around 1 in 1.3 billion.
 To win, the player must hit the skeletons 12 times in total,
 where the player only loses when being hit 12 times before that.
 
-Figure F2 shows the outcome of the same fight for all players:
+Figure F2 shows the outcome of the same fight for the worst player,
+i.e. with the minimum initial statistics:
+a skill of 7, i.e. 4 from the worst dice roll and 3 from the initial sword and shield,
+and a condition of 14.
+
+![The outcome of the fight of the worst player against the three skeletons](encounters/7_7_2_7_7_2_7_7_2_for_7_14.png)
+
+> Figure F2: the chance of each condition at the end of the fight against the three skeletons,
+> for a player that starts with a skill of 7 and a condition of 14.
+> 'Lost' means that the player has a condition of 0
+
+The worst player loses in 88.1% of the fights,
+and is never hit in less than 0.1% of the fights.
+
+Figure F3 shows the outcome of the same fight for all players:
 
 ![The outcome of the fight against the three skeletons for all players](encounters/7_7_2_7_7_2_7_7_2.png)
 
-> Figure F2: the chance of each condition at the end of the fight
+> Figure F3: the chance of each condition at the end of the fight
 > against the three skeletons, for each skill (panels) and condition (x axis)
 > of the player at the start.
 > 'Lost' means that the player has a condition of 0.
 > An outcome that cannot happen is white.
 > The skill at the end is the same as at the start
-
-For example, a player with the worst initial statistics,
-i.e. a skill of 7 and a condition of 14,
-loses this fight in 88.1% of the cases.
 
 These results, and those for all other players, are in the file
 [`7_7_2_7_7_2_7_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv).

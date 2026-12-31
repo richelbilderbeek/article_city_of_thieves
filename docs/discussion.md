@@ -83,6 +83,20 @@ as estimated by players by simulation `[Fighting Fantazine, 2024]`.
 The AI agent has seen these results, the author has not.
 The hypotheses and methods were already written at that time.
 
-In the first phase of the paper, the experiment is run on the last part of the game,
+In the first phase of this paper, after the hypotheses were written,
+the outcomes of all encounters from chapter 201 were calculated
+(see [the appendices](supplementary_materials.md#appendix-a-outcome-of-the-fight-against-the-two-moon-dogs)).
+From these, the author found out how much the initial dice rolls matter.
+For example, a player with the worst dice rolls and only the initial sword and shield
+loses the fight against the two moon dogs in 99.8% of the cases
+and that against the three skeletons in 88.1% of the cases,
+when starting that fight with its full condition.
+A player with the best dice rolls loses these in less than 0.1% of the cases.
+A player cannot avoid these two encounters.
+Hence, the author knew before running the full experiment
+that `H_1` will most likely be rejected.
+Better equipment, which was not taken into account here, can make this difference smaller.
+
+Also in the first phase of the paper, the experiment is run on the last part of the game,
 starting at chapter 201.
 Hence, the author will know those results before the experiment is run on the full game.

@@ -32,7 +32,7 @@ plot_outcome <- function(outcome) {
 }
 
 # Show the outcome of an encounter for a player with a certain skill and condition at the start.
-# The y axis is always the same, so that figures can be compared
+# The axes are always the same, so that figures can be compared
 plot_outcome_of_player <- function(outcome, skill, condition) {
   outcome <- outcome[
     outcome$start_skill == skill & outcome$start_condition == condition,
@@ -43,8 +43,8 @@ plot_outcome_of_player <- function(outcome, skill, condition) {
     geom_text(aes(label = format_chance(p)), vjust = -0.5, size = 3) +
     scale_fill_manual(values = c("FALSE" = "#0072B2", "TRUE" = "#D55E00")) +
     scale_x_continuous(
-      "Condition at the end", breaks = outcome$end_condition,
-      labels = ifelse(outcome$end_condition == 0, "Lost", outcome$end_condition)
+      "Condition at the end", limits = c(-1.5, 25.5),
+      breaks = seq(0, 24, 2), labels = c("Lost", seq(2, 24, 2))
     ) +
     scale_y_continuous(
       "Chance", labels = scales::percent, limits = c(0, 1.05),
