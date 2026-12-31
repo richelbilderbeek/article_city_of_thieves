@@ -37,11 +37,14 @@ jobs:
         run: cargo fmt --check
       - name: Check style
         run: cargo clippy --locked --all-targets -- -D warnings
-      - name: Test the script, with a code coverage of 100%
+      - name: Test the script and show the lines that are not tested
         run: >
           cargo llvm-cov --locked --bin calculate_outcome --test calculate_outcome
-          --ignore-filename-regex 'src/[a-z_]+\.rs'
-          --show-missing-lines --fail-under-lines 100 --fail-under-functions 100
+          --ignore-filename-regex 'src/[a-z_]+\.rs' --show-missing-lines
+      - name: Check that the code coverage is 100%
+        run: >
+          cargo llvm-cov report
+          --ignore-filename-regex 'src/[a-z_]+\.rs' --fail-under-lines 100 --fail-under-functions 100
       - name: Check that the files with outcomes are up to date
         working-directory: calculation/results/encounters
         run: |
