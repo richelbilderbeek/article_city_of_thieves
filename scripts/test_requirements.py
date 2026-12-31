@@ -521,6 +521,7 @@ class TestRequirements(unittest.TestCase):
             "The character with the best dice rolls died in 8 of these 1000 runs, the character with the worst dice rolls died in 999 of these.",
             "an AI agent calculated the chance to survive the unavoidable fight against the three skeletons",
             "From these, the author found out how much the initial dice rolls matter.",
+            "In the same phase, an AI agent found out which potions can be used from chapter 201",
         )
 
     def test_r12_1(self):
