@@ -105,7 +105,7 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R8.1 | The paper describes the result of each hypothesis | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14). Missing: actual results |
+| R8.1 | The paper describes the result of each hypothesis | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14). Missing: `H_2` and `H_3`, and the size of the difference for `H_1`. The paper does [conclude that `H_1` is rejected](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e6190f9085f0ecbe74d12cf1f0296a8c084d8ef0/docs/discussion.md?plain=1#L3) |
 | R8.2 | The paper reports the uncertainty of each estimate | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 | R8.3 | The results are described without interpretation, as this is done in the discussion | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 | R8.4 | The paper separates the analyses that are described in the methods from exploratory analyses | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
@@ -126,7 +126,7 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.1 | The paper answers each research question | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
+| R10.1 | The paper answers each research question | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14). Missing: `H_2` and `H_3`, and the size of the difference for `H_1`. The paper does [conclude that `H_1` is rejected](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e6190f9085f0ecbe74d12cf1f0296a8c084d8ef0/docs/discussion.md?plain=1#L3) |
 | R10.2 | The conclusions are supported by the results | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 | R10.3 | The paper compares its results to the claim by the author of the book, and to the literature | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 | R10.4 | The paper describes the limitations of the research, and their consequences for the conclusions | To do | [#12](https://github.com/richelbilderbeek/article_city_of_thieves/issues/12). Missing: the limitations. The one that was described, on a fight with a maximum number of rounds, is solved in the computer game |
