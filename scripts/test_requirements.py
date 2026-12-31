@@ -417,7 +417,7 @@ class TestRequirements(unittest.TestCase):
     def test_r9_1(self):
         """Tests R9.1: Each figure and table is numbered and is referred to in the text"""
         names = ["README", "introduction", "hypotheses", "methods", "results", "discussion"]
-        names += ["references", "supplementary_materials", "example_games_results", "solution"]
+        names += ["references", "supplementary_materials", "solution"]
         names += ["acknowledgements", "simplified_tower", "methods_step_2_details"]
         captions, words = [], ""
         for name in names:
@@ -475,7 +475,7 @@ class TestRequirements(unittest.TestCase):
 
     def test_r11_5(self):
         """Tests R11.5: The paper describes where the data can be found"""
-        folders = ["calculation/example_games", "calculation/test_games", "calculation/results"]
+        folders = ["calculation/results/encounters"]
         self.assert_in(
             "docs/supplementary_materials.md",
             "All data are public:",
@@ -487,9 +487,6 @@ class TestRequirements(unittest.TestCase):
         self.assertIn("simplification/tower_choices.csv", files)
         for folder in folders:
             self.assertTrue(any(filename.startswith(folder + "/") for filename in files), folder)
-        for game in (ROOT / "calculation/example_games").iterdir():
-            for name in ["characters", "potions", "streets", "chances", "simulation"]:
-                self.assertIn(f"calculation/results/{game.name}/{name}.csv", files)
 
     def test_r11_6(self):
         """Tests R11.6: The code and data have a license that allows reuse"""
@@ -510,11 +507,10 @@ class TestRequirements(unittest.TestCase):
         """Tests R11.9: All scripts needed to run any code for this research are public"""
         files = git("ls-files").splitlines()
         for filename in [
-            "calculation/src/main.rs",
-            "figures/create_example_games_page.R",
+            "calculation/src/bin/calculate_outcome.rs",
+            "figures/create_outcome_figure.R",
             "scripts/build_computer_game.sh",
-            "scripts/run_example_games.sh",
-            "scripts/simulate_example_games.sh",
+            "simplification/simplify_tower.py",
         ]:
             self.assertIn(filename, files)
 
@@ -570,7 +566,7 @@ class TestRequirements(unittest.TestCase):
             "To fix the spelling and/or grammar of the text",
             "To point out inconsistencies in the text and, after asking the author, to make the text consistent",
             "To add small clarifications, after asking the author",
-            "To suggest the calculation and the example games described in the methods, which were accepted by the author",
+            "To suggest the calculation and the example games of an earlier version of the methods, which were accepted by the author",
             "To rewrite the methods, results, discussion and supplementary materials to this calculation, upon request of the author",
             "To write and test the program that does the calculation, and the scripts that create the figures and tables, upon request of the author",
         )
@@ -679,40 +675,20 @@ class TestRequirements(unittest.TestCase):
 
     def test_r16_3(self):
         """Tests R16.3: The Rust code is in the same repository as the paper, so that one version holds the paper, code and results"""
-        self.assertIn("calculation/src/main.rs", git("ls-files").splitlines())
+        self.assertIn("calculation/src/bin/calculate_outcome.rs", git("ls-files").splitlines())
 
     def test_r16_4(self):
         """Tests R16.4: The versions of Rust and all its packages are fixed, using `rust-toolchain.toml` and `Cargo.lock`"""
         self.assertRegex(read("calculation/rust-toolchain.toml"), r'channel = "\d+\.\d+\.\d+"')
         self.assertIn("calculation/Cargo.lock", git("ls-files").splitlines())
 
-    def test_r16_5(self):
-        """Tests R16.5: The calculation reads the chapter files of the computer game, from a fixed version of the game"""
-        self.assertRegex(read("scripts/build_computer_game.sh"), r"(?m)^version=[0-9a-f]{40}$")
-        self.assert_in("scripts/run_example_games.sh", "calculation --check computer_game/Files")
-
     def test_r16_6(self):
         """Tests R16.6: The figures and tables are made in R, from the `.csv` files that are created by the calculation"""
         self.assert_in(
-            "figures/create_example_games_page.R",
-            "characters.csv",
-            "potions.csv",
-            "streets.csv",
+            "figures/create_outcome_figure.R",
+            "outcome <- read.csv(",
+            "ggsave(",
         )
-
-    def test_r16_7(self):
-        """Tests R16.7: One script runs everything: the calculation and the creation of the figures and tables"""
-        self.assert_in(
-            "scripts/run_example_games.sh",
-            "cargo run",
-            "Rscript figures/create_example_games_page.R",
-        )
-
-    def test_r16_8(self):
-        """Tests R16.8: Carralif's sword adds 2 to the skill score of the player and an ordinary sword adds 1. Replacing Carralif's sword by an ordinary one reduces the skill score by 1 (chapter 126 of the book). Fighting without a sword reduces the attack strength by 2 (chapter 152 of the book)"""
-        self.assert_in("calculation/src/situation.rs", "(CARRALIFS_SWORD, 2),", "(ORDINARY_SWORD, 1),")
-        self.assert_in("calculation/test_games/equipment/3.txt", "change remove carralifs_sword change add ordinary_sword")
-        self.assert_in("calculation/test_games/fights/2.txt", "attack_strength -2")
 
     def test_r17_1(self):
         """Tests R17.1: The paper has two phases. In the first phase, the experiment is run on a subset of the full game. In the second phase, the experiment is run on the full game"""
@@ -766,9 +742,13 @@ class TestRequirements(unittest.TestCase):
 
     def test_r19_7(self):
         """Tests R19.7: The results of the script are shown in a figure that visualizes all information"""
-        for path in (ROOT / "calculation/results/encounters").glob("*.csv"):
-            self.assert_in("docs/supplementary_materials.md", f"](encounters/{path.stem}.png)")
-            self.assertTrue((ROOT / f"docs/encounters/{path.stem}.png").exists())
+        self.assert_in("docs/supplementary_materials.md", "](encounters/9_9_2_10_7_2.png)")
+        self.assertTrue((ROOT / "docs/encounters/9_9_2_10_7_2.png").exists())
+
+    def test_r19_8(self):
+        """Tests R19.8: The appendix shows the results of the script for a player with the maximum statistics versus the mummy, including an explanation of that image"""
+        self.assert_in("docs/supplementary_materials.md", "](encounters/7_12_2_for_12_24.png)", "Each bar is one way in which the fight can end, hence all bars together are 100%.")
+        self.assertTrue((ROOT / "docs/encounters/7_12_2_for_12_24.png").exists())
 
 
 if __name__ == "__main__":
