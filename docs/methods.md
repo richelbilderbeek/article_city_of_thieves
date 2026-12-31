@@ -223,16 +223,35 @@ the chance events:
 
 Each of these chance events has an outcome that can be numerically solved.
 
-For example, for the event at chapter 217, this is the outcome:
+For example, for the event at chapter 217, this is the outcome
+for a player with a skill of 9 and a condition of 20:
 
 ```text
-start_skill,start_condition,start_luck,p,end_skill,end_condition,end_luck
-[Entries here]
+start_skill,start_condition,p,end_skill,end_condition
+9,20,0.6194902916861252,9,0
+9,20,0.0795081330903975,9,2
+9,20,0.07510612618589244,9,4
+9,20,0.06708790208887683,9,6
+9,20,0.055998961699158294,9,8
+9,20,0.0429797124293617,9,10
+9,20,0.029640305868020213,9,12
+9,20,0.017737267112915175,9,14
+9,20,0.008695079035500496,9,16
+9,20,0.0031296419799224204,9,18
+9,20,0.0006265788238292896,9,20
 ```
 
 These results are created by running `calculate_outcome.rs 9 9 2 10 7 2`.
 `calculate_outcome.rs` is a Rust program that takes 3, 6 or 9 arguments,
-for calculating the outcome of 1, 2 or 3 monsters. In this example,
+for calculating the outcome of 1, 2 or 3 monsters.
+It calculates the chance `p` of each outcome, for each skill (from 1 to 19)
+and condition (from 1 to 24) that a player can have.
+A player that has lost has a condition of 0 at the end.
+Luck is not shown, as it is never used in fights.
+What adds to the attack strength only, does the same in a fight as skill:
+for example, for the 1 additional attack strength of the unicorn shield,
+the outcome is that of a player with 1 more skill.
+In this example,
 the player fights a first moon dog with
 skill 9, condition 9 and attack damage 2,
 and then a second moon dog with

@@ -31,6 +31,8 @@ All data are public:
   `calculation/example_games` and `calculation/test_games`
 - The results of the example games and the test games are in the folder
   `calculation/results`, as comma-separated files
+- The outcomes of the encounters are in the folder
+  `calculation/results/encounters`, as comma-separated files
 - The results of the actual game will be in the folder
   `calculation/results/city_of_thieves`, in the second phase of this paper
 - The choices of the simplified last part of the game are in the file
@@ -102,7 +104,18 @@ This game is described in
 
 ## Appendix A: outcome of the fight against the two moon dogs
 
-[To be calculated]
+Figure A1 shows the outcome of the fight against the two moon dogs, at chapter 217.
 
-These results will be created by `calculation/src/bin/calculate_outcome.rs`,
-which is only a stub yet.
+![The outcome of the fight against the two moon dogs](encounters/9_9_2_10_7_2.png)
+
+> Figure A1: the chance of each condition at the end of the fight
+> against the two moon dogs, for each skill (panels) and condition (x axis)
+> of the player at the start.
+> 'Lost' means that the player has a condition of 0.
+> An outcome that cannot happen is white.
+> The skill at the end is the same as at the start
+
+These results are created by
+[`calculate_outcome.rs`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/src/bin/calculate_outcome.rs)
+and are in the file
+[`9_9_2_10_7_2.csv`](https://github.com/richelbilderbeek/article_city_of_thieves/blob/main/calculation/results/encounters/9_9_2_10_7_2.csv).

@@ -64,13 +64,30 @@ without the use of luck in fights, as described in
 cargo run --release -- --without-luck-in-fights example_games/two_fights results/two_fights_without_luck_in_fights
 ```
 
-## Outcome of a fight
+## Outcome of an encounter
 
-[`calculate_outcome.rs`](src/bin/calculate_outcome.rs) will calculate the outcome of a fight
-against 1, 2 or 3 monsters. It is only a stub yet. For example, for two moon dogs:
+[`calculate_outcome.rs`](src/bin/calculate_outcome.rs) calculates the outcome of an encounter
+with 1, 2 or 3 monsters, that are fought one by one.
+For example, for the two moon dogs of chapter 217:
 
 ```bash
 cargo run --release --bin calculate_outcome -- 9 9 2 10 7 2
+```
+
+This creates the file `9_9_2_10_7_2.csv` in the current folder, with these columns:
+
+Column           |Description
+-----------------|----------------------------------------------------------------------
+`start_skill`    |Skill of the player at the start, including that of the equipment
+`start_condition`|Condition of the player at the start
+`p`              |Chance to have this skill and condition at the end
+`end_skill`      |Skill of the player at the end, which is the same as at the start
+`end_condition`  |Condition of the player at the end, which is 0 for a player that has lost
+
+Create the figure of these results, from the folder above this one:
+
+```bash
+Rscript figures/create_outcome_figure.R calculation/results/encounters/9_9_2_10_7_2.csv docs/encounters/9_9_2_10_7_2.png
 ```
 
 ## Actual game

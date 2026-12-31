@@ -1,0 +1,54 @@
+# Checks the script that calculates the outcome of an encounter, which takes a few minutes
+name: Check outcome
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths: &paths
+      - .github/workflows/check_outcome.yaml
+      - 'calculation/src/bin/**'
+      - 'calculation/src/dice.rs'
+      - 'calculation/tests/calculate_outcome.rs'
+      - 'calculation/results/encounters/**'
+      - 'calculation/Cargo.*'
+      - 'calculation/rust-toolchain.toml'
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  check_outcome:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: calculation
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the version of Rust in rust-toolchain.toml, and the tools to measure code coverage
+        run: |
+          rustup toolchain install
+          rustup component add llvm-tools-preview
+          cargo install cargo-llvm-cov --locked
+      - name: Check format
+        run: cargo fmt --check
+      - name: Check style
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Test the script, with a code coverage of 100%
+        run: >
+          cargo llvm-cov --locked --bin calculate_outcome --test calculate_outcome
+          --ignore-filename-regex 'src/[a-z_]+\.rs'
+          --show-missing-lines --fail-under-lines 100 --fail-under-functions 100
+      - name: Check that the files with outcomes are up to date
+        working-directory: calculation/results/encounters
+        run: |
+          for file in *.csv; do
+            arguments="$(basename "$file" .csv | tr '_' ' ')"
+            # The arguments must be split
+            # shellcheck disable=SC2086
+            cargo run --release --locked --quiet --bin calculate_outcome -- $arguments
+          done
+          git diff --exit-code .

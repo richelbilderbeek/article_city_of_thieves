@@ -76,6 +76,28 @@ plot_best_street <- function(characters) {
     scale_fill_manual("Best street", values = best_street_colors)
 }
 
+# Show the outcome of an encounter, as calculated by calculate_outcome.rs:
+# all columns are shown, as the skill at the end equals the skill at the start
+plot_outcome <- function(outcome) {
+  stopifnot(outcome$start_skill == outcome$end_skill)
+  outcome$skill_label <- factor(
+    paste("skill", outcome$start_skill),
+    levels = paste("skill", sort(unique(outcome$start_skill)))
+  )
+  ggplot(outcome, aes(x = start_condition, y = end_condition, fill = p)) +
+    geom_tile() +
+    facet_wrap(~ skill_label, ncol = 5) +
+    scale_x_continuous("Condition at the start", breaks = seq(4, 24, 4), expand = c(0, 0)) +
+    scale_y_continuous(
+      "Condition at the end", breaks = seq(0, 24, 4),
+      labels = c("Lost", seq(4, 24, 4)), expand = c(0, 0)
+    ) +
+    scale_fill_viridis_c("Chance", limits = c(0, 1), labels = scales::percent) +
+    guides(fill = guide_colorbar(barwidth = 15)) +
+    theme_bw(base_size = 12) +
+    theme(panel.grid = element_blank(), legend.position = "bottom")
+}
+
 save_figure <- function(plot, filename) {
   ggsave(filename, plot, width = 7, height = 7, dpi = 100)
 }

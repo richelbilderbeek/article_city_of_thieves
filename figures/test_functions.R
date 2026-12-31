@@ -98,3 +98,10 @@ test_that("the corrected alpha is that of the methods", {
 test_that("a p value is never shown as 0", {
   expect_equal(format_p_value(c(0, 0.00123, 1)), c("< 0.0000001", "0.0012", "1"))
 })
+
+test_that("all outcomes of an encounter are shown", {
+  outcome <- read.csv("calculation/results/encounters/9_9_2_10_7_2.csv")
+  plot <- plot_outcome(outcome)
+  expect_equal(nrow(ggplot2::layer_data(plot)), nrow(outcome))
+  expect_equal(nlevels(plot$data$skill_label), 19)
+})
