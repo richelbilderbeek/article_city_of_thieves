@@ -110,42 +110,156 @@ after which this is verified by a human.
 In this phase of the experiment,
 this is performed on a subset of the problem.
 
-## Step 2.1 in detail
-
-A route is removed by ignoring a choice, in two cases:
-
-- **The choice is not viable**: after it, the player cannot get
-  an essential item anymore, hence the game cannot be won
-- **The choice is not useful**: it only has negative effects
-
-To decide which choices these are, two published sources are used:
-
-- [A solution of the game](https://richelbilderbeek.github.io/city_of_thieves/misc/solution/),
-  which is a route of around 100 steps. It is also used to test the code of the game
-- [The importance of each item](https://richelbilderbeek.github.io/city_of_thieves/misc/items/),
-  which shows that there are six essential items
-
-In less clear cases, these rules decide if a choice is ignored:
-
-- A choice without any effect is ignored
-- A choice that is always worse than another choice at the same place is ignored
-- A choice with both positive and negative effects is kept,
-  for example, a fight after which a useful item is found.
-  It is also kept when it is only useful for some characters,
-  or only with certain items
-- When in doubt, a choice is kept
-- The choices of when to eat provisions, when to drink the potion
-  and when to use luck are not ignored: there is a [strategy](#strategies) for each of these
-
-Due to these rules, a player that makes the best choices
-has the same chance to win with and without the choices that are ignored.
-This chance is calculated in the same way as
-[described above](#calculating-the-chance-to-win), using only the choices that are kept.
 
 ## Step 3: Establishing personas
 
+The goal of this step is to simplify solving the game,
+from a Monte-Carlo problem in which a player takes random actions,
+to a situations where individual events are solved numerically.
+To do so, I establish a set of personas, which are players
+that follow a (useful) strategy that is determined
+before the game even start. 
+
+A **strategy** is a set of (useful) choices
+that are decided at the start of the game.
+Each strategy is about one part of the game,
+such as how to deal with a certain monster,
+and has multiple options.
+An example is to fight a monster for its (useful) loot or to skip it.
+The options of a strategy are mutually exclusive:
+a player picks exactly one of these
+and sticks to it.
+Due to this mutual exclusive nature of strategies, a strategy can include
+multiple choices, e.g. a third way to deal with the monster by buying an
+item. 
+Strategies are independent: each option of one strategy
+can be combined with each option of the other strategies.
+
+There are also strategies for choices that return during the whole game:
+
+- The eating strategy: when to eat provisions
+- The potion strategy: when to drink the potion
+- The luck strategy: when to use luck in fights
+
+The eating strategy has one option: keep full health.
+At the start of each chapter, the player eats a provision as soon as no food is wasted,
+i.e. when at least 4 condition is lost, as a provision restores 4 condition.
+The author assumes that this is the best option: a higher condition is never a disadvantage
+and each provision still restores the full 4 condition.
+There are two exceptions, in which eating later could be better.
+First, when the player is healed in another way soon after,
+part of that healing can be wasted, as the condition cannot exceed its initial value.
+Second, at some places, provisions can be used as a payment.
+
+The potion strategy has one option per potion, as each potion restores something else.
+At the start of a chapter, the player drinks:
+
+- The health potion: when the provisions are finished and the condition is 10 or less
+- The skill potion: as soon as any skill is lost
+- The luck potion: just before the last test of luck, at the end of the game
+  ([chapter 203](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/203.txt)). It then restores all luck that was lost, plus 1,
+  for the test for which the luck is saved
+
+The author assumes that these are the best moments, as this is how he would play.
+If these are not, a potion can seem worse than it is,
+which influences the answer to `H_2`.
+
+The luck strategy has one option: never use luck in fights.
+Each use of luck decreases luck by 1, where the player needs to be lucky
+at the end of the game ([chapter 203](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/203.txt)): when the player is unlucky,
+Zanbar Bone wins. The author assumes that this is the best option.
+A disadvantage is that using luck can prevent the player from dying in an earlier fight.
+For example, in the example game with two fights, in which luck is not needed afterwards,
+never using luck decreases the average chance to win from at least 91.9% to 86.1%.
+
+A strategy can include visiting events with randomness.
+For each outcome after which an option cannot be followed anymore,
+it has a backup strategy, that is decided at the start of the game too.
+This backup is another option of the same strategy.
+There are three such events:
+
+- In [chapter 148](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/148.txt), each player loses
+  either 1 gold or one random item. This event cannot be avoided
+- In [chapter 168](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/168.txt), a player can play a ball game.
+  A player that wins it gets gold, condition and items.
+  A player that loses it, loses two random items
+- In [chapter 229](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/229.txt), a player can attack a silversmith.
+  A lucky player can rob the shop. An unlucky player loses all silver items
+
+A **persona** is a collection of strategies: it has one option for each strategy.
+Hence, the number of personas is the product of the number of options per strategy.
+
+The chance to win is calculated for each persona.
+The best persona is the one with the highest chance to win.
+
+As a persona sticks to its strategies, its chance to win can be lower than that of a player
+that decides again at each place. For example, a persona that is badly hurt by one monster
+cannot decide to skip the next one, when its strategy is to fight both.
+Personas are used, as these help to draw conclusions:
+a persona can be described in a few words,
+where the best choice at each place depends on the exact situation.
+
+This part of the method asks as an AI to estiblish the set of personas
+on part of the problem.
+
+## Step 4: Establish a mathematical notation for solving the problem
+
+The goal of this step is to establish a notation
+to combine numerically solved events.
+
+For each persona, it can be deduced which chance events occur,
+which will be mostly monster fights.
+For example, in the game's example solution, these are all
+the chance events:
+
+- 431: Fight a random monster
+- 217: Two moon dogs
+- 385: Three skeletons
+- 203: Test luck
+
+Each of these chance events has an outcome that can be numerically solved.
+
+For example, for the event at chapter 217, this is the outcome:
+
+```text
+skill_start, condition_start, luck_start, chance, skill_end, condition_end, luck_end
+[Entries here]
+```
+
+This results is created by running `calculate_outcome.py 9 9 2 10 7 2`.
+`calculate_outcome.py` is a Python scripts that takes 3, 6 or 9 arguments,
+for calculation the outcome of 1, 2 or 3 monsters. In this example,
+the player fights a first moon dog with
+skill 9, condition 9 and attack damage 2,
+and then a second moon dog with
+skill 10, condition 7 and attack damage 2.
+The full results can be found in Appendix A.
+
+With this algorithm, for any given state of the player,
+we can calculate the
+outcome state of fighting any monster. We can do that for each event.
+We can then string together all events to get a distribution of outcomes.
+In between event, there is the option to eat provisions or to use potions,
+which is part of a persona.
+
+STOP HERE.
+
+## Step 5: Solve the problem for a subset of the game
+
+DO NOT DO SO YET.
+
+With all personas and solved events, we can now determine
+the chance of each initial state (i.e. the starting skill and condition
+and luck) to survice the game.
+
+## Step 6: Write down those results and refine these
+
+DO NOT DO SO YET.
 
 
+## Step 7: Repeat for the full game
+
+DO NOT DO SO YET.
 
 ## Past approach
 
@@ -360,81 +474,6 @@ for each of these characters.
 
 ## Simplifying the problem
 
-
-### Strategies
-
-A strategy is a set of choices that are decided at the start of the game.
-Each strategy is about one part of the game, such as how to deal with a certain monster,
-and has multiple options.
-The options of a strategy are mutually exclusive: a player picks exactly one of these
-and sticks to it.
-Strategies are independent: each option of one strategy
-can be combined with each option of the other strategies.
-
-There are also strategies for choices that return during the whole game:
-
-- The eating strategy: when to eat provisions
-- The potion strategy: when to drink the potion
-- The luck strategy: when to use luck in fights
-
-The eating strategy has one option: keep full health.
-At the start of each chapter, the player eats a provision as soon as no food is wasted,
-i.e. when at least 4 condition is lost, as a provision restores 4 condition.
-The author assumes that this is the best option: a higher condition is never a disadvantage
-and each provision still restores the full 4 condition.
-There are two exceptions, in which eating later could be better.
-First, when the player is healed in another way soon after,
-part of that healing can be wasted, as the condition cannot exceed its initial value.
-Second, at some places, provisions can be used as a payment.
-
-The potion strategy has one option per potion, as each potion restores something else.
-At the start of a chapter, the player drinks:
-
-- The health potion: when the provisions are finished and the condition is 10 or less
-- The skill potion: as soon as any skill is lost
-- The luck potion: just before the last test of luck, at the end of the game
-  ([chapter 203](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/203.txt)). It then restores all luck that was lost, plus 1,
-  for the test for which the luck is saved
-
-The author assumes that these are the best moments, as this is how he would play.
-If these are not, a potion can seem worse than it is, which influences the answer to `H_2`.
-
-The luck strategy has one option: never use luck in fights.
-Each use of luck decreases luck by 1, where the player needs to be lucky
-at the end of the game ([chapter 203](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/203.txt)): when the player is unlucky,
-Zanbar Bone wins. The author assumes that this is the best option.
-A disadvantage is that using luck can prevent the player from dying in an earlier fight.
-For example, in the example game with two fights, in which luck is not needed afterwards,
-never using luck decreases the average chance to win from at least 91.9% to 86.1%.
-
-A strategy can include visiting events with randomness.
-For each outcome after which an option cannot be followed anymore,
-it has a backup strategy, that is decided at the start of the game too.
-This backup is another option of the same strategy.
-There are three such events:
-
-- In [chapter 148](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/148.txt), each player loses
-  either 1 gold or one random item. This event cannot be avoided
-- In [chapter 168](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/168.txt), a player can play a ball game.
-  A player that wins it gets gold, condition and items.
-  A player that loses it, loses two random items
-- In [chapter 229](https://github.com/richelbilderbeek/city_of_thieves/blob/v1.11/Files/229.txt), a player can attack a silversmith.
-  A lucky player can rob the shop. An unlucky player loses all silver items
-
-### Personas
-
-A persona is a collection of strategies: it has one option for each strategy.
-Hence, the number of personas is the product of the number of options per strategy.
-
-The chance to win is calculated for each persona.
-The best persona is the one with the highest chance to win.
-
-As a persona sticks to its strategies, its chance to win can be lower than that of a player
-that decides again at each place. For example, a persona that is badly hurt by one monster
-cannot decide to skip the next one, when its strategy is to fight both.
-Personas are used, as these help to draw conclusions:
-a persona can be described in a few words,
-where the best choice at each place depends on the exact situation.
 
 ### Use of an AI
 
