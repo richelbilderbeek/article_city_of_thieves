@@ -38,6 +38,12 @@ Create the figure of these results, from the folder above this one:
 Rscript figures/create_outcome_figure.R calculation/results/encounters/9_9_2_10_7_2.csv docs/encounters/9_9_2_10_7_2.png
 ```
 
+Create all files and figures of the appendices, from the folder above this one:
+
+```bash
+./scripts/create_encounters.sh
+```
+
 ## License
 
 The code and the results have

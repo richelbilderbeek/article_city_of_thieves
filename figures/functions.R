@@ -29,7 +29,8 @@ plot_outcome <- function(outcome) {
     theme(panel.grid = element_blank(), legend.position = "bottom")
 }
 
-# Show the outcome of an encounter for a player with a certain skill and condition at the start
+# Show the outcome of an encounter for a player with a certain skill and condition at the start.
+# The y axis is always the same, so that figures can be compared
 plot_outcome_of_player <- function(outcome, skill, condition) {
   outcome <- outcome[
     outcome$start_skill == skill & outcome$start_condition == condition,
@@ -44,8 +45,19 @@ plot_outcome_of_player <- function(outcome, skill, condition) {
       labels = ifelse(outcome$end_condition == 0, "Lost", outcome$end_condition)
     ) +
     scale_y_continuous(
-      "Chance", labels = scales::percent, expand = expansion(mult = c(0, 0.1))
+      "Chance", labels = scales::percent, limits = c(0, 1.05),
+      breaks = seq(0, 1, 0.25), expand = c(0, 0)
     ) +
     theme_bw(base_size = 12) +
     theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank())
+}
+
+# The outcome of an encounter with one of multiple monsters, that are equally likely
+average_outcomes <- function(outcomes) {
+  sums <- aggregate(
+    p ~ start_skill + start_condition + end_skill + end_condition,
+    data = do.call(rbind, outcomes), FUN = sum
+  )
+  sums$p <- sums$p / length(outcomes)
+  sums[order(sums$start_skill, sums$start_condition, sums$end_condition), ]
 }

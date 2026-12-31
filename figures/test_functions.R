@@ -27,3 +27,12 @@ test_that("only the outcomes of the player with that skill and condition are sho
   expect_equal(sum(plot$data$p), 1)
   expect_error(plot_outcome_of_player(outcome, skill = 12, condition = 25))
 })
+
+test_that("the outcomes of equally likely monsters are averaged", {
+  to_outcome <- function(end_condition, p) {
+    data.frame(start_skill = 9, start_condition = 2, p, end_skill = 9, end_condition)
+  }
+  average <- average_outcomes(list(to_outcome(c(0, 2), c(0.4, 0.6)), to_outcome(2, 1)))
+  expect_equal(average$end_condition, c(0, 2))
+  expect_equal(average$p, c(0.2, 0.8))
+})
