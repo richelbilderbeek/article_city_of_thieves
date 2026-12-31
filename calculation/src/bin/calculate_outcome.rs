@@ -286,5 +286,10 @@ mod tests {
         let error = create_file(&to_arguments("4 5 2"), Path::new("no/such/folder")).unwrap_err();
         assert!(error.contains("cannot write"));
         assert!(error.contains("4_5_2.csv"));
+        let path = create_file(&to_arguments("4 5 2"), &std::env::temp_dir()).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(path).unwrap(),
+            create_table(&[DEATH_HAWK])
+        );
     }
 }
