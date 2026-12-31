@@ -19,6 +19,10 @@ Here I show the optimal strategy to beat this game
 for different amounts of luck involved.
 For each of the 1188 possible characters, the chance to win the game
 when making the best choices is calculated exactly, using dynamic programming.
+The dice rolls at the start of the game do influence the chance to win:
+in two unavoidable encounters, a player with the worst dice rolls
+and only the initial equipment nearly always loses,
+where a player with the best dice rolls nearly always wins.
 [prime result here].
 
 Keywords: City of Thieves, dynamic programming, gamebook, optimal strategy,

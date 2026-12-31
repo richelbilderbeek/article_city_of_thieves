@@ -45,7 +45,7 @@ The requirements of these requirements.
 | R3.1 | The abstract introduces the topic | Done | 1: ['City of Thieves is a text adventure in the form of a book.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/README.md?plain=1#L9) |
 | R3.2 | The abstract describes the problem, i.e. what is unknown | Done | 1: ['The optimal strategy to beat this game is unknown'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/686ab65f74e0e65806aa4d14fdb272a8a4e84c5c/docs/README.md?plain=1#L11) |
 | R3.3 | The abstract describes the method in one or two sentences | Done | 1: ['For each of the 1188 possible characters, the chance to win the game when making the best choices is calculated exactly, using dynamic programming.'](https://github.com/richelbilderbeek/article_city_of_thieves/blob/e22d54dcd16938fd32af28ffe576fd0208b02461/docs/README.md?plain=1#L19-L20) |
-| R3.4 | The abstract describes the main result | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14). Missing: the main result, there is only a placeholder |
+| R3.4 | The abstract describes the main result | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14). Missing: the main result, there is only a placeholder. The rejection of `H_1` is described already |
 | R3.5 | The abstract describes the relevance of the main result | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 | R3.6 | The abstract can be understood without reading the rest of the paper | To do | [#14](https://github.com/richelbilderbeek/article_city_of_thieves/issues/14) |
 

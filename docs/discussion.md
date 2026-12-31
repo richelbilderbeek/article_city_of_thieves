@@ -4,8 +4,8 @@
 This was concluded in the first phase of this paper, on December 31st, 2026,
 before running the experiment on the full game.
 
-The reason is that a player cannot avoid the two moon dogs (chapter 217)
-and the three skeletons (chapter 385).
+The reason is that there are two unavoidable encounters, that each player must win to win the game:
+the two moon dogs (chapter 217) and the three skeletons (chapter 385).
 With only the initial sword and shield,
 a player with the worst dice rolls loses to the two moon dogs in 99.8% of the cases
 and to the three skeletons in 88.1% of the cases,
