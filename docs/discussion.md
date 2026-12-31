@@ -1,5 +1,26 @@
 ## Conclusions
 
+`H_1` is rejected: the dice rolls at the start of the game do influence the chance to win the game.
+This was concluded in the first phase of this paper, on December 31st, 2026,
+before running the experiment on the full game.
+
+The reason is that a player cannot avoid the two moon dogs (chapter 217)
+and the three skeletons (chapter 385).
+With only the initial sword and shield,
+a player with the worst dice rolls loses to the two moon dogs in 99.8% of the cases
+and to the three skeletons in 88.1% of the cases,
+where a player with the best dice rolls loses these in less than 0.1% of the cases
+(see [the appendices](supplementary_materials.md#appendix-a-outcome-of-the-fight-against-the-two-moon-dogs)).
+
+Better equipment makes this difference smaller, yet does not remove it.
+With the best equipment, the player with the worst dice rolls still loses to the two moon dogs
+in 7 out of 100,000 cases, where the player with the best dice rolls practically never does.
+As both players can make the same choices, get the same equipment and pick the same potion,
+the player with the best dice rolls always has a higher chance to win, for each of the three potions.
+
+How big the difference is for the full game, is still to be calculated.
+`H_2` and `H_3` are not answered yet.
+
 ## Discussions
 
 There are some minor deviations from the book:
@@ -93,9 +114,8 @@ and that against the three skeletons in 88.1% of the cases,
 when starting that fight with its full condition.
 A player with the best dice rolls loses these in less than 0.1% of the cases.
 A player cannot avoid these two encounters.
-Hence, the author knew before running the full experiment
-that `H_1` will most likely be rejected.
-Better equipment, which was not taken into account here, can make this difference smaller.
+Hence, `H_1` was already rejected in the first phase of this paper,
+before running the experiment on the full game (see [the conclusions](#conclusions)).
 
 Also in the first phase of the paper, the experiment is run on the last part of the game,
 starting at chapter 201.
