@@ -750,6 +750,30 @@ class TestRequirements(unittest.TestCase):
         self.assert_in("docs/supplementary_materials.md", "](encounters/7_12_2_for_12_24.png)", "Each bar is one way in which the fight can end, hence all bars together are 100%.")
         self.assertTrue((ROOT / "docs/encounters/7_12_2_for_12_24.png").exists())
 
+    def test_r19_9(self):
+        """Tests R19.9: For each encounter after chapter 201, there is an appendix"""
+        text = read("docs/supplementary_materials.md")
+        appendices = re.findall(r"(?ms)^## Appendix [A-Z]: .*?(?=^## |\Z)", text)
+        # The chapters with a fight that remain in the simplified tower
+        chapters = {"207", "217", "361", "385", "425", "431"}
+        found = [re.search(r"at \[?chapter (\d+)", appendix)[1] for appendix in appendices]
+        self.assertEqual(sorted(chapters), sorted(found))
+
+    def test_r19_9_1(self):
+        """Tests R19.9.1: Each of these appendices shows the distribution of the outcomes of the encounter, for a player with the maximum statistics"""
+        text = read("docs/supplementary_materials.md")
+        for letter in re.findall(r"(?m)^## Appendix ([A-Z]):", text):
+            figure = re.search(rf"\]\((encounters/\w+_for_12_24\.png)\)\s+> Figure {letter}1:", text)
+            self.assertTrue((ROOT / "docs" / figure[1]).exists())
+
+    def test_r19_9_2(self):
+        """Tests R19.9.2: Each of these appendices shows the distributions of the outcomes of the encounter, for a player with any statistics at the start"""
+        text = read("docs/supplementary_materials.md")
+        for letter in re.findall(r"(?m)^## Appendix ([A-Z]):", text):
+            figure = re.search(rf"\]\((encounters/\w+\.png)\)\s+> Figure {letter}2:", text)
+            self.assertNotIn("_for_", figure[1])
+            self.assertTrue((ROOT / "docs" / figure[1]).exists())
+
 
 if __name__ == "__main__":
     unittest.main()
