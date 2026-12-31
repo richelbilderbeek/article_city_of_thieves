@@ -19,7 +19,25 @@ As both players can make the same choices, get the same equipment and pick the s
 the player with the best dice rolls always has a higher chance to win, for each of the three potions.
 
 How big the difference is for the full game, is still to be calculated.
-`H_2` and `H_3` are not answered yet.
+
+`H_2` is rejected for the subset of the game that starts at chapter 201:
+there, the potion that is picked at the start of the game does influence the chance to win.
+This too was concluded in the first phase of this paper, on December 31st, 2026,
+before running the experiment on the full game.
+
+The reason is an unavoidable test of luck at the end of the game (chapter 203),
+where an unlucky player loses.
+The luck potion increases the initial luck by one, also for a player that has not lost any luck.
+For example, for a player with an initial luck of 7,
+it increases the chance to be lucky from 58.3% to 72.2%.
+The skill potion has no use in this subset,
+as none of the choices that are kept costs any skill.
+Hence, the luck potion is better than the skill potion,
+except for a player with an initial luck of 12, who is always lucky at this test.
+
+For the full game, `H_2` is not answered yet,
+as the skill potion may be useful before chapter 201.
+`H_3` is not answered yet either, as the three streets come before chapter 201.
 
 ## Discussions
 
@@ -116,6 +134,10 @@ A player with the best dice rolls loses these in less than 0.1% of the cases.
 A player cannot avoid these two encounters.
 Hence, `H_1` was already rejected in the first phase of this paper,
 before running the experiment on the full game (see [the conclusions](#conclusions)).
+
+In the same phase, an AI agent found out which potions can be used from chapter 201,
+from which followed that `H_2` is rejected for that subset of the game
+(see [the conclusions](#conclusions)).
 
 Also in the first phase of the paper, the experiment is run on the last part of the game,
 starting at chapter 201.
