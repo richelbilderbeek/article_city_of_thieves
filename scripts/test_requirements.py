@@ -425,6 +425,15 @@ class TestRequirements(unittest.TestCase):
         self.assertEqual([int(row[0]) for row in rows], list(range(1, 49)))
         self.assertEqual(len({row[1:] for row in rows}), 3 * 8 * 2)
 
+    def test_r6_21(self):
+        """Tests R6.21: All personas that are relevant to the sub-problem are shown in an appendix"""
+        pattern = r"^\d+\|.+\|.+\|.+\|(?:Any|Key Street)$"
+        appendix = read("docs/supplementary_materials.md").split("## Appendix G: personas")[1]
+        personas = re.findall(pattern, appendix, re.M)
+        self.assertEqual(3 * 8 * 2, len(personas))
+        # These are the personas that the script found
+        self.assertEqual(re.findall(pattern, read("docs/simplified_tower.md"), re.M), personas)
+
     def test_r7_1(self):
         """Tests R7.1: The paper describes one statistical test per hypothesis, or why no test is needed"""
         self.assert_in(
@@ -780,7 +789,7 @@ class TestRequirements(unittest.TestCase):
     def test_r19_9(self):
         """Tests R19.9: For each encounter after chapter 201, there is an appendix"""
         text = read("docs/supplementary_materials.md")
-        appendices = re.findall(r"(?ms)^## Appendix [A-Z]: .*?(?=^## |\Z)", text)
+        appendices = re.findall(r"(?ms)^## Appendix [A-Z]: outcome .*?(?=^## |\Z)", text)
         # The chapters with a fight that remain in the simplified tower
         chapters = {"207", "217", "361", "385", "425", "431"}
         found = [re.search(r"at \[?chapter (\d+)", appendix)[1] for appendix in appendices]
@@ -789,7 +798,7 @@ class TestRequirements(unittest.TestCase):
     def test_r19_9_1(self):
         """Tests R19.9.1: Each of these appendices shows the distribution of the outcomes of the encounter, for both the best and the worst player, i.e. a player with the maximum and a player with the minimum initial statistics"""
         text = read("docs/supplementary_materials.md")
-        for letter in re.findall(r"(?m)^## Appendix ([A-Z]):", text):
+        for letter in re.findall(r"(?m)^## Appendix ([A-Z]): outcome", text):
             for number, player in [(1, "12_24"), (2, "7_14")]:
                 figure = re.search(rf"\]\((encounters/\w+_for_{player}\.png)\)\s+> Figure {letter}{number}:", text)
                 self.assertTrue((ROOT / "docs" / figure[1]).exists())
@@ -797,7 +806,7 @@ class TestRequirements(unittest.TestCase):
     def test_r19_9_2(self):
         """Tests R19.9.2: Each of these appendices shows the distributions of the outcomes of the encounter, for a player with any statistics at the start"""
         text = read("docs/supplementary_materials.md")
-        for letter in re.findall(r"(?m)^## Appendix ([A-Z]):", text):
+        for letter in re.findall(r"(?m)^## Appendix ([A-Z]): outcome", text):
             figure = re.search(rf"\]\((encounters/\w+\.png)\)\s+> Figure {letter}3:", text)
             self.assertNotIn("_for_", figure[1])
             self.assertTrue((ROOT / "docs" / figure[1]).exists())
@@ -805,7 +814,7 @@ class TestRequirements(unittest.TestCase):
     def test_r19_9_3(self):
         """Tests R19.9.3: These appendices also show the commands to create those results and figures"""
         text = read("docs/supplementary_materials.md")
-        for appendix in re.findall(r"(?ms)^## Appendix [A-Z]: .*?(?=^## |\Z)", text):
+        for appendix in re.findall(r"(?ms)^## Appendix [A-Z]: outcome .*?(?=^## |\Z)", text):
             commands = re.search(r"(?s)```bash\n(.*?)```", appendix)[1]
             self.assertIn("--bin calculate_outcome -- ", commands)
             figures = re.findall(r"\]\((encounters/\w+\.png)\)", appendix)
