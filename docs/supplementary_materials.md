@@ -552,3 +552,75 @@ Rscript figures/create_outcome_figure.R \
   calculation/results/encounters/7_7_2_7_7_2_7_7_2.csv \
   docs/encounters/7_7_2_7_7_2_7_7_2.png
 ```
+
+## Appendix G: personas for the subset of the game
+
+Table G1 shows all 48 personas that are relevant for the subset of the game that starts at chapter 201.
+Each is a combination of 3 shield strategies, 8 hawk strategies and 2 mummy strategies,
+which are explained in [the simplified tower](simplified_tower.md#strategies):
+
+- Shield strategy: how to get the unicorn shield, if at all
+- Hawk strategy: which of the two death hawks, the mummy and the two zombies
+  the player goes to, and in which order
+- Mummy strategy: how to defeat the mummy, which each player must do
+
+The strategies for eating, the potion and luck are the same for all personas,
+hence these are not shown.
+The same is true for the encounters that each player has:
+the random encounter, the two moon dogs, the three skeletons and the last test of luck.
+
+Persona|Shield strategy|Hawk strategy|Mummy strategy|First street
+---|---|---|---|---
+1|Get the skeleton key|Hawks, mummy|Use fire|Key Street
+2|Get the skeleton key|Hawks, mummy|Fight the mummy|Key Street
+3|Get the skeleton key|Mummy, hawks|Use fire|Key Street
+4|Get the skeleton key|Mummy, hawks|Fight the mummy|Key Street
+5|Get the skeleton key|Mummy|Use fire|Key Street
+6|Get the skeleton key|Mummy|Fight the mummy|Key Street
+7|Get the skeleton key|Zombies, hawks, mummy|Use fire|Key Street
+8|Get the skeleton key|Zombies, hawks, mummy|Fight the mummy|Key Street
+9|Get the skeleton key|Hawks, zombies, mummy|Use fire|Key Street
+10|Get the skeleton key|Hawks, zombies, mummy|Fight the mummy|Key Street
+11|Get the skeleton key|Hawks, mummy, zombies|Use fire|Key Street
+12|Get the skeleton key|Hawks, mummy, zombies|Fight the mummy|Key Street
+13|Get the skeleton key|Mummy, zombies, hawks|Use fire|Key Street
+14|Get the skeleton key|Mummy, zombies, hawks|Fight the mummy|Key Street
+15|Get the skeleton key|Mummy, hawks, zombies|Use fire|Key Street
+16|Get the skeleton key|Mummy, hawks, zombies|Fight the mummy|Key Street
+17|Attack the servant|Hawks, mummy|Use fire|Any
+18|Attack the servant|Hawks, mummy|Fight the mummy|Any
+19|Attack the servant|Mummy, hawks|Use fire|Any
+20|Attack the servant|Mummy, hawks|Fight the mummy|Any
+21|Attack the servant|Mummy|Use fire|Any
+22|Attack the servant|Mummy|Fight the mummy|Any
+23|Attack the servant|Zombies, hawks, mummy|Use fire|Key Street
+24|Attack the servant|Zombies, hawks, mummy|Fight the mummy|Key Street
+25|Attack the servant|Hawks, zombies, mummy|Use fire|Key Street
+26|Attack the servant|Hawks, zombies, mummy|Fight the mummy|Key Street
+27|Attack the servant|Hawks, mummy, zombies|Use fire|Key Street
+28|Attack the servant|Hawks, mummy, zombies|Fight the mummy|Key Street
+29|Attack the servant|Mummy, zombies, hawks|Use fire|Key Street
+30|Attack the servant|Mummy, zombies, hawks|Fight the mummy|Key Street
+31|Attack the servant|Mummy, hawks, zombies|Use fire|Key Street
+32|Attack the servant|Mummy, hawks, zombies|Fight the mummy|Key Street
+33|Skip the unicorn shield|Hawks, mummy|Use fire|Any
+34|Skip the unicorn shield|Hawks, mummy|Fight the mummy|Any
+35|Skip the unicorn shield|Mummy, hawks|Use fire|Any
+36|Skip the unicorn shield|Mummy, hawks|Fight the mummy|Any
+37|Skip the unicorn shield|Mummy|Use fire|Any
+38|Skip the unicorn shield|Mummy|Fight the mummy|Any
+39|Skip the unicorn shield|Zombies, hawks, mummy|Use fire|Key Street
+40|Skip the unicorn shield|Zombies, hawks, mummy|Fight the mummy|Key Street
+41|Skip the unicorn shield|Hawks, zombies, mummy|Use fire|Key Street
+42|Skip the unicorn shield|Hawks, zombies, mummy|Fight the mummy|Key Street
+43|Skip the unicorn shield|Hawks, mummy, zombies|Use fire|Key Street
+44|Skip the unicorn shield|Hawks, mummy, zombies|Fight the mummy|Key Street
+45|Skip the unicorn shield|Mummy, zombies, hawks|Use fire|Key Street
+46|Skip the unicorn shield|Mummy, zombies, hawks|Fight the mummy|Key Street
+47|Skip the unicorn shield|Mummy, hawks, zombies|Use fire|Key Street
+48|Skip the unicorn shield|Mummy, hawks, zombies|Fight the mummy|Key Street
+
+> Table G1: all personas for the subset of the game.
+> The hawk strategy shows the order in which the player goes to the hawks, the mummy and the zombies.
+> The first street is the street that is needed for that persona,
+> where 'Any' is Key Street, Market Street or Clock Street
